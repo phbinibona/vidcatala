@@ -28,7 +28,47 @@ body{font-size:14px;line-height:1.5}header{padding:10px 5%}header strong{font-si
 
 video[data-cancons-player]{display:block;width:100%;max-width:none;height:auto;aspect-ratio:1;object-fit:contain;margin-inline:auto}
 @media(max-width:800px){video[data-cancons-player]{width:min(80%,35.2dvh)}}
+</style><style>
+#karaoke-toggle{width:100%;margin:8px 0 2px;background:#fc0;border:1px solid #d0a400;font-size:15px}
+#karaoke-panel[hidden]{display:none!important}
+#karaoke-panel{margin:10px 0 14px;padding:12px;background:#182433;color:#f8fafc;border-radius:12px}
+#karaoke-panel h2{margin:0 0 6px;font-size:17px;color:#ffdc56}
+#karaoke-panel p{margin:6px 0}
+#karaoke-panel .karaoke-stage{background:#0a101b;border-radius:9px;padding:12px 8px;text-align:center;margin:8px 0;min-height:100px;display:grid;align-content:center;gap:5px}
+#karaoke-current{font-size:clamp(17px,2.4vw,25px);font-weight:800;color:#ffdc56;line-height:1.28}
+#karaoke-next{font-size:14px;color:#c6d1df}
+#karaoke-panel .karaoke-row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+#karaoke-panel button{margin:0;background:#34455b;color:white;border:1px solid #68798f;min-height:38px}
+#karaoke-panel button.k-primary,#karaoke-panel button[aria-pressed=true]{background:#fc0;color:#222;border-color:#fc0}
+#karaoke-panel label{display:block;font-size:13px;margin:8px 0 2px;color:#fff}
+#karaoke-panel input[type=range]{width:100%;accent-color:#fc0;padding:0;border:0}
+#karaoke-panel select{max-width:100%;font:inherit;color:#222;padding:5px;border-radius:6px}
+#karaoke-panel details{margin-top:8px}
+#karaoke-panel summary{cursor:pointer;font-weight:700;color:#ffdc56}
+#karaoke-panel .k-note{font-size:12px;color:#c6d1df}
+#karaoke-time{font-variant-numeric:tabular-nums;font-size:12px;color:#c6d1df}
+#karaoke-panel .k-hide{display:flex;align-items:center;gap:7px}
+#karaoke-panel .k-hide input{width:auto}
 </style></head><body><header id="cancons-banner"><img src="/bandera.jpg" alt=""><a href="/">VidCatalà</a><a class="cancons-nav" href="/tots#cancons">Cançons</a></header><div class="intro"><div class="eyebrow">Escolta · Comprèn · Canta</div><h1>Més amunt que el vent</h1><p>Una cançó per parlar de llibertat, de natura i de deixar les pors enrere.</p><span class="tag">B1 · Cançons</span></div><main><aside class="player"><div class="card"><video data-cancons-player controls playsinline preload="metadata" poster="assets/mes-amunt-que-el-vent.jpg" aria-label="Vídeo de Més amunt que el vent"><source src="assets/mes-amunt-que-el-vent.mp4" type="video/mp4">El navegador no pot reproduir aquest vídeo.</video>
+<button type="button" id="karaoke-toggle" aria-controls="karaoke-panel" aria-expanded="false">🎤 Mode karaoke · Canta amb la cançó</button>
+<section id="karaoke-panel" hidden aria-label="Mode karaoke">
+<h2>🎤 Canta en català</h2>
+<p class="k-note">No és un examen de cant. Escolta, segueix la lletra i canta al teu ritme.</p>
+<div class="karaoke-stage" aria-label="Lletra sincronitzada"><div id="karaoke-current">Preparat per cantar?</div><div id="karaoke-next">Prem Reprodueix per començar.</div></div>
+<div class="karaoke-row"><button type="button" id="karaoke-play" class="k-primary">▶ Reprodueix</button><button type="button" id="karaoke-restart">↺ Reinicia</button><span id="karaoke-time">0:00 / 0:00</span></div>
+<p id="karaoke-status" class="k-note" role="status"></p>
+<label class="k-hide"><input type="checkbox" id="karaoke-hide"> Mostra només la lletra</label>
+<details><summary>Ajusta el to, la velocitat i el volum</summary>
+<label for="karaoke-pitch">Canvi de to: <span id="karaoke-pitch-value">0</span> semitons</label><input type="range" min="-6" max="6" step="1" value="0" id="karaoke-pitch">
+<div class="karaoke-row"><button type="button" data-k-pitch="-4">−4</button><button type="button" data-k-pitch="-2">−2</button><button type="button" data-k-pitch="0" aria-pressed="true">Original</button><button type="button" data-k-pitch="3">+3</button></div>
+<p class="k-note" id="karaoke-pitch-note">El canvi de to també modifica el tempo.</p>
+<button type="button" id="karaoke-tone">🔊 To de referència</button>
+<label for="karaoke-speed">Velocitat (manté el to)</label><select id="karaoke-speed"><option value=".75">75%</option><option value=".9">90%</option><option value="1" selected>100%</option><option value="1.1">110%</option></select>
+<p class="k-note">La velocitat restableix el canvi de to.</p>
+<label for="karaoke-volume">Volum: <span id="karaoke-volume-value">100%</span></label><input type="range" min="0" max="100" value="100" id="karaoke-volume">
+<label for="karaoke-offset">Ajust de la lletra: <span id="karaoke-offset-value">0,0 s</span></label><input type="range" min="-5" max="5" step=".1" value="0" id="karaoke-offset"><p class="k-note">Un valor positiu retarda la lletra.</p><button type="button" id="karaoke-reset-offset">Restableix</button>
+<p class="k-note">Sona l'enregistrament original amb veu i acompanyament.</p></details>
+</section>
 <section class="lyrics-card" aria-labelledby="lyrics-heading"><div class="lyrics-heading"><h2 id="lyrics-heading">Lletra de la cançó</h2><span id="lyric-state">Prem ▶ per escoltar</span></div><div class="lyrics-scroll" tabindex="0" aria-label="Lletra: la línia actual es ressalta durant la reproducció"><button type="button" class="lyric-line" data-cue="0" aria-label="Escolta aquest vers: L&#x27;aire pur em crida de bon matí">L&#x27;aire pur em crida de bon matí</button><button type="button" class="lyric-line" data-cue="1" aria-label="Escolta aquest vers: Vull deixar les pors a l&#x27;infinit">Vull deixar les pors a l&#x27;infinit</button><button type="button" class="lyric-line" data-cue="2" aria-label="Escolta aquest vers: Miro el mar intens que m&#x27;espera aquí">Miro el mar intens que m&#x27;espera aquí</button><button type="button" class="lyric-line" data-cue="3" aria-label="Escolta aquest vers: Tot el blau es torna el meu camí">Tot el blau es torna el meu camí</button><button type="button" class="lyric-line" data-cue="4" aria-label="Escolta aquest vers: Sento que la terra ja es fa petita">Sento que la terra ja es fa petita</button><button type="button" class="lyric-line" data-cue="5" aria-label="Escolta aquest vers: Cada pas em porta on el cor convida">Cada pas em porta on el cor convida</button><button type="button" class="lyric-line" data-cue="6" aria-label="Escolta aquest vers: La mirada neta no té cap límit">La mirada neta no té cap límit</button><button type="button" class="lyric-line" data-cue="7" aria-label="Escolta aquest vers: L’horitzó em regala…">L’horitzó em regala…</button><button type="button" class="lyric-line" data-cue="8" aria-label="Escolta aquest vers: Sóc lliure de volar i de somiar">Sóc lliure de volar i de somiar</button><button type="button" class="lyric-line" data-cue="9" aria-label="Escolta aquest vers: Més amunt que el vent i de la mar">Més amunt que el vent i de la mar</button><button type="button" class="lyric-line" data-cue="10" aria-label="Escolta aquest vers: Tot el cel és meu per caminar">Tot el cel és meu per caminar</button><button type="button" class="lyric-line" data-cue="11" aria-label="Escolta aquest vers: Cap record em pot ara parar">Cap record em pot ara parar</button><button type="button" class="lyric-line" data-cue="12" aria-label="Escolta aquest vers: Sóc lliure de volar i de sentir">Sóc lliure de volar i de sentir</button><button type="button" class="lyric-line" data-cue="13" aria-label="Escolta aquest vers: La darrera llum del meu matí">La darrera llum del meu matí</button><button type="button" class="lyric-line" data-cue="14" aria-label="Escolta aquest vers: Sento la cançó que em porta el vent">Sento la cançó que em porta el vent</button><button type="button" class="lyric-line" data-cue="15" aria-label="Escolta aquest vers: La memòria es perd com un corrent">La memòria es perd com un corrent</button><button type="button" class="lyric-line" data-cue="16" aria-label="Escolta aquest vers: La ciutat s&#x27;allunya del meu davant">La ciutat s&#x27;allunya del meu davant</button><button type="button" class="lyric-line" data-cue="17" aria-label="Escolta aquest vers: Ara sóc un ocell que va volant">Ara sóc un ocell que va volant</button><button type="button" class="lyric-line" data-cue="18" aria-label="Escolta aquest vers: Sota meu s&#x27;estén tot un mirall">Sota meu s&#x27;estén tot un mirall</button><button type="button" class="lyric-line" data-cue="19" aria-label="Escolta aquest vers: On el sol hi fa el seu gran ball">On el sol hi fa el seu gran ball</button><button type="button" class="lyric-line" data-cue="20" aria-label="Escolta aquest vers: No hi ha pes que em lligui al passat">No hi ha pes que em lligui al passat</button><button type="button" class="lyric-line" data-cue="21" aria-label="Escolta aquest vers: Ara sóc un home alliberat">Ara sóc un home alliberat</button><button type="button" class="lyric-line" data-cue="22" aria-label="Escolta aquest vers: Sóc lliure de volar i de somiar">Sóc lliure de volar i de somiar</button><button type="button" class="lyric-line" data-cue="23" aria-label="Escolta aquest vers: Més amunt que el vent i de la mar">Més amunt que el vent i de la mar</button><button type="button" class="lyric-line" data-cue="24" aria-label="Escolta aquest vers: Tot el cel és meu per caminar">Tot el cel és meu per caminar</button><button type="button" class="lyric-line" data-cue="25" aria-label="Escolta aquest vers: Cap record em pot ara parar">Cap record em pot ara parar</button><button type="button" class="lyric-line" data-cue="26" aria-label="Escolta aquest vers: Sóc lliure de volar i de sentir">Sóc lliure de volar i de sentir</button><button type="button" class="lyric-line" data-cue="27" aria-label="Escolta aquest vers: La darrera llum del meu matí">La darrera llum del meu matí</button><button type="button" class="lyric-line" data-cue="28" aria-label="Escolta aquest vers: Miro cap enrere i ja no hi ets">Miro cap enrere i ja no hi ets</button><button type="button" class="lyric-line" data-cue="29" aria-label="Escolta aquest vers: Els records són d&#x27;altres indrets">Els records són d&#x27;altres indrets</button><button type="button" class="lyric-line" data-cue="30" aria-label="Escolta aquest vers: Sóc l&#x27;espai la força i la llum">Sóc l&#x27;espai la força i la llum</button><button type="button" class="lyric-line" data-cue="31" aria-label="Escolta aquest vers: Sóc el foc que mai no es consumeix">Sóc el foc que mai no es consumeix</button><button type="button" class="lyric-line" data-cue="32" aria-label="Escolta aquest vers: Sóc lliure de volar i de somiar">Sóc lliure de volar i de somiar</button><button type="button" class="lyric-line" data-cue="33" aria-label="Escolta aquest vers: Més amunt que el vent i de la mar">Més amunt que el vent i de la mar</button><button type="button" class="lyric-line" data-cue="34" aria-label="Escolta aquest vers: Tot el cel és meu per caminar">Tot el cel és meu per caminar</button><button type="button" class="lyric-line" data-cue="35" aria-label="Escolta aquest vers: Cap record em pot ara parar">Cap record em pot ara parar</button><button type="button" class="lyric-line" data-cue="36" aria-label="Escolta aquest vers: Sóc lliure de volar i de sentir">Sóc lliure de volar i de sentir</button><button type="button" class="lyric-line" data-cue="37" aria-label="Escolta aquest vers: La darrera llum del meu matí">La darrera llum del meu matí</button></div></section>
 </div></aside>
 <div class="practice" aria-label="Exercicis B1">
@@ -172,11 +212,11 @@ const lyricCues=[{"start": 15.0, "end": 18.75, "text": "L'aire pur em crida de b
 const songVideo=document.querySelector('video');
 const lyricBox=document.querySelector('.lyrics-scroll');
 const lyricLines=[...document.querySelectorAll('.lyric-line')];
-let currentLyric=-1,manualScrollUntil=0;
+let currentLyric=-1,manualScrollUntil=0;let karaokeOffset=0;
 lyricBox.addEventListener('wheel',()=>manualScrollUntil=Date.now()+4000,{passive:true});
 lyricBox.addEventListener('touchstart',()=>manualScrollUntil=Date.now()+4000,{passive:true});
 function syncLyrics(force=false){
- const t=songVideo.currentTime;
+ const t=songVideo.currentTime-karaokeOffset;
  const i=lyricCues.findIndex(c=>t>=c.start&&t<c.end);
  document.getElementById('lyric-state').textContent=t<15?'Introducció musical':songVideo.ended?'Final de la cançó':songVideo.paused?'En pausa':'Escoltant…';
  if(i===currentLyric&&!force)return;
@@ -188,6 +228,25 @@ function syncLyrics(force=false){
  }
 }
 ['timeupdate','seeked','play','pause','ended','loadedmetadata'].forEach(event=>songVideo.addEventListener(event,()=>syncLyrics(event==='seeked')));
-lyricLines.forEach((line,i)=>line.addEventListener('click',()=>{songVideo.currentTime=lyricCues[i].start;manualScrollUntil=0;syncLyrics(true);songVideo.play().catch(()=>{})}));
+lyricLines.forEach((line,i)=>line.addEventListener('click',()=>{songVideo.currentTime=Math.max(0,lyricCues[i].start+karaokeOffset);manualScrollUntil=0;syncLyrics(true);songVideo.play().catch(()=>{})}));
 syncLyrics();
+
+const k=id=>document.getElementById(id),kp=k('karaoke-panel'),kt=k('karaoke-toggle');let kAudio;
+function kClock(t){return Number.isFinite(t)?Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0'):'0:00'}
+function kSync(){if(kp.hidden)return;const t=songVideo.currentTime-karaokeOffset,i=lyricCues.findIndex(c=>t>=c.start&&t<c.end),next=lyricCues.find(c=>c.start>t);k('karaoke-current').textContent=i>=0?lyricCues[i].text:songVideo.ended?'Final de la cançó':'♪ Interludi musical ♪';k('karaoke-next').textContent=i>=0?(lyricCues[i+1]?.text||''):(next?.text||'');k('karaoke-time').textContent=kClock(songVideo.currentTime)+' / '+kClock(songVideo.duration);k('karaoke-play').textContent=songVideo.paused?'▶ Reprodueix':'⏸ Pausa'}
+function kPitch(n){n=Number(n);k('karaoke-pitch').value=n;k('karaoke-pitch-value').textContent=n>0?'+'+n:n;songVideo.preservesPitch=n===0;songVideo.playbackRate=2**(n/12);k('karaoke-speed').value='1';k('karaoke-pitch-note').textContent=n===0?'El canvi de to també modifica el tempo.':'Tempo: '+Math.round(songVideo.playbackRate*100)+'%.';document.querySelectorAll('[data-k-pitch]').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.kPitch)===n)))}
+function kOffset(v){karaokeOffset=Number(v);k('karaoke-offset').value=v;k('karaoke-offset-value').textContent=karaokeOffset.toFixed(1).replace('.',',')+' s';syncLyrics(true);kSync()}
+function kVisibility(show){kp.hidden=!show;kt.setAttribute('aria-expanded',String(show));kt.textContent=show?'✕ Tanca el mode karaoke':'🎤 Mode karaoke · Canta amb la cançó';if(!show){k('karaoke-hide').checked=false;songVideo.style.display='';kPitch(0);kOffset(0)}else{kSync()}}
+kt.onclick=()=>kVisibility(kp.hidden);
+async function kPlay(){try{await songVideo.play();k('karaoke-status').textContent=''}catch(e){k('karaoke-status').textContent='No s’ha pogut reproduir la cançó.'}}
+k('karaoke-play').onclick=()=>songVideo.paused?kPlay():songVideo.pause();k('karaoke-restart').onclick=()=>{songVideo.currentTime=0;kPlay()};
+k('karaoke-pitch').oninput=e=>kPitch(e.target.value);document.querySelectorAll('[data-k-pitch]').forEach(b=>b.onclick=()=>kPitch(b.dataset.kPitch));
+k('karaoke-speed').onchange=e=>{const v=e.target.value;kPitch(0);k('karaoke-speed').value=v;songVideo.preservesPitch=true;songVideo.playbackRate=Number(v)};
+k('karaoke-volume').oninput=e=>{songVideo.volume=Number(e.target.value)/100};songVideo.addEventListener('volumechange',()=>{k('karaoke-volume').value=Math.round(songVideo.volume*100);k('karaoke-volume-value').textContent=k('karaoke-volume').value+'%'});
+k('karaoke-hide').onchange=e=>{songVideo.style.display=e.target.checked?'none':''};
+k('karaoke-offset').oninput=e=>kOffset(e.target.value);k('karaoke-reset-offset').onclick=()=>kOffset(0);
+k('karaoke-tone').onclick=async()=>{try{kAudio ||=new(window.AudioContext||window.webkitAudioContext)();await kAudio.resume();const f=261.63*2**(Number(k('karaoke-pitch').value)/12),now=kAudio.currentTime;[1,1.25,1.5].forEach((ratio,i)=>{const o=kAudio.createOscillator(),g=kAudio.createGain(),t=now+i*.18;o.type='triangle';o.frequency.value=f*ratio;g.gain.setValueAtTime(.001,t);g.gain.exponentialRampToValueAtTime(.15,t+.03);g.gain.exponentialRampToValueAtTime(.001,t+.5);o.connect(g);g.connect(kAudio.destination);o.start(t);o.stop(t+.51)})}catch(e){k('karaoke-status').textContent='No es pot reproduir el to de referència.'}};
+['timeupdate','seeked','play','pause','ended','loadedmetadata'].forEach(event=>songVideo.addEventListener(event,kSync));
+if(location.hash==='#karaoke')kVisibility(true);
+
 </script></body></html>
