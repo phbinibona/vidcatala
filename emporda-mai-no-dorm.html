@@ -18,10 +18,83 @@ header nav{justify-self:end;white-space:nowrap}header .brand{font-size:1.15rem}.
 
 video[data-cancons-player]{display:block;width:100%;max-width:none;height:auto;aspect-ratio:1;object-fit:contain;margin-inline:auto}
 @media(max-width:800px){video[data-cancons-player]{width:min(80%,35.2dvh)}}
+</style><style>
+:root{color-scheme:dark;--bg:#0e1723;--surface:#182433;--gold:#ffdc56;--text:#f6f8fb;--muted:#b9c6d7;--border:#34465a}
+body{background:var(--bg);color:var(--text);font-size:16px;line-height:1.55;font-family:Quicksand,system-ui,sans-serif}
+header,#cancons-banner{background:var(--surface);color:var(--gold);border-bottom:1px solid #4b4e39;box-shadow:0 4px 18px #0003}
+header a,#cancons-banner a,header strong{color:var(--gold)}
+header nav a,#cancons-banner .cancons-nav{color:#e7edf6}
+header nav{background:#263649;padding:5px 12px;border:1px solid #45566a;border-radius:8px}
+header img{border-radius:4px}
+h1,h2,h3{color:var(--gold)}h2{font-size:1.2rem}
+.card{background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:15px;box-shadow:0 5px 18px #0002}
+.question{border-color:var(--border)}
+button{background:var(--gold);color:#17202b;border:1px solid var(--gold);border-radius:8px;min-height:40px}
+button:hover{background:#ffe783}
+button.reset,button.secondary{background:#2b3a4e;color:#e7edf6;border-color:#51617a}
+input:not([type=radio]):not([type=checkbox]),select,textarea{background:#0f1927;color:var(--text);border:1px solid #52647a;border-radius:8px}
+input[type=radio],input[type=checkbox],progress{accent-color:var(--gold)}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid #78b9ff;outline-offset:2px}
+.lyrics{background:#0d1723;color:#b9c6d7;border:1px solid #415166;scrollbar-color:#576b82 #0d1723}
+.lyrics .lyric,.lyrics .lyric-line{background:transparent;color:#c8d3e0;border:0;min-height:0}
+.lyrics .lyric:hover,.lyrics .lyric-line:hover{background:#263a4f;color:white}
+.lyrics .lyric.active,.lyrics .lyric-line.active,.lyrics p.active{background:var(--gold);color:#182433;box-shadow:inset 3px 0 #e5b700}
+.lyrics .verb{color:#ffdc56}.lyrics .active .verb{color:#182433;background:transparent}
+.vocab,.notice,.summary{background:#0f1927;color:#e4eaf3;border:1px solid #34465a;border-radius:8px;padding:12px}
+.vocab strong,.summary strong,.badge{color:var(--gold)}
+.badge{background:#facc1520;border:1px solid #facc1555}
+.caption,.hint,.small,footer{color:var(--muted)}
+.good,.correct{color:#8be1a7}.bad,.incorrect{color:#ffadac}
+input.good{border-color:#8be1a7}input.bad{border-color:#ffadac}
+.opts button{background:#2b3a4e;color:var(--text);border:1px solid #52647a}
+.opts .right,button.right{background:#1c4c35!important;color:#caffdc;border-color:#8be1a7}.opts .wrong,button.wrong{background:#512a34!important;color:#ffd1d2;border-color:#ffadac}
+.picked{outline:2px solid var(--gold)}
+@media(max-width:800px){body{font-size:15px}.left,aside{background:var(--bg)}.card{padding:13px}}
+</style><style>
+/* Match the compact Tres llimones player and lyrics layout. */
+aside.left{min-width:0}
+aside.left .card{display:flex;flex-direction:column;align-items:center;gap:8px}
+aside.left video[data-cancons-player]{width:min(100%,42dvh,320px);height:auto;aspect-ratio:1;object-fit:contain;margin:0 auto}
+aside.left .lyrics{width:100%;height:var(--lyrics-height, 150px);min-height:128px;margin:0;padding:6px 8px;overflow-y:auto;overscroll-behavior:contain;font-size:14px;line-height:1.45;scrollbar-color:#576b82 #0d1723}
+aside.left .lyrics p{padding:4px 7px;margin:0;color:#c8d3e0;border-radius:5px}
+aside.left .lyrics p.active{background:#ffdc56;color:#17202b;font-weight:700;box-shadow:inset 3px 0 #d5a900}
+aside.left .lyrics p:focus-visible{outline:2px solid #78b9ff;outline-offset:-2px}
+@media(min-width:801px) and (min-height:360px){body{height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr) auto}main{width:100%;min-height:0;margin:0 auto;align-items:stretch}.left{position:static;min-height:0}.left .card{height:100%;margin:0;justify-content:center;overflow:auto}.right{min-height:0;overflow-y:auto;overscroll-behavior-y:contain;scrollbar-gutter:stable;padding-inline:4px 12px}footer{padding:8px;font-size:12px}}
+@media(max-width:800px){aside.left video[data-cancons-player]{width:min(80%,35.2dvh,320px)}aside.left .card{padding:9px}aside.left .lyrics{max-height:25dvh;min-height:115px}}
+@media(max-height:500px) and (orientation:landscape){main{display:grid;grid-template-columns:minmax(0,44%) minmax(0,1fr);gap:10px}.left{position:sticky;top:0}aside.left video[data-cancons-player]{width:min(100%,32dvh,240px)}aside.left .lyrics{min-height:88px;max-height:28dvh}.right{min-width:0}}
+</style>
+<style>
+#cancons-banner #karaoke-toggle{margin-left:auto;min-width:118px;text-align:center;background:#ffdc56;color:#17202b;padding:7px 13px;border-radius:8px;font-weight:700;white-space:nowrap}
+#cancons-banner .cancons-nav{margin-left:0}
+#karaoke-panel[hidden],#exercise-column[hidden],#karaoke-panel [hidden]{display:none!important}
+#karaoke-panel .card{margin-top:0}
+#karaoke-panel .k-note{font-size:14px;color:#b9c6d7;margin:5px 0 12px}
+#karaoke-panel .karaoke-row,#karaoke-panel .rec-controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+#karaoke-panel button:not(.k-primary){background:#2b3a4e;color:#f6f8fb;border-color:#52647a}
+#karaoke-panel button[aria-pressed=true],#karaoke-panel button.k-primary{background:#ffdc56;color:#17202b;border-color:#ffdc56}
+#karaoke-panel button:disabled{opacity:.45;cursor:not-allowed}
+#karaoke-panel label{display:block;margin:12px 0 4px;font-weight:700;font-size:14px}
+#karaoke-panel input[type=range]{width:100%;accent-color:#ffdc56;padding:0;cursor:pointer}
+#karaoke-panel select{width:100%;max-width:240px}
+#karaoke-panel h3{margin:0 0 8px;color:#ffdc56;font-size:17px}
+#karaoke-panel audio{display:block;width:100%;margin:10px 0}
+#karaoke-panel a[download]{background:#ffdc56;color:#17202b;padding:8px 10px;border-radius:8px;text-decoration:none;font-weight:700}
+#karaoke-panel .rec-clock,#karaoke-time{color:#b9c6d7;font-variant-numeric:tabular-nums}
+#karaoke-panel #rec-status{min-height:1.4em}
+@media(max-width:450px){#cancons-banner{gap:7px}#cancons-banner #karaoke-toggle{min-width:0;font-size:13px;padding:7px 9px}#cancons-banner .cancons-nav{padding:5px 7px;font-size:13px}}
+</style><style>
+.karaoke-display{display:none;width:100%;background:#080f19;border:1px solid #34465a;border-radius:12px;padding:clamp(12px,2.2vw,23px) 12px;text-align:center;min-height:175px;align-content:center;gap:12px}
+body.karaoke-mode aside.left #lyrics{display:none}
+body.karaoke-mode .karaoke-display{display:grid}
+.karaoke-display .sing-now{font-size:clamp(25px,3.2vw,38px);line-height:1.25;font-weight:800;color:#ffdc56;letter-spacing:-.015em;overflow-wrap:break-word;text-wrap:balance}
+.karaoke-display .sing-next{font-size:clamp(19px,2.2vw,25px);line-height:1.3;font-weight:600;color:#b9c6d7;text-wrap:balance}
+.karaoke-display .sing-caption{font-size:11px;font-weight:700;color:#8c9cb1;letter-spacing:.14em;text-transform:uppercase}
+@media(max-width:800px){.karaoke-display{min-height:130px;padding:11px 9px;gap:7px}.karaoke-display .sing-now{font-size:clamp(23px,5.3vw,31px)}.karaoke-display .sing-next{font-size:clamp(17px,3.8vw,22px)}}
+@media(max-height:500px) and (orientation:landscape){.karaoke-display{min-height:90px;padding:8px;gap:5px}.karaoke-display .sing-now{font-size:clamp(18px,3.5vh,25px)}.karaoke-display .sing-next{font-size:16px}.karaoke-display .sing-caption{display:none}}
 </style></head><body>
-<header id="cancons-banner"><img src="/bandera.jpg" alt=""><a href="/">VidCatalà</a><a class="cancons-nav" href="/tots#cancons">Cançons</a></header>
-<main><aside class="left"><div class="card"><video data-cancons-player id="song" controls playsinline preload="metadata" poster="assets/emporda.svg"><source src="assets/emporda.mp4" type="video/mp4"></video><div class="lyrics" id="lyrics" aria-label="Lletra sincronitzada" aria-live="off"></div></div></aside>
-<div class="right"><section class="card"><h2>Abans d'escoltar · Un territori singular</h2><p>Què et suggereixen les paraules <strong>tramuntana, suro, vinya</strong> i <strong>mar</strong>? Quina mena de paisatge imagines?</p><p class="vocab"><strong>Vocabulari:</strong> <em>alzina surera</em> (arbre del qual s'extreu el suro) · <em>recer</em> (lloc protegit del vent) · <em>plana</em> (terreny extens i pla) · <em>badia</em> (entrada del mar a la costa).</p></section>
+<header id="cancons-banner"><img src="/bandera.jpg" alt=""><a href="/">VidCatalà</a><a id="karaoke-toggle" href="#karaoke" aria-controls="karaoke-panel" aria-expanded="false">🎤 Karaoke</a><a class="cancons-nav" href="/tots#cancons">Cançons</a></header>
+<main><aside class="left"><div class="card"><video data-cancons-player id="song" controls playsinline preload="metadata" poster="assets/emporda.svg"><source src="assets/emporda.mp4" type="video/mp4"></video><div class="lyrics" id="lyrics" aria-label="Lletra sincronitzada" aria-live="off"></div><div class="karaoke-display" aria-label="Lletra de karaoke"><div class="sing-caption">Ara canta</div><div class="sing-now" id="sing-now"></div><div class="sing-next" id="sing-next"></div></div></div></aside>
+<div class="right" id="exercise-column"><section class="card"><h2>Abans d'escoltar · Un territori singular</h2><p>Què et suggereixen les paraules <strong>tramuntana, suro, vinya</strong> i <strong>mar</strong>? Quina mena de paisatge imagines?</p><p class="vocab"><strong>Vocabulari:</strong> <em>alzina surera</em> (arbre del qual s'extreu el suro) · <em>recer</em> (lloc protegit del vent) · <em>plana</em> (terreny extens i pla) · <em>badia</em> (entrada del mar a la costa).</p></section>
 <section class="card"><h2>Descobreix l'Empordà</h2><p>L'Empordà és una regió històrica del nord-est de Catalunya, a la província de Girona. Se sol distingir entre l'Alt Empordà, amb Figueres com a capital, i el Baix Empordà, amb la Bisbal d'Empordà com a capital. El territori combina planes agrícoles, pobles medievals, muntanyes i una costa mediterrània molt variada.</p><p>Un dels seus elements més característics és la <strong>tramuntana</strong>, un vent del nord que pot bufar amb molta força. Ha influït en el paisatge, en la vida quotidiana i també en la literatura i l'art. Entre els conreus tradicionals hi ha la vinya i l'olivera; les alzines sureres han estat importants per a la producció de suro.</p><p>L'Empordà també s'associa amb dues figures culturals destacades: <strong>Salvador Dalí</strong>, nascut a Figueres, i l'escriptor <strong>Josep Pla</strong>, nascut a Palafrugell. Pla va descriure amb una mirada molt personal la gent, la gastronomia i els paisatges d'aquest territori. Llofriu és a prop de Palafrugell; cal tenir present que Pla era sobretot un prosista, encara que la lletra evoqui un «poeta de Llofriu».</p><p>Però l'Empordà no és només una imatge turística: és també un territori viu, on conviuen activitats agrícoles, pesca, serveis i turisme. La pressió urbanística, la sequera i la protecció del litoral són alguns dels debats actuals sobre el seu futur.</p></section>
 <section class="card" id="reading"><h2>1 · Comprensió del text</h2><p class="caption">Tria la resposta que es desprèn del text.</p>
 <div class="question" data-answer="b"><strong>1.</strong> Quina afirmació descriu millor l'Empordà?<label><input type="radio" name="q1" value="a"> És exclusivament una zona de muntanya.</label><label><input type="radio" name="q1" value="b"> Combina paisatges de costa, plana i muntanya.</label><label><input type="radio" name="q1" value="c"> És una illa mediterrània.</label></div>
@@ -36,21 +109,36 @@ video[data-cancons-player]{display:block;width:100%;max-width:none;height:auto;a
 <section class="card" id="interpret"><h2>3 · Escolta i interpreta</h2><p>La cançó presenta un paisatge intens i ple de contrastos. Quina interpretació és més convincent?</p>
 <div class="question" data-answer="c"><strong>1.</strong> «Les alzines es dobleguen sota el jou del vent» suggereix…<label><input type="radio" name="i1" value="a"> una celebració de la calma.</label><label><input type="radio" name="i1" value="b"> que els arbres estan malalts.</label><label><input type="radio" name="i1" value="c"> la força de la natura sobre el paisatge.</label></div>
 <div class="question" data-answer="a"><strong>2.</strong> La presència del suro, la vinya i les oliveres contribueix a…<label><input type="radio" name="i2" value="a"> identificar un paisatge mediterrani concret.</label><label><input type="radio" name="i2" value="b"> descriure una gran ciutat industrial.</label><label><input type="radio" name="i2" value="c"> situar la cançó en un desert.</label></div><button onclick="checkRadio('interpret')">Comprova les respostes</button><p class="feedback" aria-live="polite"></p></section>
-</div></main><footer>VidCatalà · Aprèn català amb vídeos, cançons i cultura</footer>
+</div><div id="karaoke-panel" class="right" hidden aria-label="Karaoke">
+<section class="card"><h2>🎤 L’Empordà mai no dorm · Karaoke</h2><p class="k-note">Segueix la lletra i canta amb l’enregistrament original. No és un examen de cant.</p><div class="karaoke-row"><button type="button" class="k-primary" id="karaoke-play">▶ Reprodueix</button><button type="button" id="karaoke-restart">Reinicia</button><span id="karaoke-time">0:00 / 0:00</span></div><p class="k-note" id="karaoke-status" role="status"></p></section>
+<section class="card"><h3>To, ritme i volum</h3><label for="karaoke-pitch">Canvi de to: <span id="karaoke-pitch-value">0</span> semitons</label><input type="range" min="-6" max="6" step="1" value="0" id="karaoke-pitch"><div class="karaoke-row"><button type="button" data-k-pitch="-4">−4</button><button type="button" data-k-pitch="-2">−2</button><button type="button" data-k-pitch="0" aria-pressed="true">Original</button><button type="button" data-k-pitch="3">+3</button></div><p class="k-note" id="karaoke-pitch-note">El canvi de to també modifica el tempo.</p><label for="karaoke-speed">Velocitat (manté el to)</label><select id="karaoke-speed"><option value=".75">75% · Més lent</option><option value=".9">90%</option><option value="1" selected>100% · Original</option><option value="1.1">110%</option></select><label for="karaoke-volume">Volum de la cançó: <span id="karaoke-volume-value">100%</span></label><input type="range" min="0" max="100" value="100" id="karaoke-volume"><label for="karaoke-offset">Ajust de la lletra: <span id="karaoke-offset-value">0,0 s</span></label><input type="range" min="-5" max="5" step=".1" value="0" id="karaoke-offset"><p class="k-note">Un valor positiu retarda la lletra.</p></section>
+<section class="card" id="karaoke-recording">
+<h3>🎙 Enregistra la teva interpretació</h3>
+<p class="k-note">Canta amb l'enregistrament original i enregistra les dues veus. Fes servir auriculars per evitar l'eco. L'enregistrament és privat: no s'envia a cap servidor.</p>
+<label for="rec-original">Cançó a l'enregistrament: <span id="rec-original-value">65%</span></label>
+<input type="range" id="rec-original" min="0" max="100" value="65">
+<label for="rec-mic">La teva veu: <span id="rec-mic-value">100%</span></label>
+<input type="range" id="rec-mic" min="0" max="100" value="100">
+<p class="k-note">Pots ajustar el balanç abans de començar o mentre cantes. L'enregistrament comença al punt actual de la cançó.</p>
+<div class="rec-controls"><button type="button" class="k-primary" id="rec-start">● Enregistra</button><button type="button" id="rec-stop" disabled>■ Atura</button><span id="rec-clock" class="rec-clock">0:00</span></div>
+<p class="k-note" id="rec-status" role="status">Quan comencis, el navegador et demanarà permís per utilitzar el micròfon.</p>
+<div id="rec-result" hidden><audio id="rec-listen" controls preload="metadata" aria-label="Escolta la teva interpretació"></audio><div class="rec-controls"><a id="rec-download" download>⬇ Descarrega l'enregistrament</a><button type="button" id="rec-discard">Descarta</button></div><p class="k-note">Escolta el resultat o descarrega'l abans de sortir. Per fer una altra prova, prem «Enregistra».</p></div>
+</section></div></main><footer>VidCatalà · Aprèn català amb vídeos, cançons i cultura</footer>
 <script>
 function result(section,correct,total){const f=section.querySelector('.feedback');f.textContent=correct+' de '+total+' respostes correctes.'+(correct===total?' Molt bé!':' Revisa les respostes marcades.');f.className='feedback '+(correct===total?'good':'bad')}
-function checkRadio(id){const s=document.getElementById(id),qs=[...s.querySelectorAll('.question')];let n=0;qs.forEach(q=>{const a=q.querySelector('input:checked');const ok=a&&a.value===q.dataset.answer;if(ok)n++;q.style.background=ok?'#eaf7ee':'#fff2ef'});result(s,n,qs.length)}
-function checkSelect(id){const s=document.getElementById(id),qs=[...s.querySelectorAll('.question')];let n=0;qs.forEach(q=>{const ok=q.querySelector('select').value===q.dataset.answer;if(ok)n++;q.style.background=ok?'#eaf7ee':'#fff2ef'});result(s,n,qs.length)}
+function checkRadio(id){const s=document.getElementById(id),qs=[...s.querySelectorAll('.question')];let n=0;qs.forEach(q=>{const a=q.querySelector('input:checked');const ok=a&&a.value===q.dataset.answer;if(ok)n++;q.style.background=ok?'#1c4c35':'#512a34'});result(s,n,qs.length)}
+function checkSelect(id){const s=document.getElementById(id),qs=[...s.querySelectorAll('.question')];let n=0;qs.forEach(q=>{const ok=q.querySelector('select').value===q.dataset.answer;if(ok)n++;q.style.background=ok?'#1c4c35':'#512a34'});result(s,n,qs.length)}
 
 
 const versets = [[0,"Camins de pols de suro i sal"],[5.45,"El cel s'atura de cop i s'apaga"],[10.9,"Les alzines es dobleguen sota el jou del vent"],[16.35,"I la mar amaga secrets de fusta i de gent"],[21.8,"No hi ha recer possible en aquesta plana oberta"],[27.25,"On la mirada es perd en una claredat deserta"],[32.7,"Tot recordant els versos del gran poeta de Llofriu"],[38.15,"Descobrim que la pedra és l'únic que es manté viu"],[43.6,"Un paisatge de suro de vinya i d'oliveres velles"],[49.05,"Que s'allarga fins a fregar un univers d'estrelles"],[54.5,"Bona tramuntana que tot ho esborra"],[59.975,"Vent que neteja el cor i la porra"],[65.45,"Pedra i mar lligades de per vida"],[70.925,"En aquesta terra mai no oblidada"],[76.4,"L'home del mas s'arrecera darrere dels gruixuts murs"],[81.85,"Mentre els records s'acumulen en els racons foscs i obscurs"],[87.3,"S'olora ja de lluny l'olor a garbell i a terra molla"],[92.75,"Mentre la tramuntana implacable tot ho despulla i degolla"],[98.2,"No hi ha treva possible ni per a l'ànima ni per al camp"],[103.65,"Quan el cel s'il·lumina de sobte amb el primer llamp"],[109.1,"Així s'ha forjat el caràcter d'aquesta petita gent"],[114.55,"Tan durs com les roques i tan lliures com aquest vent"],[120,"Bona tramuntana que tot ho esborra"],[125.45,"Vent que neteja el cor i la porra"],[130.9,"Pedra i mar lligades de per vida"],[136.35,"En aquesta terra mai no oblidada"],[147.3,"L'Empordà mai no dorm sota el gran cel de blau intens"],[152.75,"En aquesta terra mai no oblidada"],[158.2,"L'Empordà mai no dorm sota el gran cel de blau intens"]];
 const lbox=document.getElementById('lyrics');
 const player=document.getElementById('song');
-let activeVerse=-1;
-versets.forEach(([time,caption])=>{let p=document.createElement('p');p.textContent=caption;p.title='Torna a escoltar aquest vers';p.style.cursor='pointer';p.addEventListener('click',()=>{player.currentTime=time;player.play().catch(()=>{});});lbox.append(p)});
-function followLyrics(){let now=player.currentTime;let ix=0;for(let i=0;i<versets.length;i++){if(versets[i][0]<=now)ix=i;else break}if(ix!==activeVerse){let p=lbox.children[ix];if(!p)return;Array.from(lbox.children).forEach(c=>c.classList.remove('active'));p.classList.add('active');const boxRect = lbox.getBoundingClientRect();
+let activeVerse=-1,karaokeOffset=0;
+versets.forEach(([time,caption])=>{let p=document.createElement('p');p.textContent=caption;p.title='Torna a escoltar aquest vers';p.style.cursor='pointer';p.tabIndex=0;const seek=()=>{player.currentTime=Math.max(0,time+karaokeOffset);followLyrics();player.play().catch(()=>{});};p.addEventListener('click',seek);p.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();seek()}});lbox.append(p)});
+function renderSingStage(ix){const a=document.getElementById("sing-now"),b=document.getElementById("sing-next");a.textContent=player.ended?"Final de la cançó":versets[ix]?.[1]||"♪";b.textContent=player.ended?"":versets[ix+1]?.[1]||"";}
+function followLyrics(){let now=player.currentTime-karaokeOffset;let ix=0;for(let i=0;i<versets.length;i++){if(versets[i][0]<=now)ix=i;else break}if(ix!==activeVerse){let p=lbox.children[ix];if(!p)return;Array.from(lbox.children).forEach(c=>c.classList.remove('active'));p.classList.add('active');const boxRect = lbox.getBoundingClientRect();
 const firstVisible = lbox.children[Math.min(Math.max(0, ix - 1), lbox.children.length - 4)];
-lbox.scrollTop += firstVisible.getBoundingClientRect().top - boxRect.top - lbox.clientTop - parseFloat(getComputedStyle(lbox).paddingTop);activeVerse=ix;}}
+lbox.scrollTop += firstVisible.getBoundingClientRect().top - boxRect.top - lbox.clientTop - parseFloat(getComputedStyle(lbox).paddingTop);activeVerse=ix;}renderSingStage(ix);}
 function fitLyricLines() {
   const lines = Array.from(lbox.children);
   const tallestFour = Math.max(...lines.slice(0, -3).map((_, start) =>
@@ -61,5 +149,64 @@ function fitLyricLines() {
 fitLyricLines();
 new ResizeObserver(fitLyricLines).observe(lbox);
 document.fonts.ready.then(fitLyricLines);
-player.addEventListener('timeupdate',followLyrics);player.addEventListener('seeked',followLyrics);
+player.addEventListener('timeupdate',followLyrics);player.addEventListener('seeked',followLyrics);player.addEventListener('play',followLyrics);player.addEventListener('ended',followLyrics);followLyrics();
+
+const k=id=>document.getElementById(id),kp=k('karaoke-panel'),kt=k('karaoke-toggle'),exercise=k('exercise-column');
+function kClock(t){return Number.isFinite(t)?Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0'):'0:00'}
+function kSync(){if(kp.hidden)return;k('karaoke-time').textContent=kClock(player.currentTime)+' / '+kClock(player.duration);k('karaoke-play').textContent=player.paused?'▶ Reprodueix':'⏸ Pausa'}
+function kPitch(n){n=Number(n);k('karaoke-pitch').value=n;k('karaoke-pitch-value').textContent=n>0?'+'+n:n;player.preservesPitch=n===0;player.playbackRate=2**(n/12);k('karaoke-speed').value='1';k('karaoke-pitch-note').textContent=n===0?'El canvi de to també modifica el tempo.':'Tempo: '+Math.round(player.playbackRate*100)+'%.';document.querySelectorAll('[data-k-pitch]').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.kPitch)===n)))}
+function kOffset(v){karaokeOffset=Number(v);k('karaoke-offset').value=v;k('karaoke-offset-value').textContent=karaokeOffset.toFixed(1).replace('.',',')+' s';followLyrics()}
+function kVisibility(show){kp.hidden=!show;exercise.hidden=show;document.body.classList.toggle("karaoke-mode",show);kt.setAttribute('aria-expanded',String(show));kt.textContent=show?'Exercicis':'🎤 Karaoke';kt.setAttribute('href',show?'#exercicis':'#karaoke');if(show){kp.scrollTop=0;renderSingStage(Math.max(0,activeVerse));kSync()}else{player.pause();kPitch(0);kOffset(0);activeVerse=-1;fitLyricLines();followLyrics()}}
+function routeKaraoke(){kVisibility(location.hash==="#karaoke")}kt.onclick=e=>{e.preventDefault();location.hash=kp.hidden?"karaoke":"exercicis"};window.addEventListener("hashchange",routeKaraoke);if(location.hash==="#karaoke")routeKaraoke();
+async function kPlay(){try{await player.play();k('karaoke-status').textContent=''}catch(e){k('karaoke-status').textContent='No s’ha pogut reproduir la cançó.'}}
+k('karaoke-play').onclick=()=>player.paused?kPlay():player.pause();k('karaoke-restart').onclick=()=>{player.currentTime=0;kPlay()};k('karaoke-pitch').oninput=e=>kPitch(e.target.value);document.querySelectorAll('[data-k-pitch]').forEach(b=>b.onclick=()=>kPitch(b.dataset.kPitch));k('karaoke-speed').onchange=e=>{const v=e.target.value;kPitch(0);k('karaoke-speed').value=v;player.preservesPitch=true;player.playbackRate=Number(v)};k('karaoke-volume').oninput=e=>player.volume=Number(e.target.value)/100;player.addEventListener('volumechange',()=>{k('karaoke-volume').value=Math.round(player.volume*100);k('karaoke-volume-value').textContent=k('karaoke-volume').value+'%'});k('karaoke-offset').oninput=e=>kOffset(e.target.value);['timeupdate','seeked','play','pause','ended','loadedmetadata'].forEach(e=>player.addEventListener(e,kSync));
+;(()=>{
+ const startBtn=k('rec-start'),stopBtn=k('rec-stop'),status=k('rec-status'),clock=k('rec-clock'),result=k('rec-result'),preview=k('rec-listen'),dl=k('rec-download');
+ let ctx,mediaSource,recorder,micStream,micNode,micGain,musicGain,mixDest,limit,parts=[],timer,startedAt,objectUrl,busy=false,ending=false;
+ const say=s=>status.textContent=s;
+ const supported=Boolean(navigator.mediaDevices?.getUserMedia&&window.MediaRecorder&&(window.AudioContext||window.webkitAudioContext));
+ if(!supported){startBtn.disabled=true;say('Aquest navegador no permet enregistrar. Prova Chrome, Edge o Firefox en un dispositiu amb micròfon.');return;}
+ function closeMic(){if(micStream){micStream.getTracks().forEach(t=>t.stop());micStream=null}for(const node of [micNode,micGain,musicGain,limit]){try{node?.disconnect()}catch(e){}}if(mediaSource&&musicGain){try{mediaSource.disconnect(musicGain)}catch(e){}}micNode=micGain=musicGain=limit=null;if(mixDest){mixDest.stream.getTracks().forEach(t=>t.stop());mixDest=null}}
+ function clearResult(){preview.pause();preview.removeAttribute('src');preview.load();dl.removeAttribute('href');if(objectUrl){URL.revokeObjectURL(objectUrl);objectUrl=null}result.hidden=true}
+ function controls(running){startBtn.disabled=running||busy;stopBtn.disabled=!running}
+ function setBalance(){const music=Number(k('rec-original').value)/100,mic=Number(k('rec-mic').value)/100;k('rec-original-value').textContent=Math.round(music*100)+'%';k('rec-mic-value').textContent=Math.round(mic*100)+'%';if(ctx&&musicGain&&micGain){musicGain.gain.setTargetAtTime(music,ctx.currentTime,.03);micGain.gain.setTargetAtTime(mic,ctx.currentTime,.03)}}
+ k('rec-original').oninput=setBalance;k('rec-mic').oninput=setBalance;
+ function finish(){if(!recorder||recorder.state==='inactive'||ending)return;ending=true;stopBtn.disabled=true;player.pause();clearInterval(timer);try{recorder.stop()}catch(e){closeMic();busy=false;ending=false;controls(false);say('No s’ha pogut finalitzar l’enregistrament.')}} 
+ stopBtn.onclick=finish;
+ startBtn.onclick=async()=>{
+  if(busy||recorder?.state==='recording')return; if(new URL(player.currentSrc||player.querySelector('source').src,document.baseURI).origin!==location.origin){say('La mescla amb la cançó està disponible quan aquesta versió es publiqui a VidCatalà. Aquesta és una vista prèvia privada.');return;}
+  busy=true;controls(false);player.pause();preview.pause();say('S’està preparant el micròfon…');
+  try{
+   if(!ctx){ctx=new(window.AudioContext||window.webkitAudioContext)();mediaSource=ctx.createMediaElementSource(player);mediaSource.connect(ctx.destination)}
+   await ctx.resume();
+   micStream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:false},video:false});
+   // Permission can arrive after the user has closed karaoke mode.
+   if(kp.hidden){closeMic();busy=false;controls(false);say('Mode karaoke tancat. No s’ha enregistrat res.');return}
+   if(ctx.state!=='running')await ctx.resume();
+   micNode=ctx.createMediaStreamSource(micStream);micGain=ctx.createGain();musicGain=ctx.createGain();mixDest=ctx.createMediaStreamDestination();limit=ctx.createDynamicsCompressor();
+   limit.threshold.value=-8;limit.knee.value=12;limit.ratio.value=8;limit.attack.value=.003;limit.release.value=.2;
+   mediaSource.connect(musicGain);musicGain.connect(limit);micNode.connect(micGain);micGain.connect(limit);limit.connect(mixDest);setBalance();
+   const mime=['audio/webm;codecs=opus','audio/mp4','audio/ogg;codecs=opus','audio/webm'].find(t=>MediaRecorder.isTypeSupported(t));recorder=mime?new MediaRecorder(mixDest.stream,{mimeType:mime}):new MediaRecorder(mixDest.stream);
+   parts=[];ending=false;
+   recorder.ondataavailable=e=>{if(e.data.size)parts.push(e.data)};
+   recorder.onerror=()=>{say('S’ha produït un error durant l’enregistrament.');finish()};
+   recorder.onstop=()=>{
+    clearInterval(timer);const type=recorder.mimeType||parts[0]?.type||'audio/webm',blob=new Blob(parts,{type});closeMic();busy=false;ending=false;controls(false);
+    if(blob.size>0){clearResult();objectUrl=URL.createObjectURL(blob);preview.src=objectUrl;dl.href=objectUrl;const extension=type.includes('mp4')?'m4a':type.includes('ogg')?'ogg':'webm';dl.download='emporda-mai-no-dorm-interpretacio.'+extension;result.hidden=false;say('Enregistrament acabat. Escolta’l o descarrega’l.')}
+    else{say('No s’ha enregistrat cap àudio. Torna-ho a provar.')}
+   };
+   micStream.getAudioTracks().forEach(track=>track.addEventListener('ended',finish,{once:true}));
+   if(player.ended)player.currentTime=0;
+   recorder.start(250);startedAt=performance.now();clock.textContent='0:00';timer=setInterval(()=>clock.textContent=kClock((performance.now()-startedAt)/1000),200);busy=false;controls(true);say('● Enregistrant la cançó i la teva veu…');await player.play();
+  }catch(e){if(recorder?.state==='recording'){finish()}else{closeMic();busy=false;ending=false;controls(false)}say(e.name==='NotAllowedError'?'No s’ha autoritzat el micròfon. Activa el permís i torna-ho a provar.':'No s’ha pogut iniciar l’enregistrament. Comprova el micròfon i torna-ho a provar.')}
+ };
+ player.addEventListener('pause',()=>{if(recorder?.state==='recording')finish()});player.addEventListener('ended',finish);
+ preview.addEventListener('play',()=>player.pause());player.addEventListener('play',()=>preview.pause());
+ k('rec-discard').onclick=()=>{clearResult();say('Enregistrament descartat.')};
+ kt.addEventListener('click',()=>{if(kp.hidden){finish();preview.pause()}});
+ window.addEventListener('pagehide',()=>{clearInterval(timer);closeMic();if(objectUrl)URL.revokeObjectURL(objectUrl)});
+})();
+
+
+
 </script></body></html>
