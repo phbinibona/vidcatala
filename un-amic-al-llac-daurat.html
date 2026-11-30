@@ -1,4 +1,4 @@
-<!doctype html><html lang="ca" translate="no"><meta charset="utf-8"><meta name="google" content="notranslate"><meta name="viewport" content="width=device-width,initial-scale=1"><title>VidCatalà · Un amic al llac daurat</title>
+<!doctype html><html lang="ca" translate="no"><head><meta charset="utf-8"><meta name="google" content="notranslate"><meta name="viewport" content="width=device-width,initial-scale=1"><title>VidCatalà · Un amic al llac daurat</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f6f6f3;color:#283440;font:16px/1.5 system-ui,sans-serif}header{background:#fc0;padding:12px 22px;display:flex;justify-content:space-between;align-items:center;gap:12px}header a{color:inherit;font-weight:700;text-decoration:none}h1{font-size:1.35rem;margin:0}main{max-width:1200px;margin:auto;padding:16px;display:grid;grid-template-columns:minmax(250px,42%) 1fr;gap:18px;align-items:start}aside,.card{background:white;border-radius:12px;padding:14px;box-shadow:0 3px 14px #0001}aside{position:sticky;top:8px}video{display:block;width:min(55%,260px);aspect-ratio:1;margin:auto;border-radius:8px;background:#111}.lyrics{max-height:10rem;overflow:auto;overflow-anchor:none;background:#f3f6f8;margin-top:8px;padding:5px 8px;border-radius:8px;font-size:.9rem}.lyrics button{display:block;text-align:left;width:100%;padding:3px 6px;background:transparent;font-weight:400}.lyrics button.active{background:#fff0a3;box-shadow:inset 3px 0 #bc8500}.card{margin-bottom:14px}h2{color:#20517a;font-size:1.15rem;margin:0 0 10px}label{display:block;margin:8px 0}select{display:block;max-width:100%;margin-top:4px}button,select{font:inherit;padding:5px 8px;border-radius:6px}button{background:#fc0;border:0;cursor:pointer;font-weight:650}output{display:block;margin-top:6px}select[data-correct=true]{background:#eaf7ee}select[data-correct=false]{background:#fff2ef}@media(max-width:800px){main{display:block;padding:10px}aside{position:static;margin-bottom:12px}header{display:grid;grid-template-columns:1fr auto;padding:10px 12px}header h1{grid-row:2;grid-column:1/-1;font-size:1.15rem}header nav{grid-row:1;grid-column:2}video{width:min(55%,24dvh)}}
 </style>
@@ -15,8 +15,120 @@
 video[data-cancons-player]{display:block;width:100%;max-width:none;height:auto;aspect-ratio:1;object-fit:contain;margin-inline:auto}
 @media(max-width:800px){video[data-cancons-player]{width:min(80%,35.2dvh)}}
 </style>
-<header id="cancons-banner"><img src="/bandera.jpg" alt=""><a href="/">VidCatalà</a><a class="cancons-nav" href="/tots#cancons">Cançons</a></header>
-<main><aside><video data-cancons-player controls playsinline preload="metadata" src="Un_amic_al_llac_daurat.mp4" aria-label="Un amic al llac daurat"></video><div class="lyrics" aria-label="Lletra sincronitzada"></div></aside><section aria-label="Exercicis"><div class="card"><h2>Abans d’escoltar</h2><p>Què pot passar quan un aneguet se sent sol i vol trobar un amic?</p></div><div id="activities"></div></section></main>
+<style>
+:root{color-scheme:dark;--bg:#0e1723;--surface:#182433;--gold:#ffdc56;--text:#f6f8fb;--muted:#b9c6d7;--border:#34465a}
+body{background:var(--bg);color:var(--text);font-size:16px;line-height:1.55;font-family:Quicksand,system-ui,sans-serif}
+header,#cancons-banner{background:var(--surface);color:var(--gold);border-bottom:1px solid #4b4e39;box-shadow:0 4px 18px #0003}
+header a,#cancons-banner a,header strong{color:var(--gold)}
+header nav a,#cancons-banner .cancons-nav{color:#e7edf6}
+header nav{background:#263649;padding:5px 12px;border:1px solid #45566a;border-radius:8px}
+header img{border-radius:4px}
+h1,h2,h3{color:var(--gold)}h2{font-size:1.2rem}
+.card{background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:15px;box-shadow:0 5px 18px #0002}
+.question{border-color:var(--border)}
+button{background:var(--gold);color:#17202b;border:1px solid var(--gold);border-radius:8px;min-height:40px}
+button:hover{background:#ffe783}
+button.reset,button.secondary{background:#2b3a4e;color:#e7edf6;border-color:#51617a}
+input:not([type=radio]):not([type=checkbox]),select,textarea{background:#0f1927;color:var(--text);border:1px solid #52647a;border-radius:8px}
+input[type=radio],input[type=checkbox],progress{accent-color:var(--gold)}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid #78b9ff;outline-offset:2px}
+.lyrics{background:#0d1723;color:#b9c6d7;border:1px solid #415166;scrollbar-color:#576b82 #0d1723}
+.lyrics .lyric,.lyrics .lyric-line{background:transparent;color:#c8d3e0;border:0;min-height:0}
+.lyrics .lyric:hover,.lyrics .lyric-line:hover{background:#263a4f;color:white}
+.lyrics .lyric.active,.lyrics .lyric-line.active,.lyrics p.active{background:var(--gold);color:#182433;box-shadow:inset 3px 0 #e5b700}
+.lyrics .verb{color:#ffdc56}.lyrics .active .verb{color:#182433;background:transparent}
+.vocab,.notice,.summary{background:#0f1927;color:#e4eaf3;border:1px solid #34465a;border-radius:8px;padding:12px}
+.vocab strong,.summary strong,.badge{color:var(--gold)}
+.badge{background:#facc1520;border:1px solid #facc1555}
+.caption,.hint,.small,footer{color:var(--muted)}
+.good,.correct{color:#8be1a7}.bad,.incorrect{color:#ffadac}
+input.good{border-color:#8be1a7}input.bad{border-color:#ffadac}
+.opts button{background:#2b3a4e;color:var(--text);border:1px solid #52647a}
+.opts .right,button.right{background:#1c4c35!important;color:#caffdc;border-color:#8be1a7}.opts .wrong,button.wrong{background:#512a34!important;color:#ffd1d2;border-color:#ffadac}
+.picked{outline:2px solid var(--gold)}
+@media(max-width:800px){body{font-size:15px}.left,aside{background:var(--bg)}.card{padding:13px}}
+
+#cancons-banner #karaoke-toggle{margin-left:auto;min-width:118px;text-align:center;background:#ffdc56;color:#17202b;padding:7px 13px;border-radius:8px;font-weight:700;white-space:nowrap}
+#cancons-banner .cancons-nav{margin-left:0}
+#karaoke-panel[hidden],#exercise-column[hidden],#karaoke-panel [hidden]{display:none!important}
+#karaoke-panel .card{margin-top:0}
+#karaoke-panel .k-note{font-size:14px;color:#b9c6d7;margin:5px 0 12px}
+#karaoke-panel .karaoke-row,#karaoke-panel .rec-controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+#karaoke-panel button:not(.k-primary){background:#2b3a4e;color:#f6f8fb;border-color:#52647a}
+#karaoke-panel button[aria-pressed=true],#karaoke-panel button.k-primary{background:#ffdc56;color:#17202b;border-color:#ffdc56}
+#karaoke-panel button:disabled{opacity:.45;cursor:not-allowed}
+#karaoke-panel label{display:block;margin:12px 0 4px;font-weight:700;font-size:14px}
+#karaoke-panel input[type=range]{width:100%;accent-color:#ffdc56;padding:0;cursor:pointer}
+#karaoke-panel select{width:100%;max-width:240px}
+#karaoke-panel h3{margin:0 0 8px;color:#ffdc56;font-size:17px}
+#karaoke-panel audio{display:block;width:100%;margin:10px 0}
+#karaoke-panel a[download]{background:#ffdc56;color:#17202b;padding:8px 10px;border-radius:8px;text-decoration:none;font-weight:700}
+#karaoke-panel .rec-clock,#karaoke-time{color:#b9c6d7;font-variant-numeric:tabular-nums}
+#karaoke-panel #rec-status{min-height:1.4em}
+@media(max-width:450px){#cancons-banner{gap:7px}#cancons-banner #karaoke-toggle{min-width:0;font-size:13px;padding:7px 9px}#cancons-banner .cancons-nav{padding:5px 7px;font-size:13px}}
+
+.karaoke-display{display:none;width:100%;background:#080f19;border:1px solid #34465a;border-radius:12px;padding:clamp(12px,2.2vw,23px) 12px;text-align:center;min-height:175px;align-content:center;gap:12px}
+body.karaoke-mode aside.left #lyrics{display:none}
+body.karaoke-mode .karaoke-display{display:grid}
+.karaoke-display .sing-now{font-size:clamp(25px,3.2vw,38px);line-height:1.25;font-weight:800;color:#ffdc56;letter-spacing:-.015em;overflow-wrap:break-word;text-wrap:balance}
+.karaoke-display .sing-next{font-size:clamp(19px,2.2vw,25px);line-height:1.3;font-weight:600;color:#b9c6d7;text-wrap:balance}
+.karaoke-display .sing-caption{font-size:11px;font-weight:700;color:#8c9cb1;letter-spacing:.14em;text-transform:uppercase}
+@media(max-width:800px){.karaoke-display{min-height:130px;padding:11px 9px;gap:7px}.karaoke-display .sing-now{font-size:clamp(23px,5.3vw,31px)}.karaoke-display .sing-next{font-size:clamp(17px,3.8vw,22px)}}
+@media(max-height:500px) and (orientation:landscape){.karaoke-display{min-height:90px;padding:8px;gap:5px}.karaoke-display .sing-now{font-size:clamp(18px,3.5vh,25px)}.karaoke-display .sing-next{font-size:16px}.karaoke-display .sing-caption{display:none}}
+
+#karaoke-toggle{display:inline-block;background:#ffdc56!important;color:#17202b!important;padding:7px 13px;border-radius:8px;font-weight:700;text-decoration:none}
+body.karaoke-mode #lyrics,body.karaoke-mode .lyrics-box{display:none!important}
+body.karaoke-mode .karaoke-display{display:grid!important}
+#karaoke-panel{min-width:0;align-self:stretch}
+#karaoke-panel .card{margin:0 0 12px}
+#karaoke-panel[hidden],#exercise-column[hidden]{display:none!important}
+#karaoke-toggle:focus-visible{outline:3px solid #78b9ff}
+@media(min-width:801px) and (min-height:360px){#karaoke-panel{overflow-y:auto;min-height:0;padding-right:8px}body.karaoke-mode aside video,body.karaoke-mode .lesson video{width:min(100%,42dvh,320px);max-height:42dvh;margin:auto}}
+@media(max-width:800px){#karaoke-panel{padding:8px 0}#karaoke-toggle{font-size:13px;padding:7px 9px}}
+
+#cancons-banner{display:flex;flex-wrap:nowrap;justify-content:flex-start;align-items:center;gap:12px;padding:12px 20px;background:#fc0;color:#283440;font:700 15px/1.55 Quicksand,Arial,sans-serif}
+#cancons-banner img{display:block;width:clamp(30px,8vw,48px);height:auto}
+#cancons-banner a{color:inherit;font:inherit;text-decoration:none}
+#cancons-banner .cancons-nav{margin-left:auto;text-decoration:underline;text-underline-offset:.2em}
+#cancons-banner a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+@media(max-width:800px){#cancons-banner{padding:10px 12px}}
+#cancons-banner{background:#182433;color:#ffdc56;border-bottom:1px solid #4b4e39}#cancons-banner a{color:#ffdc56}#cancons-banner #karaoke-toggle{margin-left:auto;color:#17202b}#cancons-banner .cancons-nav{margin-left:0;color:#e7edf6}
+:root{background:#0e1723;color:#f6f8fb}#cancons-banner{height:auto;position:sticky;top:0;z-index:10}
+#lyrics{background:#0d1723;color:#c8d3e0;border:1px solid #415166}#lyrics button{background:transparent;color:#c8d3e0;border:0;min-height:0}#lyrics button.active{background:#ffdc56;color:#17202b}#lyrics button.active mark{color:#17202b}#lyrics mark{background:transparent;color:#ffdc56}#lyrics .ca{color:#d7e9ff}#lyrics .en{color:#b9c6d7}#lyrics .lyric-pair.active .ca,#lyrics .lyric-pair.active .en{color:#17202b}#lyrics .si{color:#17202b}
+.karaoke-media{background:#182433;border:1px solid #34465a;border-radius:14px}
+body.karaoke-mode #lyrics-heading{display:none}
+body.karaoke-mode .karaoke-media{padding:16px;min-width:0;align-self:stretch;display:flex;flex-direction:column;justify-content:center;gap:8px;background:#182433;position:relative;top:auto}
+body.karaoke-mode aside.left.karaoke-media{padding:0}body.karaoke-mode aside.left.karaoke-media>.card{height:100%;display:flex;flex-direction:column;justify-content:center;gap:8px;padding:16px;margin:0}
+body.karaoke-mode .karaoke-media video{display:block;width:min(100%,42dvh,320px);height:auto;aspect-ratio:1;max-height:42dvh;object-fit:contain;margin:0 auto}
+#karaoke-panel>.card{padding:18px;margin:0 0 12px}
+#karaoke-panel input[type=range]{background:none;display:block;height:24px;margin:0}
+#karaoke-panel button{margin:0;min-height:40px;padding:7px 12px}
+@media(min-width:801px) and (min-height:500px){
+body.karaoke-mode{height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr)}
+body.karaoke-mode main{width:100%;max-width:1250px;min-height:0;align-items:stretch;padding:18px;grid-template-columns:minmax(0,44%) minmax(0,1fr);gap:20px}
+body.karaoke-mode main>.lesson{width:100%;min-height:0;display:grid;grid-template-columns:minmax(0,44%) minmax(0,1fr);gap:20px;align-items:stretch}
+body.karaoke-mode main:has(>.lesson){display:flex;flex-direction:column}
+body.karaoke-mode main:has(>.lesson)>.lesson{flex:1}
+body.karaoke-mode main>h1,body.karaoke-mode main>p{display:none}
+body.karaoke-mode #karaoke-panel{max-height:100%;overflow-y:auto;scrollbar-gutter:stable;min-height:0}
+}
+@media(max-width:800px){body.karaoke-mode main{display:block;padding:10px}body.karaoke-mode main>.lesson{display:block}body.karaoke-mode .karaoke-media{position:sticky;top:60px;z-index:2;padding:9px}body.karaoke-mode .karaoke-media video{width:min(80%,28dvh,250px);max-height:28dvh}body.karaoke-mode aside.left.karaoke-media>.card{padding:9px}#karaoke-panel>.card{padding:13px}}
+</style></head><body><header id="cancons-banner"><img src="/bandera.jpg" alt=""><a href="/">VidCatalà</a><a id="karaoke-toggle" href="#karaoke" aria-controls="karaoke-panel" aria-expanded="false">🎤 Karaoke</a><a class="cancons-nav" href="/tots#cancons">Cançons</a></header>
+<main><aside class="karaoke-media"><video data-cancons-player controls playsinline preload="metadata" src="Un_amic_al_llac_daurat.mp4" aria-label="Un amic al llac daurat"></video><div id="lyrics" class="lyrics" aria-label="Lletra sincronitzada"></div><div class="karaoke-display" aria-label="Lletra de karaoke"><div class="sing-caption">Ara canta</div><div class="sing-now" id="sing-now"></div><div class="sing-next" id="sing-next"></div></div></aside><section id="exercise-column" aria-label="Exercicis"><div class="card"><h2>Abans d’escoltar</h2><p>Què pot passar quan un aneguet se sent sol i vol trobar un amic?</p></div><div id="activities"></div></section><div id="karaoke-panel" class="karaoke-column" hidden aria-label="Karaoke">
+<section class="card"><h2>🎤 Un amic al llac daurat · Karaoke</h2><p class="k-note">Segueix la lletra i canta amb l’enregistrament original. No és un examen de cant.</p><div class="karaoke-row"><button type="button" class="k-primary" id="karaoke-play">▶ Reprodueix</button><button type="button" id="karaoke-restart">Reinicia</button><span id="karaoke-time">0:00 / 0:00</span></div><p class="k-note" id="karaoke-status" role="status"></p></section>
+<section class="card"><h3>To, ritme i volum</h3><label for="karaoke-pitch">Canvi de to: <span id="karaoke-pitch-value">0</span> semitons</label><input type="range" min="-6" max="6" step="1" value="0" id="karaoke-pitch"><div class="karaoke-row"><button type="button" data-k-pitch="-4">−4</button><button type="button" data-k-pitch="-2">−2</button><button type="button" data-k-pitch="0" aria-pressed="true">Original</button><button type="button" data-k-pitch="3">+3</button></div><p class="k-note" id="karaoke-pitch-note">El canvi de to també modifica el tempo.</p><label for="karaoke-speed">Velocitat (manté el to)</label><select id="karaoke-speed"><option value=".75">75% · Més lent</option><option value=".9">90%</option><option value="1" selected>100% · Original</option><option value="1.1">110%</option></select><label for="karaoke-volume">Volum de la cançó: <span id="karaoke-volume-value">100%</span></label><input type="range" min="0" max="100" value="100" id="karaoke-volume"><label for="karaoke-offset">Ajust de la lletra: <span id="karaoke-offset-value">0,0 s</span></label><input type="range" min="-5" max="5" step=".1" value="0" id="karaoke-offset"><p class="k-note">Un valor positiu retarda la lletra.</p></section>
+<section class="card" id="karaoke-recording">
+<h3>🎙 Enregistra la teva interpretació</h3>
+<p class="k-note">Canta amb l'enregistrament original i enregistra les dues veus. Fes servir auriculars per evitar l'eco. L'enregistrament és privat: no s'envia a cap servidor.</p>
+<label for="rec-original">Cançó a l'enregistrament: <span id="rec-original-value">65%</span></label>
+<input type="range" id="rec-original" min="0" max="100" value="65">
+<label for="rec-mic">La teva veu: <span id="rec-mic-value">100%</span></label>
+<input type="range" id="rec-mic" min="0" max="100" value="100">
+<p class="k-note">Pots ajustar el balanç abans de començar o mentre cantes. L'enregistrament comença al punt actual de la cançó.</p>
+<div class="rec-controls"><button type="button" class="k-primary" id="rec-start">● Enregistra</button><button type="button" id="rec-stop" disabled>■ Atura</button><span id="rec-clock" class="rec-clock">0:00</span></div>
+<p class="k-note" id="rec-status" role="status">Quan comencis, el navegador et demanarà permís per utilitzar el micròfon.</p>
+<div id="rec-result" hidden><audio id="rec-listen" controls preload="metadata" aria-label="Escolta la teva interpretació"></audio><div class="rec-controls"><a id="rec-download" download>⬇ Descarrega l'enregistrament</a><button type="button" id="rec-discard">Descarta</button></div><p class="k-note">Escolta el resultat o descarrega'l abans de sortir. Per fer una altra prova, prem «Enregistra».</p></div>
+</section></div></main>
 <script>
 const cues = [[12, 14, "En un bonic estany daurat"], [14, 16.0, "viu un aneguet molt bonic"], [16.0, 20.0, "viu un aneguet molt bonic"], [20.0, 24.0, "ell es sent molt abandonat"], [24.0, 28.0, "i vol trobar un bon amic"], [28.0, 32.0, "res no li sembla ben igual"], [32.0, 36.0, "ell camina a poc a poc"], [36.0, 40.0, "creu que el seu món és ideal"], [40.0, 44.0, "però no troba el seu propi lloc"], [44.0, 48.0, "Vola lliure petit ànec blanc"], [48.0, 52.0, "el teu vol és gran i bonic"], [52.0, 56.0, "porta la joia en el teu cant"], [56.0, 60.0, "ara ja tens un bon amic"], [60.0, 64.0, "vola lliure petit ànec blanc"], [64.0, 68.0, "el teu vol és gran i bonic"], [68.0, 72.0, "porta la joia en el teu cant"], [72.0, 76.0, "ara ja tens un bon amic"], [92, 94, "Finalment troba els seus iguals"], [94, 96.0, "en un llac de l'Empordà"], [96.0, 100.0, "en un llac de l'Empordà"], [100.0, 104.0, "els seus amics ja són reals"], [104.0, 108.0, "i amb ells ara pot jugar"], [108.0, 112.0, "mira el seu bell reflex a l'aigua"], [112.0, 116.0, "i somriu de felicitat"], [116.0, 120.0, "la seva ànima ara és lliure"], [120.0, 124.0, "en aquest bonic lloc tancat"], [124.0, 128.0, "Vola lliure petit ànec blanc"], [128.0, 132.0, "el teu vol és gran i bonic"], [132.0, 136.0, "porta la joia en el teu cant"], [136.0, 140.0, "ara ja tens un bon amic"], [140.0, 144.0, "vola lliure petit ànec blanc"], [144.0, 148.0, "el teu vol és gran i bonic"], [148.0, 152.0, "porta la joia en el teu cant"], [152.0, 156.0, "ara ja tens un bon amic"], [156.0, 159.0, "I així acaba la història bonica"], [159.0, 162.0, "de l'ànec que va ser feliç"], [162.0, 165.0, "ara canta de mica en mica"], [165.0, 168.0, "en el seu bell i nou país"]];
 const activities = [["1 · Comprensió de la cançó", [["Com se sent l’aneguet al principi?", ["Abandonat", "Enfadat", "Cansat"], 0], ["Què vol trobar?", ["Un lloc per dormir", "Un bon amic", "Un altre país"], 1], ["On troba els seus iguals?", ["A la mar", "En un riu", "En un llac de l’Empordà"], 2]]], ["2 · Paraules i expressions", [["Què vol dir «de mica en mica»?", ["Molt de pressa", "A poc a poc", "De tant en tant"], 1], ["Què és el «reflex» que veu l’ànec?", ["La seva imatge a l’aigua", "Una ombra entre els arbres", "Un altre ànec"], 0], ["Quina paraula té un significat semblant a «joia»?", ["Por", "Solitud", "Alegria"], 2]]], ["3 · Els possessius", [["L’ànec cerca el ___ propi lloc.", ["teu", "seu", "seus"], 1], ["Ànec blanc, el ___ vol és bonic!", ["teu", "teva", "seva"], 0], ["L’ànec juga amb els ___ amics.", ["seva", "seu", "seus"], 2]]]];
@@ -77,4 +189,65 @@ for (const [title, items] of activities) {
   };
   document.querySelector('#activities').append(form);
 }
-</script></html>
+</script><script>(()=>{const player=document.querySelector('video');let karaokeOffset=0;function cueList(){return cues.map(([start,end,text])=>({start,end,text}))}
+function followLyrics(){const cues=cueList(),t=player.currentTime-karaokeOffset;let ix=cues.findIndex(c=>t>=c.start&&t<c.end),next=ix>=0?ix+1:cues.findIndex(c=>c.start>t);document.getElementById('sing-now').textContent=player.ended?'Final de la cançó':ix>=0?cues[ix].text:'♪';document.getElementById('sing-next').textContent=player.ended?'':cues[next]?.text||''}
+const k=id=>document.getElementById(id),kp=k('karaoke-panel'),kt=k('karaoke-toggle'),exercise=k('exercise-column');
+function kClock(t){return Number.isFinite(t)?Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0'):'0:00'}
+function kSync(){if(kp.hidden)return;k('karaoke-time').textContent=kClock(player.currentTime)+' / '+kClock(player.duration);k('karaoke-play').textContent=player.paused?'▶ Reprodueix':'⏸ Pausa'}
+function kPitch(n){n=Number(n);k('karaoke-pitch').value=n;k('karaoke-pitch-value').textContent=n>0?'+'+n:n;player.preservesPitch=n===0;player.playbackRate=2**(n/12);k('karaoke-speed').value='1';k('karaoke-pitch-note').textContent=n===0?'El canvi de to també modifica el tempo.':'Tempo: '+Math.round(player.playbackRate*100)+'%.';document.querySelectorAll('[data-k-pitch]').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.kPitch)===n)))}
+function kOffset(v){karaokeOffset=Number(v);k('karaoke-offset').value=v;k('karaoke-offset-value').textContent=karaokeOffset.toFixed(1).replace('.',',')+' s';followLyrics()}
+function kVisibility(show){kp.hidden=!show;exercise.hidden=show;document.body.classList.toggle("karaoke-mode",show);kt.setAttribute('aria-expanded',String(show));kt.textContent=show?'Exercicis':'🎤 Karaoke';kt.href=show?'#exercicis':'#karaoke';if(show){kp.scrollTop=0;followLyrics();kSync()}else{player.pause();kPitch(0);kOffset(0)}}kt.onclick=e=>{e.preventDefault();location.hash=kp.hidden?"karaoke":"exercicis"};window.addEventListener("hashchange",()=>kVisibility(location.hash==="#karaoke"));
+async function kPlay(){try{await player.play();k('karaoke-status').textContent=''}catch(e){k('karaoke-status').textContent='No s’ha pogut reproduir la cançó.'}}
+k('karaoke-play').onclick=()=>player.paused?kPlay():player.pause();k('karaoke-restart').onclick=()=>{player.currentTime=0;kPlay()};k('karaoke-pitch').oninput=e=>kPitch(e.target.value);document.querySelectorAll('[data-k-pitch]').forEach(b=>b.onclick=()=>kPitch(b.dataset.kPitch));k('karaoke-speed').onchange=e=>{const v=e.target.value;kPitch(0);k('karaoke-speed').value=v;player.preservesPitch=true;player.playbackRate=Number(v)};k('karaoke-volume').oninput=e=>player.volume=Number(e.target.value)/100;player.addEventListener('volumechange',()=>{k('karaoke-volume').value=Math.round(player.volume*100);k('karaoke-volume-value').textContent=k('karaoke-volume').value+'%'});k('karaoke-offset').oninput=e=>kOffset(e.target.value);['timeupdate','seeked','play','pause','ended','loadedmetadata'].forEach(e=>player.addEventListener(e,kSync));
+;(()=>{
+ const startBtn=k('rec-start'),stopBtn=k('rec-stop'),status=k('rec-status'),clock=k('rec-clock'),result=k('rec-result'),preview=k('rec-listen'),dl=k('rec-download');
+ let ctx,mediaSource,recorder,micStream,micNode,micGain,musicGain,mixDest,limit,parts=[],timer,startedAt,objectUrl,busy=false,ending=false;
+ const say=s=>status.textContent=s;
+ const supported=Boolean(navigator.mediaDevices?.getUserMedia&&window.MediaRecorder&&(window.AudioContext||window.webkitAudioContext));
+ if(!supported){startBtn.disabled=true;say('Aquest navegador no permet enregistrar. Prova Chrome, Edge o Firefox en un dispositiu amb micròfon.');return;}
+ function closeMic(){if(micStream){micStream.getTracks().forEach(t=>t.stop());micStream=null}for(const node of [micNode,micGain,musicGain,limit]){try{node?.disconnect()}catch(e){}}if(mediaSource&&musicGain){try{mediaSource.disconnect(musicGain)}catch(e){}}micNode=micGain=musicGain=limit=null;if(mixDest){mixDest.stream.getTracks().forEach(t=>t.stop());mixDest=null}}
+ function clearResult(){preview.pause();preview.removeAttribute('src');preview.load();dl.removeAttribute('href');if(objectUrl){URL.revokeObjectURL(objectUrl);objectUrl=null}result.hidden=true}
+ function controls(running){startBtn.disabled=running||busy;stopBtn.disabled=!running}
+ function setBalance(){const music=Number(k('rec-original').value)/100,mic=Number(k('rec-mic').value)/100;k('rec-original-value').textContent=Math.round(music*100)+'%';k('rec-mic-value').textContent=Math.round(mic*100)+'%';if(ctx&&musicGain&&micGain){musicGain.gain.setTargetAtTime(music,ctx.currentTime,.03);micGain.gain.setTargetAtTime(mic,ctx.currentTime,.03)}}
+ k('rec-original').oninput=setBalance;k('rec-mic').oninput=setBalance;
+ function finish(){if(!recorder||recorder.state==='inactive'||ending)return;ending=true;stopBtn.disabled=true;player.pause();clearInterval(timer);try{recorder.stop()}catch(e){closeMic();busy=false;ending=false;controls(false);say('No s’ha pogut finalitzar l’enregistrament.')}} 
+ stopBtn.onclick=finish;
+ startBtn.onclick=async()=>{
+  if(busy||recorder?.state==='recording')return; if(new URL(player.currentSrc||(player.querySelector('source')?.src||player.src),document.baseURI).origin!==location.origin){say('La mescla amb la cançó està disponible quan aquesta versió es publiqui a VidCatalà. Aquesta és una vista prèvia privada.');return;}
+  busy=true;controls(false);player.pause();preview.pause();say('S’està preparant el micròfon…');
+  try{
+   if(!ctx){ctx=new(window.AudioContext||window.webkitAudioContext)();mediaSource=ctx.createMediaElementSource(player);mediaSource.connect(ctx.destination)}
+   await ctx.resume();
+   micStream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:false},video:false});
+   // Permission can arrive after the user has closed karaoke mode.
+   if(kp.hidden){closeMic();busy=false;controls(false);say('Mode karaoke tancat. No s’ha enregistrat res.');return}
+   if(ctx.state!=='running')await ctx.resume();
+   micNode=ctx.createMediaStreamSource(micStream);micGain=ctx.createGain();musicGain=ctx.createGain();mixDest=ctx.createMediaStreamDestination();limit=ctx.createDynamicsCompressor();
+   limit.threshold.value=-8;limit.knee.value=12;limit.ratio.value=8;limit.attack.value=.003;limit.release.value=.2;
+   mediaSource.connect(musicGain);musicGain.connect(limit);micNode.connect(micGain);micGain.connect(limit);limit.connect(mixDest);setBalance();
+   const mime=['audio/webm;codecs=opus','audio/mp4','audio/ogg;codecs=opus','audio/webm'].find(t=>MediaRecorder.isTypeSupported(t));recorder=mime?new MediaRecorder(mixDest.stream,{mimeType:mime}):new MediaRecorder(mixDest.stream);
+   parts=[];ending=false;
+   recorder.ondataavailable=e=>{if(e.data.size)parts.push(e.data)};
+   recorder.onerror=()=>{say('S’ha produït un error durant l’enregistrament.');finish()};
+   recorder.onstop=()=>{
+    clearInterval(timer);const type=recorder.mimeType||parts[0]?.type||'audio/webm',blob=new Blob(parts,{type});closeMic();busy=false;ending=false;controls(false);
+    if(blob.size>0){clearResult();objectUrl=URL.createObjectURL(blob);preview.src=objectUrl;dl.href=objectUrl;const extension=type.includes('mp4')?'m4a':type.includes('ogg')?'ogg':'webm';dl.download='un-amic-al-llac-daurat-interpretacio.'+extension;result.hidden=false;say('Enregistrament acabat. Escolta’l o descarrega’l.')}
+    else{say('No s’ha enregistrat cap àudio. Torna-ho a provar.')}
+   };
+   micStream.getAudioTracks().forEach(track=>track.addEventListener('ended',finish,{once:true}));
+   if(player.ended)player.currentTime=0;
+   recorder.start(250);startedAt=performance.now();clock.textContent='0:00';timer=setInterval(()=>clock.textContent=kClock((performance.now()-startedAt)/1000),200);busy=false;controls(true);say('● Enregistrant la cançó i la teva veu…');await player.play();
+  }catch(e){if(recorder?.state==='recording'){finish()}else{closeMic();busy=false;ending=false;controls(false)}say(e.name==='NotAllowedError'?'No s’ha autoritzat el micròfon. Activa el permís i torna-ho a provar.':'No s’ha pogut iniciar l’enregistrament. Comprova el micròfon i torna-ho a provar.')}
+ };
+ player.addEventListener('pause',()=>{if(recorder?.state==='recording')finish()});player.addEventListener('ended',finish);
+ preview.addEventListener('play',()=>player.pause());player.addEventListener('play',()=>preview.pause());
+ k('rec-discard').onclick=()=>{clearResult();say('Enregistrament descartat.')};
+ window.addEventListener('hashchange',()=>{if(kp.hidden){finish();preview.pause()}});
+ window.addEventListener('pagehide',()=>{clearInterval(timer);closeMic();if(objectUrl)URL.revokeObjectURL(objectUrl)});
+})();
+
+
+
+
+['timeupdate','seeked','play','ended','loadedmetadata'].forEach(e=>player.addEventListener(e,followLyrics));player.querySelector('track')?.addEventListener('load',followLyrics);if(location.hash==="#karaoke")kVisibility(true);followLyrics();
+})();</script></body></html>
