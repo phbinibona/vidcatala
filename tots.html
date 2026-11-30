@@ -348,75 +348,70 @@
 @media(max-width:820px){.songs-grid{padding:18px;margin:18px 10px 28px}.songs-grid .songs-intro{padding:18px}.songs-grid .card-content h3{font-size:.92rem}.songs-grid .card-content p{font-size:.8rem}}
 @media(max-width:560px){.songs-grid{padding:12px;gap:12px;margin:16px 8px 24px}.songs-grid .songs-intro{padding:15px}.songs-grid .song-approaches{grid-template-columns:1fr}.songs-grid .approach{padding:10px}.songs-grid .card-content{padding:10px 8px}.songs-grid .card-content h3{font-size:.82rem}.songs-grid .card-content p{font-size:.72rem}.songs-grid .song-actions{grid-template-columns:1fr;gap:6px;padding:0 8px 9px}.songs-grid .song-actions a{font-size:.8rem;min-height:35px}.songs-grid .section-title{font-size:1rem}}
 </style>
-</head>
+<style>
+html{scroll-padding-top:86px}
+.banner{position:sticky;top:0;z-index:10;padding:12px 18px}
+.banner-nav{display:flex;gap:9px;align-items:center}
+.banner-nav a{white-space:nowrap}
+.banner-nav a:hover,.banner-nav a:focus-visible{background:#182433;color:#ffdc56}
+.songs-grid{margin:12px auto 24px}
+.songs-grid .section-title{padding:10px 16px;margin-top:4px}
+.songs-grid .card-content{padding:11px 10px 12px}
+.songs-grid .card-content h3{margin:0}
+.resources{text-align:center;padding:10px 0 24px;font-size:.9rem}
+.resources a{color:#33465a}
+@media(max-width:820px){.songs-grid{margin:10px 10px 20px}}
+@media(max-width:560px){html{scroll-padding-top:112px}.banner{flex-wrap:wrap;align-items:center;gap:8px;padding:9px 12px}.banner img{width:35px}.banner-nav{margin-left:auto;gap:5px}.banner-nav a{padding:8px 10px;font-size:.76rem}.songs-grid{margin:8px 8px 20px}}
+</style></head>
 
-<body>
+<body id="top">
 
   <div class="banner">
     <div class="banner-left">
       <img src="bandera.png" alt="Bandera catalana">
-      <h1>VidCatalà · Cançons i vídeos</h1>
+      <h1>VidCatalà</h1>
     </div>
-    <a class='home-button' href='/'>← Inici</a>
+    <nav class="banner-nav" aria-label="Seccions d’activitats"><a class="home-button" href="/">Inici</a><a class="home-button" href="#cancons">Cançons</a><a class="home-button" href="#videos">Vídeos</a></nav>
   </div>
 
   <main>
-    <div class="intro" id="top">
-      <p>Tria si vols aprendre amb una cançó o amb un vídeo. Si comences a aprendre català, ves a «Per començar». Dins de cada grup, les activitats van de les més fàcils a les més avançades.</p>
-    </div>
-
-    <nav class="quick-nav" aria-label="Seccions d’activitats">
-      <a class="primary" href="#cancons">Cançons</a>
-      <a href="#videos">Vídeos</a>
-    </nav>
-
-    <p class="intro"><a href="/recursos">On més puc practicar el català?</a></p>
-
-    <section class="cards-grid songs-grid" aria-labelledby="cancons">
-      <div class="songs-intro"><div class="songs-kicker">VIDCATALÀ · CANÇONS</div><h2 id="cancons" class="section-title">Escolta, aprèn i canta</h2><p>Una mateixa cançó, dues maneres de gaudir-ne i practicar el català. Tria com vols escoltar-la.</p><div class="song-approaches"><div class="approach"><span class="approach-icon" aria-hidden="true">📖</span><div><h3>Escolta i aprèn</h3><p>Segueix la lletra sincronitzada i, quan n’hi ha, fes els exercicis de comprensió, vocabulari i gramàtica.</p></div></div><div class="approach karaoke-approach"><span class="approach-icon" aria-hidden="true">🎤</span><div><h3>Escolta i canta · Karaoke</h3><p>Canta amb la música i la lletra en gran format. Ajusta el ritme i el to, i enregistra la teva interpretació si vols.</p></div></div></div></div>
-      <nav class="quick-nav video-topics" aria-label="Grups de cançons">
-        <a href="#cancons-comencar">Per començar</a>
-        <a href="#cancons-gramatica">Gramàtica amb cançons</a>
-        <a href="#cancons-cultura">Cultura i societat</a>
-        <a href="#cancons-comprensio">Comprensió i vocabulari</a>
-      </nav>
-
+    <section class="cards-grid songs-grid" id="cancons" aria-label="Cançons">
       <h3 id="cancons-comencar" class="section-title">Per començar</h3>
-      <p class="section-note">Escolta salutacions i comiats i segueix la lletra mentre sona la música.</p>
+      
 
-      <article class="card featured song-card"><a class="song-card-link" href="/tres-llimones-per-favor"><div class="card-image"><div class="thumb-frame"><img src="assets/tres-llimones-per-favor.jpg" alt="" loading="lazy"></div></div><div class="card-content"><h3>Tres llimones, per favor</h3><p>A1 · Demana el preu, fes la comanda i paga al mercat d’Inca.</p></div></a><div class="song-actions" aria-label="Tria el mode"><a class="song-exercises" href="/tres-llimones-per-favor" aria-label="Exercicis: Tres llimones, per favor">📖 Exercicis</a><a class="song-karaoke" href="/tres-llimones-per-favor#karaoke" aria-label="Karaoke: Tres llimones, per favor">🎤 Karaoke</a></div></article>
+      <article class="card featured song-card"><a class="song-card-link" href="/tres-llimones-per-favor"><div class="card-image"><div class="thumb-frame"><img src="assets/tres-llimones-per-favor.jpg" alt="" loading="lazy"></div></div><div class="card-content"><h3>Tres llimones, per favor</h3></div></a></article>
       <article class="card featured song-card"><a class="song-card-link" href="/bon-dia-amic-meu">
       <div class="card-image"><div class="thumb-frame">
         <img src="assets/bon-dia-amic-meu.jpg" alt="" loading="lazy">
       </div></div>
       <div class="card-content"><h3>Bon dia, amic meu</h3>
-        <p>Salutacions i comiats. Escolta la cançó i segueix la lletra.</p>
+        
       </div>
-    </a><div class="song-actions" aria-label="Tria el mode"><a class="song-exercises" href="/bon-dia-amic-meu" aria-label="Activitat: Bon dia, amic meu">📖 Activitat</a><a class="song-karaoke" href="/bon-dia-amic-meu#karaoke" aria-label="Karaoke: Bon dia, amic meu">🎤 Karaoke</a></div></article>
+    </a></article>
 
       <article class="card featured song-card"><a class="song-card-link" href="/vora-el-foc">
       <div class="card-image"><div class="thumb-frame">
         <img src="assets/vora-el-foc.jpg" alt="Vora el foc" loading="lazy">
       </div></div>
       <div class="card-content"><h3>Vora el foc</h3>
-        <p>A2–B1 · Escolta, comparteix i parla sense pressa. Completa els versos i respon les preguntes.</p>
+        
       </div>
-    </a><div class="song-actions" aria-label="Tria el mode"><a class="song-exercises" href="/vora-el-foc" aria-label="Exercicis: Vora el foc">📖 Exercicis</a><a class="song-karaoke" href="/vora-el-foc#karaoke" aria-label="Karaoke: Vora el foc">🎤 Karaoke</a></div></article>
+    </a></article>
 
       <h3 id="cancons-gramatica" class="section-title">Gramàtica amb cançons</h3>
-      <p class="section-note">Practica les formes verbals i les estructures que apareixen a les lletres.</p>
+      
 
-      <article class="card featured song-card"><a class="song-card-link" href="/un-somriure-al-mirall"><div class="card-image"><div class="thumb-frame"><img src="assets/un-somriure-al-mirall.jpg" alt="" loading="lazy"></div></div><div class="card-content"><h3>Un somriure al mirall</h3><p>A2–B1 · Els verbs reflexius i pronominals. Escolta la cançó i practica amb sis exercicis.</p></div></a><div class="song-actions" aria-label="Tria el mode"><a class="song-exercises" href="/un-somriure-al-mirall" aria-label="Exercicis: Un somriure al mirall">📖 Exercicis</a><a class="song-karaoke" href="/un-somriure-al-mirall#karaoke" aria-label="Karaoke: Un somriure al mirall">🎤 Karaoke</a></div></article>
+      <article class="card featured song-card"><a class="song-card-link" href="/un-somriure-al-mirall"><div class="card-image"><div class="thumb-frame"><img src="assets/un-somriure-al-mirall.jpg" alt="" loading="lazy"></div></div><div class="card-content"><h3>Un somriure al mirall</h3></div></a></article>
 
       <article class="card featured song-card"><a class="song-card-link" href="/el-miratge-de-les-obligacions">
         <div class="card-image"><div class="thumb-frame"><img src="el-miratge-de-les-obligacions.jpg" alt="" loading="lazy"></div></div>
-        <div class="card-content"><h3>El miratge de les obligacions</h3><p>B2 · Consells i obligacions</p></div>
-      </a><div class="song-actions" aria-label="Tria el mode"><a class="song-exercises" href="/el-miratge-de-les-obligacions" aria-label="Exercicis: El miratge de les obligacions">📖 Exercicis</a><a class="song-karaoke" href="/el-miratge-de-les-obligacions#karaoke" aria-label="Karaoke: El miratge de les obligacions">🎤 Karaoke</a></div></article>
+        <div class="card-content"><h3>El miratge de les obligacions</h3></div>
+      </a></article>
 
       <article class="card featured song-card"><a class="song-card-link" href="/el-repos-es-necessari">
         <div class="card-image"><div class="thumb-frame"><img src="el-repos-es-necessari.jpg" alt="" loading="lazy"></div></div>
-        <div class="card-content"><h3>El repòs és necessari</h3><p>Imperatiu afirmatiu i negatiu</p></div>
-      </a><div class="song-actions" aria-label="Tria el mode"><a class="song-exercises" href="/el-repos-es-necessari" aria-label="Exercicis: El repòs és necessari">📖 Exercicis</a><a class="song-karaoke" href="/el-repos-es-necessari#karaoke" aria-label="Karaoke: El repòs és necessari">🎤 Karaoke</a></div></article>
+        <div class="card-content"><h3>El repòs és necessari</h3></div>
+      </a></article>
 
       <article class="card featured song-card"><a class="song-card-link" href="/el-patro-que-flueix">
         <div class="card-image"><div class="thumb-frame">
@@ -424,9 +419,9 @@
         </div></div>
         <div class="card-content">
           <h3>El patró que flueix</h3>
-          <p>Segueix la lletra i practica els verbs en –ir amb dos exercicis.</p>
+          
         </div>
-      </a><div class="song-actions" aria-label="Tria el mode"><a class="song-exercises" href="/el-patro-que-flueix" aria-label="Exercicis: El patró que flueix">📖 Exercicis</a><a class="song-karaoke" href="/el-patro-que-flueix#karaoke" aria-label="Karaoke: El patró que flueix">🎤 Karaoke</a></div></article>
+      </a></article>
 
       <article class="card featured song-card"><a class="song-card-link" href="/el-cami-trobaras">
         <div class="card-image"><div class="thumb-frame">
@@ -434,9 +429,9 @@
         </div></div>
         <div class="card-content">
           <h3>El camí trobaràs</h3>
-          <p>Segueix la lletra i practica el futur amb tres exercicis.</p>
+          
         </div>
-      </a><div class="song-actions" aria-label="Tria el mode"><a class="song-exercises" href="/el-cami-trobaras" aria-label="Exercicis: El camí trobaràs">📖 Exercicis</a><a class="song-karaoke" href="/el-cami-trobaras#karaoke" aria-label="Karaoke: El camí trobaràs">🎤 Karaoke</a></div></article>
+      </a></article>
 
       <article class="card featured song-card"><a class="song-card-link" href="/les-hores-com-a-flors">
         <div class="card-image"><div class="thumb-frame">
@@ -444,39 +439,39 @@
         </div></div>
         <div class="card-content">
           <h3>Les hores com a flors</h3>
-          <p>Segueix la lletra i practica l’imperfet amb tres exercicis.</p>
+          
         </div>
-      </a><div class="song-actions" aria-label="Tria el mode"><a class="song-exercises" href="/les-hores-com-a-flors" aria-label="Exercicis: Les hores com a flors">📖 Exercicis</a><a class="song-karaoke" href="/les-hores-com-a-flors#karaoke" aria-label="Karaoke: Les hores com a flors">🎤 Karaoke</a></div></article>
+      </a></article>
 
-      <article class="card featured song-card"><a class="song-card-link" href="/entre-ahir-i-avui"><div class="card-image"><div class="thumb-frame"><img src="assets/entre-ahir-i-avui.jpg" alt="Entre ahir i avui" loading="lazy"></div></div><div class="card-content"><h3>Entre ahir i avui</h3><p>A2–B1 · Practica el passat perifràstic i el perfet amb música.</p></div></a><div class="song-actions" aria-label="Tria el mode"><a class="song-exercises" href="/entre-ahir-i-avui" aria-label="Exercicis: Entre ahir i avui">📖 Exercicis</a><a class="song-karaoke" href="/entre-ahir-i-avui#karaoke" aria-label="Karaoke: Entre ahir i avui">🎤 Karaoke</a></div></article>
+      <article class="card featured song-card"><a class="song-card-link" href="/entre-ahir-i-avui"><div class="card-image"><div class="thumb-frame"><img src="assets/entre-ahir-i-avui.jpg" alt="Entre ahir i avui" loading="lazy"></div></div><div class="card-content"><h3>Entre ahir i avui</h3></div></a></article>
 
       <article class="card featured song-card"><a class="song-card-link" href="/raco-felic">
         <div class="card-image"><div class="thumb-frame">
           <img src="assets/raco-felic.jpg" alt="" loading="lazy">
         </div></div>
         <div class="card-content"><h3>Racó feliç</h3>
-          <p>Lletra en català i anglès. Practica les frases condicionals amb «si».</p>
+          
         </div>
-      </a><div class="song-actions" aria-label="Tria el mode"><a class="song-exercises" href="/raco-felic" aria-label="Exercicis: Racó feliç">📖 Exercicis</a><a class="song-karaoke" href="/raco-felic#karaoke" aria-label="Karaoke: Racó feliç">🎤 Karaoke</a></div></article>
+      </a></article>
 
       <article class="card featured song-card"><a class="song-card-link" href="/sostre-d-estels">
         <div class="card-image"><div class="thumb-frame"><img src="assets/sostre-d-estels.jpg" alt="" loading="lazy"></div></div>
-        <div class="card-content"><h3>Sostre d’estels</h3><p>B1 · Escolta la cançó i practica el present de subjuntiu.</p></div>
-      </a><div class="song-actions" aria-label="Tria el mode"><a class="song-exercises" href="/sostre-d-estels" aria-label="Exercicis: Sostre d’estels">📖 Exercicis</a><a class="song-karaoke" href="/sostre-d-estels#karaoke" aria-label="Karaoke: Sostre d’estels">🎤 Karaoke</a></div></article>
+        <div class="card-content"><h3>Sostre d’estels</h3></div>
+      </a></article>
 
       <h3 id="cancons-cultura" class="section-title">Cultura i societat</h3>
-      <p class="section-note">Descobreix l’Empordà i escolta cançons que parlen de fronteres, memòria i turisme.</p>
+      
 
-      <article class="card featured song-card"><a class="song-card-link" href="/emporda-mai-no-dorm"><div class="card-image"><div class="thumb-frame"><img src="assets/emporda.svg" alt="Paisatge de l'Empordà" loading="lazy"></div></div><div class="card-content"><h3>L'Empordà mai no dorm</h3><p>B1 · Tramuntana, paisatge i cultura. Text sobre l'Empordà i exercicis interactius.</p></div></a><div class="song-actions" aria-label="Tria el mode"><a class="song-exercises" href="/emporda-mai-no-dorm" aria-label="Exercicis: L'Empordà mai no dorm">📖 Exercicis</a><a class="song-karaoke" href="/emporda-mai-no-dorm#karaoke" aria-label="Karaoke: L'Empordà mai no dorm">🎤 Karaoke</a></div></article>
+      <article class="card featured song-card"><a class="song-card-link" href="/emporda-mai-no-dorm"><div class="card-image"><div class="thumb-frame"><img src="assets/emporda.svg" alt="Paisatge de l'Empordà" loading="lazy"></div></div><div class="card-content"><h3>L'Empordà mai no dorm</h3></div></a></article>
 
       <article class="card featured song-card"><a class="song-card-link" href="/murs-de-paper">
         <div class="card-image"><div class="thumb-frame">
           <img src="assets/murs-de-paper.jpg" alt="" loading="lazy">
         </div></div>
         <div class="card-content"><h3>Murs de paper</h3>
-          <p>B2–C1 · Llengua, memòria i fronteres. Introducció parlada, cançó i tres exercicis.</p>
+          
         </div>
-      </a><div class="song-actions" aria-label="Tria el mode"><a class="song-exercises" href="/murs-de-paper" aria-label="Exercicis: Murs de paper">📖 Exercicis</a><a class="song-karaoke" href="/murs-de-paper#karaoke" aria-label="Karaoke: Murs de paper">🎤 Karaoke</a></div></article>
+      </a></article>
 
       <article class="card featured song-card"><a class="song-card-link" href="/paradis-sense-duty-free">
         <div class="card-image"><div class="thumb-frame">
@@ -484,48 +479,48 @@
         </div></div>
         <div class="card-content">
           <h3>Paradís sense duty free</h3>
-          <p>B2–C1 · Rap sobre el turisme, la memòria i els recursos de les Illes Balears.</p>
+          
         </div>
-      </a><div class="song-actions" aria-label="Tria el mode"><a class="song-exercises" href="/paradis-sense-duty-free" aria-label="Exercicis: Paradís sense duty free">📖 Exercicis</a><a class="song-karaoke" href="/paradis-sense-duty-free#karaoke" aria-label="Karaoke: Paradís sense duty free">🎤 Karaoke</a></div></article>
+      </a></article>
 
       <h3 id="cancons-comprensio" class="section-title">Comprensió i vocabulari</h3>
-      <p class="section-note">Segueix la lletra mentre escoltes i treballa el vocabulari de cada cançó.</p>
+      
 
       <article class="card featured song-card"><a class="song-card-link" href="/el-vei-que-va-guanyar-la-loteria">
         <div class="card-image"><div class="thumb-frame">
           <img src="el-vei-que-va-guanyar-la-loteria.jpg" alt="" loading="lazy">
         </div></div>
         <div class="card-content"><h3>El veí que va guanyar la loteria</h3>
-          <p>Segueix la cançó amb subtítols en català i practica la comprensió i el vocabulari.</p>
+          
         </div>
-      </a><div class="song-actions" aria-label="Tria el mode"><a class="song-exercises" href="/el-vei-que-va-guanyar-la-loteria" aria-label="Exercicis: El veí que va guanyar la loteria">📖 Exercicis</a><a class="song-karaoke" href="/el-vei-que-va-guanyar-la-loteria#karaoke" aria-label="Karaoke: El veí que va guanyar la loteria">🎤 Karaoke</a></div></article>
+      </a></article>
 
       <article class="card featured song-card"><a class="song-card-link" href="/un-amic-al-llac-daurat">
         <div class="card-image"><div class="thumb-frame">
           <img src="assets/un-amic-al-llac-daurat.jpg" alt="" loading="lazy">
         </div></div>
         <div class="card-content"><h3>Un amic al llac daurat</h3>
-          <p>Escolta la cançó i segueix la lletra sincronitzada amb el vídeo.</p>
+          
         </div>
-      </a><div class="song-actions" aria-label="Tria el mode"><a class="song-exercises" href="/un-amic-al-llac-daurat" aria-label="Exercicis: Un amic al llac daurat">📖 Exercicis</a><a class="song-karaoke" href="/un-amic-al-llac-daurat#karaoke" aria-label="Karaoke: Un amic al llac daurat">🎤 Karaoke</a></div></article>
+      </a></article>
 
       <article class="card featured song-card"><a class="song-card-link" href="/set-camins-de-llum">
         <div class="card-image"><div class="thumb-frame">
           <img src="assets/set-camins-de-llum.jpg" alt="" loading="lazy">
         </div></div>
         <div class="card-content"><h3>Set camins de llum</h3>
-          <p>B1 · Escolta la cançó i practica la comprensió i el vocabulari.</p>
+          
         </div>
-      </a><div class="song-actions" aria-label="Tria el mode"><a class="song-exercises" href="/set-camins-de-llum" aria-label="Exercicis: Set camins de llum">📖 Exercicis</a><a class="song-karaoke" href="/set-camins-de-llum#karaoke" aria-label="Karaoke: Set camins de llum">🎤 Karaoke</a></div></article>
+      </a></article>
 
       <article class="card featured song-card"><a class="song-card-link" href="/mes-amunt-que-el-vent">
       <div class="card-image"><div class="thumb-frame">
         <img src="assets/mes-amunt-que-el-vent.jpg" alt="Més amunt que el vent" loading="lazy">
       </div></div>
       <div class="card-content"><h3>Més amunt que el vent</h3>
-        <p>B1 · Llibertat, natura i emocions. Practica el vocabulari, la comprensió i les expressions.</p>
+        
       </div>
-    </a><div class="song-actions" aria-label="Tria el mode"><a class="song-exercises" href="/mes-amunt-que-el-vent" aria-label="Exercicis: Més amunt que el vent">📖 Exercicis</a><a class="song-karaoke" href="/mes-amunt-que-el-vent#karaoke" aria-label="Karaoke: Més amunt que el vent">🎤 Karaoke</a></div></article>
+    </a></article>
       <div class="back-top"><a href="#top">↑ Torna a dalt</a></div>
     </section>
 
@@ -843,6 +838,7 @@
       <div class="back-top"><a href="#top">↑ Torna a dalt</a></div>
     </section>
   </main>
+  <footer class="resources"><a href="/recursos">On més puc practicar el català?</a></footer>
 </body>
 </html>
 
