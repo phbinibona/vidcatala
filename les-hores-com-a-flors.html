@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ca" translate="no">
+<html lang="ca" translate="no" class="notranslate">
 <head><meta name="google" content="notranslate">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -172,7 +172,9 @@ body.karaoke-mode .karaoke-media>.card video{flex-shrink:0}
 body.karaoke-mode>h1{display:none}
 @media(min-width:801px) and (min-height:500px){body.karaoke-mode .karaoke-media>.card{height:100%}}
 @media(max-width:800px){body.karaoke-mode .karaoke-media>.card{padding:9px}}
-</style></head>
+</style><link rel="stylesheet" href="/assets/karaoke-focus.css">
+<script defer src="/assets/karaoke-focus.js"></script>
+</head>
 <body>
 <header id="cancons-banner"><img src="/bandera.jpg" alt=""><a href="/">VidCatalà</a><a id="karaoke-toggle" href="#karaoke" aria-controls="karaoke-panel" aria-expanded="false">🎤 Karaoke</a><a class="cancons-nav" href="/tots#cancons">Cançons</a></header>
 <main>
@@ -220,7 +222,7 @@ body.karaoke-mode>h1{display:none}
       <output aria-live="polite"></output>
     </form>
   </section><div id="karaoke-panel" class="karaoke-column" hidden aria-label="Karaoke">
-<section class="card"><h2>🎤 Les hores com a flors · Karaoke</h2><p class="k-note">Segueix la lletra i canta amb l’enregistrament original. No és un examen de cant.</p><div class="karaoke-row"><button type="button" class="k-primary" id="karaoke-play">▶ Reprodueix</button><button type="button" id="karaoke-restart">Reinicia</button><span id="karaoke-time">0:00 / 0:00</span></div><p class="k-note" id="karaoke-status" role="status"></p></section>
+<section class="card"><h2>🎤 Les hores com a flors · Karaoke</h2><p class="k-note">Segueix la lletra i canta amb l’enregistrament original. No és un examen de cant.</p><div class="karaoke-row"><button type="button" class="k-primary" id="karaoke-play">▶ Reprodueix</button><button type="button" id="karaoke-restart">Reinicia</button><button type="button" id="karaoke-focus-toggle" aria-pressed="false" title="Mostra només el vídeo i la lletra">⛶ Pantalla completa</button><span id="karaoke-time">0:00 / 0:00</span></div><p class="k-note" id="karaoke-status" role="status"></p></section>
 <section class="card"><h3>To, ritme i volum</h3><label for="karaoke-pitch">Canvi de to: <span id="karaoke-pitch-value">0</span> semitons</label><input type="range" min="-6" max="6" step="1" value="0" id="karaoke-pitch"><div class="karaoke-row"><button type="button" data-k-pitch="-4">−4</button><button type="button" data-k-pitch="-2">−2</button><button type="button" data-k-pitch="0" aria-pressed="true">Original</button><button type="button" data-k-pitch="3">+3</button></div><p class="k-note" id="karaoke-pitch-note">El canvi de to també modifica el tempo.</p><label for="karaoke-speed">Velocitat (manté el to)</label><select id="karaoke-speed"><option value=".75">75% · Més lent</option><option value=".9">90%</option><option value="1" selected>100% · Original</option><option value="1.1">110%</option></select><label for="karaoke-volume">Volum de la cançó: <span id="karaoke-volume-value">100%</span></label><input type="range" min="0" max="100" value="100" id="karaoke-volume"><label for="karaoke-offset">Ajust de la lletra: <span id="karaoke-offset-value">0,0 s</span></label><input type="range" min="-5" max="5" step=".1" value="0" id="karaoke-offset"><p class="k-note">Un valor positiu retarda la lletra.</p></section>
 <section class="card" id="karaoke-recording">
 <h3>🎙 Enregistra la teva interpretació</h3>
