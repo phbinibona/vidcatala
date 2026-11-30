@@ -180,6 +180,14 @@ body.karaoke-mode #karaoke-panel{max-height:100%;overflow-y:auto;scrollbar-gutte
 #exercise-column .pick.wrong{background:#512a34;color:#ffd1d2}
 body.karaoke-mode>h1{display:none}
 body.karaoke-mode .karaoke-media{aspect-ratio:auto}
+</style><style>
+@media(min-width:801px) and (min-height:500px){
+body.karaoke-mode{overflow:hidden}
+body.karaoke-mode main{height:100%;max-height:100%;overflow:hidden;margin:0 auto;grid-template-rows:minmax(0,1fr)}
+body.karaoke-mode main>.lesson{height:100%;grid-template-rows:minmax(0,1fr);overflow:hidden}
+body.karaoke-mode .karaoke-media{min-height:0;overflow:hidden}
+body.karaoke-mode #karaoke-panel{height:100%;max-height:100%;overflow-y:auto;overscroll-behavior-y:contain}
+}
 </style></head>
 <body>
 <header id="cancons-banner"><img src="/bandera.jpg" alt=""><a href="/">VidCatalà</a><a id="karaoke-toggle" href="#karaoke" aria-controls="karaoke-panel" aria-expanded="false">🎤 Karaoke</a><a class="cancons-nav" href="/tots#cancons">Cançons</a></header>
