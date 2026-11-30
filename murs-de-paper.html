@@ -151,7 +151,7 @@ body.karaoke-mode .karaoke-display{display:grid!important}
 #cancons-banner .cancons-nav{margin-left:auto;text-decoration:underline;text-underline-offset:.2em}
 #cancons-banner a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
 @media(max-width:800px){#cancons-banner{padding:10px 12px}}
-#cancons-banner{background:#182433;color:#ffdc56;border-bottom:1px solid #4b4e39}#cancons-banner a{color:#ffdc56}#cancons-banner #karaoke-toggle{margin-left:auto;color:#17202b}#cancons-banner .cancons-nav{margin-left:0;color:#e7edf6}</style><link rel="stylesheet" href="/assets/karaoke-focus.css?v=mode-nav-1">
+#cancons-banner{background:#182433;color:#ffdc56;border-bottom:1px solid #4b4e39}#cancons-banner a{color:#ffdc56}#cancons-banner #karaoke-toggle{margin-left:auto;color:#17202b}#cancons-banner .cancons-nav{margin-left:0;color:#e7edf6}</style><link rel="stylesheet" href="/assets/karaoke-focus.css?v=compact-controls-1">
 <script defer src="/assets/karaoke-focus.js?v=mode-nav-1"></script>
 </head>
 <body>
@@ -257,19 +257,27 @@ body.karaoke-mode .karaoke-display{display:grid!important}
       </form>
     </section>
   </section><div id="karaoke-panel" class="karaoke-column" hidden aria-label="Karaoke">
-<section class="card"><h2>🎤 Murs de paper · Karaoke</h2><p class="k-note">Segueix la lletra i canta amb l’enregistrament original. No és un examen de cant.</p><div class="karaoke-row"><button type="button" class="k-primary" id="karaoke-play">▶ Reprodueix</button><button type="button" id="karaoke-restart">Reinicia</button><button type="button" id="karaoke-focus-toggle" aria-pressed="false" title="Mostra només el vídeo i la lletra">⛶ Pantalla completa</button><span id="karaoke-time">0:00 / 0:00</span></div><p class="k-note" id="karaoke-status" role="status"></p></section>
-<section class="card"><h3>To, ritme i volum</h3><label for="karaoke-pitch">Canvi de to: <span id="karaoke-pitch-value">0</span> semitons</label><input type="range" min="-6" max="6" step="1" value="0" id="karaoke-pitch"><div class="karaoke-row"><button type="button" data-k-pitch="-4">−4</button><button type="button" data-k-pitch="-2">−2</button><button type="button" data-k-pitch="0" aria-pressed="true">Original</button><button type="button" data-k-pitch="3">+3</button></div><p class="k-note" id="karaoke-pitch-note">El canvi de to també modifica el tempo.</p><label for="karaoke-speed">Velocitat (manté el to)</label><select id="karaoke-speed"><option value=".75">75% · Més lent</option><option value=".9">90%</option><option value="1" selected>100% · Original</option><option value="1.1">110%</option></select><label for="karaoke-volume">Volum de la cançó: <span id="karaoke-volume-value">100%</span></label><input type="range" min="0" max="100" value="100" id="karaoke-volume"><label for="karaoke-offset">Ajust de la lletra: <span id="karaoke-offset-value">0,0 s</span></label><input type="range" min="-5" max="5" step=".1" value="0" id="karaoke-offset"><p class="k-note">Un valor positiu retarda la lletra.</p></section>
-<section class="card" id="karaoke-recording">
-<h3>🎙 Enregistra la teva interpretació</h3>
-<p class="k-note">Canta amb l'enregistrament original i enregistra les dues veus. Fes servir auriculars per evitar l'eco. L'enregistrament és privat: no s'envia a cap servidor.</p>
-<label for="rec-original">Cançó a l'enregistrament: <span id="rec-original-value">65%</span></label>
-<input type="range" id="rec-original" min="0" max="100" value="65">
-<label for="rec-mic">La teva veu: <span id="rec-mic-value">100%</span></label>
-<input type="range" id="rec-mic" min="0" max="100" value="100">
-<p class="k-note">Pots ajustar el balanç abans de començar o mentre cantes. L'enregistrament comença al punt actual de la cançó.</p>
-<div class="rec-controls"><button type="button" class="k-primary" id="rec-start">● Enregistra</button><button type="button" id="rec-stop" disabled>■ Atura</button><span id="rec-clock" class="rec-clock">0:00</span></div>
-<p class="k-note" id="rec-status" role="status">Quan comencis, el navegador et demanarà permís per utilitzar el micròfon.</p>
-<div id="rec-result" hidden><audio id="rec-listen" controls preload="metadata" aria-label="Escolta la teva interpretació"></audio><div class="rec-controls"><a id="rec-download" download>⬇ Descarrega l'enregistrament</a><button type="button" id="rec-discard">Descarta</button></div><p class="k-note">Escolta el resultat o descarrega'l abans de sortir. Per fer una altra prova, prem «Enregistra».</p></div>
+<section class="card transport-card" aria-label="Controls de reproducció">
+  <div class="transport-bar">
+    <button type="button" class="k-primary transport-icon" id="karaoke-play" title="Reprodueix" aria-label="Reprodueix">▶</button>
+    <button type="button" class="transport-icon" id="karaoke-restart" title="Reinicia" aria-label="Reinicia">↻</button>
+    <input id="karaoke-progress" type="range" min="0" max="100" value="0" step=".1" aria-label="Posició de la cançó">
+    <span id="karaoke-time">0:00 / 0:00</span>
+    <button type="button" class="transport-icon" id="karaoke-focus-toggle" aria-pressed="false" title="Pantalla completa" aria-label="Pantalla completa">⛶</button>
+  </div><p class="k-note" id="karaoke-status" role="status"></p>
+</section>
+<section class="card tune-card"><h3>To, ritme i volum</h3>
+ <div class="tune-control pitch-control"><label for="karaoke-pitch">To <span class="control-value"><span id="karaoke-pitch-value">0</span> semitons</span></label><input type="range" min="-6" max="6" step="1" value="0" id="karaoke-pitch"><div class="karaoke-row pitch-presets"><button type="button" data-k-pitch="-4">−4</button><button type="button" data-k-pitch="-2">−2</button><button type="button" data-k-pitch="0" aria-pressed="true">Original</button><button type="button" data-k-pitch="3">+3</button></div><p class="k-note" id="karaoke-pitch-note">El canvi de to també modifica el tempo.</p></div>
+ <div class="tune-grid"><div class="tune-control"><label for="karaoke-speed">Ritme</label><select id="karaoke-speed" title="Manté el to"><option value=".75">75% · Més lent</option><option value=".9">90%</option><option value="1" selected>100% · Original</option><option value="1.1">110%</option></select></div>
+ <div class="tune-control"><label for="karaoke-volume">Volum <span id="karaoke-volume-value" class="control-value">100%</span></label><input type="range" min="0" max="100" value="100" id="karaoke-volume"></div></div>
+ <details class="sync-adjust"><summary>Ajust de la lletra <span id="karaoke-offset-value">0,0 s</span></summary><label for="karaoke-offset" class="sr-only">Ajust de la lletra</label><input type="range" min="-5" max="5" step=".1" value="0" id="karaoke-offset"><p class="k-note">Un valor positiu retarda la lletra.</p></details>
+</section>
+<section class="card singalong-card" id="karaoke-recording">
+ <h3><span aria-hidden="true">🎙</span> Canta i enregistra</h3><p class="k-note singalong-note">Canta amb la música original i escolta la teva veu a l'enregistrament.</p>
+ <div class="record-balance"><div class="tune-control"><label for="rec-original">Cançó <span id="rec-original-value" class="control-value">65%</span></label><input type="range" id="rec-original" min="0" max="100" value="65"></div><div class="tune-control"><label for="rec-mic">La teva veu <span id="rec-mic-value" class="control-value">100%</span></label><input type="range" id="rec-mic" min="0" max="100" value="100"></div></div>
+ <div class="rec-controls"><button type="button" class="k-primary" id="rec-start">● Enregistra</button><button type="button" id="rec-stop" disabled>■ Atura</button><span id="rec-clock" class="rec-clock">0:00</span></div>
+ <p class="k-note" id="rec-status" role="status">Fes servir auriculars. L’enregistrament és privat.</p>
+ <div id="rec-result" hidden><audio id="rec-listen" controls preload="metadata" aria-label="Escolta la teva interpretació"></audio><div class="rec-controls"><a id="rec-download" download>Descarrega l’enregistrament</a><button type="button" id="rec-discard">Descarta</button></div></div>
 </section></div>
   </div>
 </main>
@@ -354,12 +362,12 @@ for (const form of document.querySelectorAll('.practice form')) {
 function followLyrics(){const cues=cueList(),t=player.currentTime-karaokeOffset;let ix=cues.findIndex(c=>t>=c.start&&t<c.end),next=ix>=0?ix+1:cues.findIndex(c=>c.start>t);document.getElementById('sing-now').textContent=player.ended?'Final de la cançó':ix>=0?cues[ix].text:'♪';document.getElementById('sing-next').textContent=player.ended?'':cues[next]?.text||''}
 const k=id=>document.getElementById(id),kp=k('karaoke-panel'),kt=k('karaoke-toggle'),exercise=k('exercise-column');
 function kClock(t){return Number.isFinite(t)?Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0'):'0:00'}
-function kSync(){if(kp.hidden)return;k('karaoke-time').textContent=kClock(player.currentTime)+' / '+kClock(player.duration);k('karaoke-play').textContent=player.paused?'▶ Reprodueix':'⏸ Pausa'}
+function kSync(){if(kp.hidden)return;const play=k('karaoke-play');k('karaoke-time').textContent=kClock(player.currentTime)+' / '+kClock(player.duration);play.textContent=player.paused?'▶':'Ⅱ';play.title=player.paused?'Reprodueix':'Pausa';play.setAttribute('aria-label',play.title);k('karaoke-progress').value=Number.isFinite(player.duration)&&player.duration>0?100*player.currentTime/player.duration:0}
 function kPitch(n){n=Number(n);k('karaoke-pitch').value=n;k('karaoke-pitch-value').textContent=n>0?'+'+n:n;player.preservesPitch=n===0;player.playbackRate=2**(n/12);k('karaoke-speed').value='1';k('karaoke-pitch-note').textContent=n===0?'El canvi de to també modifica el tempo.':'Tempo: '+Math.round(player.playbackRate*100)+'%.';document.querySelectorAll('[data-k-pitch]').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.kPitch)===n)))}
 function kOffset(v){karaokeOffset=Number(v);k('karaoke-offset').value=v;k('karaoke-offset-value').textContent=karaokeOffset.toFixed(1).replace('.',',')+' s';followLyrics()}
 function kVisibility(show){kp.hidden=!show;exercise.hidden=show;document.body.classList.toggle("karaoke-mode",show);kt.setAttribute('aria-expanded',String(show));kt.textContent=show?'Exercicis':'🎤 Karaoke';kt.href=show?'#exercicis':'#karaoke';if(show){kp.scrollTop=0;followLyrics();kSync()}else{player.pause();kPitch(0);kOffset(0)}}kt.onclick=e=>{e.preventDefault();location.hash=kp.hidden?"karaoke":"exercicis"};window.addEventListener("hashchange",()=>kVisibility(location.hash==="#karaoke"));
 async function kPlay(){try{await player.play();k('karaoke-status').textContent=''}catch(e){k('karaoke-status').textContent='No s’ha pogut reproduir la cançó.'}}
-k('karaoke-play').onclick=()=>player.paused?kPlay():player.pause();k('karaoke-restart').onclick=()=>{player.currentTime=0;kPlay()};k('karaoke-pitch').oninput=e=>kPitch(e.target.value);document.querySelectorAll('[data-k-pitch]').forEach(b=>b.onclick=()=>kPitch(b.dataset.kPitch));k('karaoke-speed').onchange=e=>{const v=e.target.value;kPitch(0);k('karaoke-speed').value=v;player.preservesPitch=true;player.playbackRate=Number(v)};k('karaoke-volume').oninput=e=>player.volume=Number(e.target.value)/100;player.addEventListener('volumechange',()=>{k('karaoke-volume').value=Math.round(player.volume*100);k('karaoke-volume-value').textContent=k('karaoke-volume').value+'%'});k('karaoke-offset').oninput=e=>kOffset(e.target.value);['timeupdate','seeked','play','pause','ended','loadedmetadata'].forEach(e=>player.addEventListener(e,kSync));
+k('karaoke-progress').oninput=e=>{if(Number.isFinite(player.duration)&&player.duration>0)player.currentTime=Number(e.target.value)*player.duration/100};k('karaoke-play').onclick=()=>player.paused?kPlay():player.pause();k('karaoke-restart').onclick=()=>{player.currentTime=0;kPlay()};k('karaoke-pitch').oninput=e=>kPitch(e.target.value);document.querySelectorAll('[data-k-pitch]').forEach(b=>b.onclick=()=>kPitch(b.dataset.kPitch));k('karaoke-speed').onchange=e=>{const v=e.target.value;kPitch(0);k('karaoke-speed').value=v;player.preservesPitch=true;player.playbackRate=Number(v)};k('karaoke-volume').oninput=e=>player.volume=Number(e.target.value)/100;player.addEventListener('volumechange',()=>{k('karaoke-volume').value=Math.round(player.volume*100);k('karaoke-volume-value').textContent=k('karaoke-volume').value+'%'});k('karaoke-offset').oninput=e=>kOffset(e.target.value);['timeupdate','seeked','play','pause','ended','loadedmetadata'].forEach(e=>player.addEventListener(e,kSync));
 ;(()=>{
  const startBtn=k('rec-start'),stopBtn=k('rec-stop'),status=k('rec-status'),clock=k('rec-clock'),result=k('rec-result'),preview=k('rec-listen'),dl=k('rec-download');
  let ctx,mediaSource,recorder,micStream,micNode,micGain,musicGain,mixDest,limit,parts=[],timer,startedAt,objectUrl,busy=false,ending=false;

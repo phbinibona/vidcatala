@@ -67,3 +67,40 @@ body.karaoke-focus .song-player-title{display:none!important}
 @media(max-width:430px){#cancons-banner{gap:5px;padding:8px 7px;font-size:12px}#cancons-banner img{width:28px}#cancons-banner .mode-nav{gap:4px}#cancons-banner .mode-nav .mode-link{padding:5px 6px;font-size:11px}#cancons-banner .return-cancons{width:32px;height:33px}}
 @media(max-width:800px){.song-player-title{font-size:17px!important;margin-bottom:4px!important}}
 @media(max-height:500px) and (orientation:landscape){.song-player-title{font-size:15px!important;margin-bottom:3px!important}}
+
+/* Compact karaoke controls */
+#karaoke-panel{padding-top:0}
+#karaoke-panel .card{padding:14px 16px;margin-bottom:11px}
+#karaoke-panel .transport-card{padding:7px 10px;background:#101a28}
+#karaoke-panel .transport-bar{display:flex;align-items:center;gap:8px;min-width:0}
+#karaoke-panel .transport-icon{font:700 20px/1 system-ui,sans-serif;width:35px;height:35px;min-height:35px;flex:none;padding:0;margin:0;border-radius:7px}
+#karaoke-panel #karaoke-focus-toggle{margin-left:0;background:#263649!important;color:#ffdc56!important;border:1px solid #52647a}
+#karaoke-panel #karaoke-progress{flex:1;min-width:42px;width:auto;margin:0}
+#karaoke-panel #karaoke-time{font-size:12px;white-space:nowrap;flex:none}
+#karaoke-panel #karaoke-status:empty{display:none}
+#karaoke-panel .tune-card h3,#karaoke-panel .singalong-card h3{font-size:20px;margin:0 0 10px;font-weight:700;color:#ffdc56}
+#karaoke-panel .tune-control label{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:15px;margin:0 0 6px;color:#f6f8fb}
+#karaoke-panel .control-value{color:#ffdc56;font-size:13px;font-weight:700;white-space:nowrap}
+#karaoke-panel .tune-control input[type=range]{margin:0;display:block;height:18px}
+#karaoke-panel .pitch-control{background:#111b29;border:1px solid #34465a;border-radius:10px;padding:11px 12px;margin:0 0 9px}
+#karaoke-panel .pitch-presets{margin-top:6px;gap:6px}
+#karaoke-panel .pitch-presets button{min-height:29px;padding:4px 10px;margin:0;font-size:13px}
+#karaoke-panel #karaoke-pitch-note{font-size:11px;margin:6px 0 0}
+#karaoke-panel .tune-grid,#karaoke-panel .record-balance{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#karaoke-panel .tune-grid .tune-control,#karaoke-panel .record-balance .tune-control{background:#111b29;border:1px solid #34465a;border-radius:10px;padding:10px 12px;min-width:0}
+#karaoke-panel .tune-grid select{max-width:none;height:38px}
+#karaoke-panel .sync-adjust{font-size:13px;color:#b9c6d7;margin-top:9px;padding-top:8px;border-top:1px solid #34465a}
+#karaoke-panel .sync-adjust summary{cursor:pointer;display:flex;align-items:center;justify-content:space-between;font-weight:600}
+#karaoke-panel .sync-adjust summary:before{content:'▸';margin-right:7px}
+#karaoke-panel .sync-adjust[open] summary:before{content:'▾'}
+#karaoke-panel .sync-adjust summary span{margin-left:auto;color:#ffdc56}
+#karaoke-panel .sync-adjust input{margin-top:8px}
+#karaoke-panel .singalong-card{border:1px solid #ffdc5688;box-shadow:inset 4px 0 #ffdc56,0 5px 18px #0002;background:linear-gradient(140deg,#202e40,#172433)}
+#karaoke-panel .singalong-card h3{display:flex;gap:8px;align-items:center;margin-bottom:4px}
+#karaoke-panel .singalong-note{margin-bottom:10px}
+#karaoke-panel .rec-controls{margin-top:9px;gap:8px}
+#karaoke-panel .rec-controls button{margin:0;padding:8px 14px}
+#karaoke-panel #rec-start{min-height:38px}
+#karaoke-panel #rec-status{margin:8px 0 0;font-size:12px}
+#karaoke-panel .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(max-width:450px){#karaoke-panel .card{padding:11px;margin-bottom:8px}#karaoke-panel .transport-card{padding:7px}#karaoke-panel .transport-bar{gap:5px}#karaoke-panel .transport-icon{width:31px;height:32px;min-height:32px}#karaoke-panel #karaoke-time{font-size:10px}#karaoke-panel .tune-grid,#karaoke-panel .record-balance{gap:6px}#karaoke-panel .tune-grid .tune-control,#karaoke-panel .record-balance .tune-control{padding:8px}#karaoke-panel .tune-control label{font-size:13px}#karaoke-panel .control-value{font-size:12px}}
