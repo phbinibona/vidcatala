@@ -8,14 +8,14 @@ body.karaoke-focus .karaoke-focus-stage {
  box-sizing:border-box!important; width:100vw!important; height:100vh!important; height:100dvh!important;
  max-width:none!important; max-height:none!important; margin:0!important;
  padding:clamp(12px,2vw,28px)!important; padding-top:56px!important;
- display:flex!important; flex-direction:column!important; align-items:center!important; justify-content:center!important;
- gap:12px!important; overflow:hidden!important; border:0!important; border-radius:0!important;
+ display:flex!important; flex-direction:column!important; align-items:center!important; justify-content:flex-start!important;
+ gap:6px!important; overflow:auto!important; border:0!important; border-radius:0!important;
  background:#101827!important; color:#fff!important; transform:none!important;
 }
 body.karaoke-focus .karaoke-focus-stage > :not(video):not(.karaoke-display):not(#karaoke-focus-exit) { display:none!important; }
 body.karaoke-focus .karaoke-focus-stage > video {
- display:block!important; flex:1 1 0!important; min-height:0!important; width:100%!important;
- height:100%!important; max-width:none!important; max-height:none!important; margin:0!important;
+ display:block!important; flex:0 0 auto!important; min-height:0!important; width:auto!important;
+ height:auto!important; max-width:100%!important; max-height:60vh!important; max-height:60dvh!important; margin:0!important;
  aspect-ratio:auto!important; object-fit:contain!important; background:#101827!important;
 }
 body.karaoke-focus .karaoke-focus-stage > .karaoke-display {
@@ -30,10 +30,25 @@ body.karaoke-focus #karaoke-focus-exit {
  color:#142033!important; background:#ffcc00!important; border:0!important; border-radius:9px!important;
  padding:10px 15px!important; font:700 15px system-ui,sans-serif!important; cursor:pointer;
 }
+/* Keep the visible picture and the lyrics together, without a tall letterbox. */
+@media (max-width:700px) and (orientation:portrait) {
+ body.karaoke-focus .karaoke-focus-stage {
+  padding:6px!important; padding-top:calc(48px + env(safe-area-inset-top, 0px))!important;
+  gap:4px!important;
+ }
+ body.karaoke-focus .karaoke-focus-stage > video {
+  max-height:52vh!important; max-height:52dvh!important;
+ }
+ body.karaoke-focus .karaoke-focus-stage > .karaoke-display {
+  padding:10px 8px!important;
+ }
+ body.karaoke-focus #karaoke-focus-exit { top:calc(5px + env(safe-area-inset-top, 0px))!important; right:8px!important; }
+}
 @media (orientation:landscape) and (max-height:520px) {
- body.karaoke-focus .karaoke-focus-stage { flex-direction:row!important; gap:10px!important; padding-top:50px!important; }
- body.karaoke-focus .karaoke-focus-stage > video { width:55%!important; }
- body.karaoke-focus .karaoke-focus-stage > .karaoke-display { width:42%!important; }
- body.karaoke-focus .karaoke-display .sing-now { font-size:clamp(20px,4vw,36px)!important; }
- body.karaoke-focus .karaoke-display .sing-next { font-size:clamp(15px,2.5vw,24px)!important; }
+ body.karaoke-focus .karaoke-focus-stage { gap:4px!important; padding:4px!important; padding-top:44px!important; }
+ body.karaoke-focus .karaoke-focus-stage > video { max-height:48vh!important; max-height:48dvh!important; }
+ body.karaoke-focus .karaoke-focus-stage > .karaoke-display { padding:6px!important; gap:3px!important; }
+ body.karaoke-focus .karaoke-display .sing-now { font-size:clamp(20px,3.8vh,30px)!important; }
+ body.karaoke-focus .karaoke-display .sing-next { font-size:clamp(15px,3vh,22px)!important; }
+ body.karaoke-focus .karaoke-display .sing-caption { display:none!important; }
 }
