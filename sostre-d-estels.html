@@ -55,7 +55,7 @@ header .bandera{display:block;width:clamp(30px,8vw,48px);height:auto}
     height: 100%;
     margin-bottom: 0;
     display: grid;
-    grid-template-rows: minmax(0, 1fr) auto;
+    grid-template-rows: auto minmax(0, 1fr) auto;
     gap: 8px;
     justify-items: center;
     align-items: center;
@@ -199,14 +199,15 @@ body.karaoke-mode .karaoke-media>.card video{flex-shrink:0}
 body.karaoke-mode>h1{display:none}
 @media(min-width:801px) and (min-height:500px){body.karaoke-mode .karaoke-media>.card{height:100%}}
 @media(max-width:800px){body.karaoke-mode .karaoke-media>.card{padding:9px}}
-</style><link rel="stylesheet" href="/assets/karaoke-focus.css">
-<script defer src="/assets/karaoke-focus.js"></script>
+</style><link rel="stylesheet" href="/assets/karaoke-focus.css?v=mode-nav-1">
+<script defer src="/assets/karaoke-focus.js?v=mode-nav-1"></script>
 </head>
 <body>
-<header id="cancons-banner"><img src="/bandera.jpg" alt=""><a href="/">VidCatalà</a><a id="karaoke-toggle" href="#karaoke" aria-controls="karaoke-panel" aria-expanded="false">🎤 Karaoke</a><a class="cancons-nav" href="/tots#cancons">Cançons</a></header>
+<header id="cancons-banner"><img src="/bandera.jpg" alt="Bandera catalana"><a href="/">VidCatalà</a><a id="karaoke-toggle" hidden href="#karaoke" aria-controls="karaoke-panel" aria-expanded="false">Karaoke</a><nav class="mode-nav" aria-label="Navegació de la cançó"><a id="mode-exercicis" class="mode-link" href="#exercicis" aria-controls="exercise-column" aria-current="true">Exercicis</a><a id="mode-karaoke" class="mode-link" href="#karaoke" aria-controls="karaoke-panel">Karaoke</a></nav><a class="return-cancons" href="/tots#cancons" aria-label="Torna a Cançons" title="Torna a Cançons"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5 3 11l6 6M3 11h12a5 5 0 0 1 5 5v3"/></svg></a></header>
 
 <main>
 <aside class="left karaoke-media"><div class="card">
+<h1 class="song-player-title">Sostre d’estels</h1>
 <video controls playsinline preload="metadata" aria-label="Sostre d’estels">
 <source src="assets/sostre-d-estels.mp4" type="video/mp4">
 <track kind="captions" src="assets/sostre-d-estels.vtt" srclang="ca" label="Català">
@@ -232,7 +233,7 @@ body.karaoke-mode>h1{display:none}
 <button type="button" class="lyric" data-start="127.667" data-end="131.333">(<strong class="verb">Vinguis</strong> a mi…)</button>
 <button type="button" class="lyric" data-start="131.333" data-end="135">Vull que tu… <strong class="verb">vinguis</strong>!</button>
 </div><div class="karaoke-display" aria-label="Lletra de karaoke"><div class="sing-caption">Ara canta</div><div class="sing-now" id="sing-now"></div><div class="sing-next" id="sing-next"></div></div></div></aside>
-<div id="exercise-column" class="right" role="region" aria-label="Exercicis" tabindex="0"><h1>Sostre d’estels</h1><p>B1 · El present de subjuntiu</p>
+<div id="exercise-column" class="right" role="region" aria-label="Exercicis" tabindex="0"><p>B1 · El present de subjuntiu</p>
 <section class="card"><h2>Completa els versos</h2><p>Escriu la forma que sents a la cançó.</p><p class="question"><label>Vull que tu <input type="text" data-answer="vinguis" autocomplete="off" spellcheck="false" size="10"> a prop.</label></p><p class="question"><label>I <input type="text" data-answer="tinguis" autocomplete="off" spellcheck="false" size="10"> la clau d’un desig.</label></p><p class="question"><label>Espero que <input type="text" data-answer="facis" autocomplete="off" spellcheck="false" size="10"> el pas.</label></p><p class="question"><label>Sense pors que et <input type="text" data-answer="puguin" autocomplete="off" spellcheck="false" size="10"> trair.</label></p><button class="check" type="button">Comprova</button><button class="reset" type="button">Torna a començar</button><p class="feedback" aria-live="polite"></p><details><summary>Mostra les solucions</summary><p>vinguis, tinguis, facis, puguin</p></details></section><section class="card"><h2>Canvia la persona</h2><p>Torna a escriure el verb en present de subjuntiu amb la persona indicada.</p><p class="question"><label>Vull que (vosaltres) <input type="text" data-answer="vingueu" autocomplete="off" spellcheck="false" size="10"> a prop.</label></p><p class="question"><label>Espero que (ella) <input type="text" data-answer="faci" autocomplete="off" spellcheck="false" size="10"> el pas.</label></p><p class="question"><label>Vull que (ells) <input type="text" data-answer="tinguin" autocomplete="off" spellcheck="false" size="10"> un camí pla.</label></p><p class="question"><label>Vull que (nosaltres) <input type="text" data-answer="mirem" autocomplete="off" spellcheck="false" size="10"> cap al sostre d’estels.</label></p><button class="check" type="button">Comprova</button><button class="reset" type="button">Torna a començar</button><p class="feedback" aria-live="polite"></p><details><summary>Mostra les solucions</summary><p>vingueu, faci, tinguin, mirem</p></details></section><section class="card"><h2>Tria entre indicatiu i subjuntiu</h2><p>Completa cada frase amb una de les dues formes indicades.</p><p class="question"><label>Sé que tu (vens / vinguis) <input type="text" data-answer="vens" autocomplete="off" spellcheck="false" size="10"> sovint.</label></p><p class="question"><label>Vull que tu (vens / vinguis) <input type="text" data-answer="vinguis" autocomplete="off" spellcheck="false" size="10"> demà.</label></p><p class="question"><label>Veig que (fas / facis) <input type="text" data-answer="fas" autocomplete="off" spellcheck="false" size="10"> un pas endavant.</label></p><p class="question"><label>Espero que (fas / facis) <input type="text" data-answer="facis" autocomplete="off" spellcheck="false" size="10"> el primer pas.</label></p><button class="check" type="button">Comprova</button><button class="reset" type="button">Torna a començar</button><p class="feedback" aria-live="polite"></p><details><summary>Mostra les solucions</summary><p>vens, vinguis, fas, facis</p></details></section>
 </div><div id="karaoke-panel" class="karaoke-column" hidden aria-label="Karaoke">
 <section class="card"><h2>🎤 Sostre d’estels · Karaoke</h2><p class="k-note">Segueix la lletra i canta amb l’enregistrament original. No és un examen de cant.</p><div class="karaoke-row"><button type="button" class="k-primary" id="karaoke-play">▶ Reprodueix</button><button type="button" id="karaoke-restart">Reinicia</button><button type="button" id="karaoke-focus-toggle" aria-pressed="false" title="Mostra només el vídeo i la lletra">⛶ Pantalla completa</button><span id="karaoke-time">0:00 / 0:00</span></div><p class="k-note" id="karaoke-status" role="status"></p></section>

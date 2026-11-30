@@ -46,3 +46,9 @@
    if (active && location.hash !== '#karaoke') close();
  });
 })();
+
+;(()=>{const e=document.getElementById('mode-exercicis'),k=document.getElementById('mode-karaoke');if(!e||!k)return;
+function updateMode(){const karaoke=location.hash==='#karaoke';e.removeAttribute('aria-current');k.removeAttribute('aria-current');(karaoke?k:e).setAttribute('aria-current','true')}
+window.addEventListener('hashchange',updateMode);updateMode();
+[e,k].forEach(link=>link.addEventListener('click',ev=>{ev.preventDefault();if(location.hash!==link.hash)location.hash=link.hash}));
+})();

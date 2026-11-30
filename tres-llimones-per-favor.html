@@ -55,7 +55,7 @@ header .bandera{display:block;width:clamp(30px,8vw,48px);height:auto}
     height: 100%;
     margin-bottom: 0;
     display: grid;
-    grid-template-rows: minmax(0, 1fr) auto;
+    grid-template-rows: auto minmax(0, 1fr) auto;
     gap: 8px;
     justify-items: center;
     align-items: center;
@@ -156,14 +156,15 @@ body.karaoke-mode .karaoke-display{display:grid!important}
 #cancons-banner .cancons-nav{margin-left:auto;text-decoration:underline;text-underline-offset:.2em}
 #cancons-banner a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
 @media(max-width:800px){#cancons-banner{padding:10px 12px}}
-#cancons-banner{background:#182433;color:#ffdc56;border-bottom:1px solid #4b4e39}#cancons-banner a{color:#ffdc56}#cancons-banner #karaoke-toggle{margin-left:auto;color:#17202b}#cancons-banner .cancons-nav{margin-left:0;color:#e7edf6}</style><link rel="stylesheet" href="/assets/karaoke-focus.css">
-<script defer src="/assets/karaoke-focus.js"></script>
+#cancons-banner{background:#182433;color:#ffdc56;border-bottom:1px solid #4b4e39}#cancons-banner a{color:#ffdc56}#cancons-banner #karaoke-toggle{margin-left:auto;color:#17202b}#cancons-banner .cancons-nav{margin-left:0;color:#e7edf6}</style><link rel="stylesheet" href="/assets/karaoke-focus.css?v=mode-nav-1">
+<script defer src="/assets/karaoke-focus.js?v=mode-nav-1"></script>
 </head>
 <body>
-<header id="cancons-banner"><img src="/bandera.jpg" alt=""><a href="/">VidCatalà</a><a id="karaoke-toggle" href="#karaoke" aria-controls="karaoke-panel" aria-expanded="false">🎤 Karaoke</a><a class="cancons-nav" href="/tots#cancons">Cançons</a></header>
+<header id="cancons-banner"><img src="/bandera.jpg" alt="Bandera catalana"><a href="/">VidCatalà</a><a id="karaoke-toggle" hidden href="#karaoke" aria-controls="karaoke-panel" aria-expanded="false">Karaoke</a><nav class="mode-nav" aria-label="Navegació de la cançó"><a id="mode-exercicis" class="mode-link" href="#exercicis" aria-controls="exercise-column" aria-current="true">Exercicis</a><a id="mode-karaoke" class="mode-link" href="#karaoke" aria-controls="karaoke-panel">Karaoke</a></nav><a class="return-cancons" href="/tots#cancons" aria-label="Torna a Cançons" title="Torna a Cançons"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5 3 11l6 6M3 11h12a5 5 0 0 1 5 5v3"/></svg></a></header>
 
 <main>
 <aside class="left"><div class="card">
+<h1 class="song-player-title">Tres llimones, per favor</h1>
 <video controls playsinline preload="metadata" poster="assets/tres-llimones-per-favor.jpg" aria-label="Tres llimones, per favor">
 <source src="assets/tres-llimones-per-favor.mp4" type="video/mp4">
 <track kind="captions" src="assets/tres-llimones-per-favor.vtt" srclang="ca" label="Català">
@@ -196,7 +197,7 @@ body.karaoke-mode .karaoke-display{display:grid!important}
 <button type="button" class="lyric" data-start="146" data-end="150.5">Un quilo de patates,</button>
 <button type="button" class="lyric" data-start="150.5" data-end="155">dues cebes, <strong class="verb">per favor</strong>.</button>
 </div><div class="karaoke-display" aria-label="Lletra de karaoke"><div class="sing-caption">Ara canta</div><div class="sing-now" id="sing-now"></div><div class="sing-next" id="sing-next"></div></div></div></aside>
-<div class="right" id="exercise-column" role="region" aria-label="Exercicis" tabindex="0"><h1>Tres llimones, per favor</h1><p>A1 · Comprar al mercat d’Inca</p>
+<div class="right" id="exercise-column" role="region" aria-label="Exercicis" tabindex="0"><p>A1 · Comprar al mercat d’Inca</p>
 <section class="card"><h2>Què compra el client?</h2><p>Escolta la tornada i tria la resposta.</p><p class="question"><label>Quantes llimones demana?<select data-answer="tres"><option value="">Tria una resposta</option><option>dues</option><option>quatre</option><option>tres</option></select></label></p><p class="question"><label>Quantes tomàtigues vol?<select data-answer="mig quilo"><option value="">Tria una resposta</option><option>dos quilos</option><option>mig quilo</option><option>un quilo</option></select></label></p><p class="question"><label>Què demana després?<select data-answer="un manat de julivert"><option value="">Tria una resposta</option><option>un manat de julivert</option><option>un quilo de cebes</option><option>tres patates</option></select></label></p><button class="check" type="button">Comprova</button><button class="reset" type="button">Torna a començar</button><p class="feedback" aria-live="polite"></p><details><summary>Mostra les solucions</summary><ol><li>tres</li><li>mig quilo</li><li>un manat de julivert</li></ol></details></section>
 <section class="card"><h2>Què dius al mercat?</h2><p>Tria la frase que pots dir en cada situació.</p><p class="question"><label>Vols saber el preu.<select data-answer="A quant van ses tomàtigues?"><option value="">Tria una resposta</option><option>Això és tot.</option><option>A quant van ses tomàtigues?</option><option>Moltes gràcies!</option></select></label></p><p class="question"><label>Vols comprar tres llimones.<select data-answer="Me’n posa tres, per favor?"><option value="">Tria una resposta</option><option>Me’n posa tres, per favor?</option><option>Quant és, tot plegat?</option><option>No, gràcies.</option></select></label></p><p class="question"><label>Vols pagar amb targeta.<select data-answer="Puc pagar amb targeta?"><option value="">Tria una resposta</option><option>Me’n posa tres?</option><option>Bon dia!</option><option>Puc pagar amb targeta?</option></select></label></p><button class="check" type="button">Comprova</button><button class="reset" type="button">Torna a començar</button><p class="feedback" aria-live="polite"></p><details><summary>Mostra les solucions</summary><ol><li>A quant van ses tomàtigues?</li><li>Me’n posa tres, per favor?</li><li>Puc pagar amb targeta?</li></ol></details></section>
 <section class="card"><h2>Ara compra tu</h2><p>Imagina que vols un quilo de patates i dues cebes. Completa la comanda i digues-la en veu alta.</p><p class="question"><label>De patates, en voldria…<select data-answer="un quilo"><option value="">Tria una resposta</option><option>un quilo</option><option>mig quilo</option><option>dues</option></select></label></p><p class="question"><label>I de cebes, me’n posa…<select data-answer="dues"><option value="">Tria una resposta</option><option>mig quilo</option><option>un manat</option><option>dues</option></select></label></p><p class="question"><label>La paradista et demana «Res més?»<select data-answer="No, gràcies. Això és tot."><option value="">Tria una resposta</option><option>Bon dia!</option><option>No, gràcies. Això és tot.</option><option>Un quilo de patates.</option></select></label></p><button class="check" type="button">Comprova</button><button class="reset" type="button">Torna a començar</button><p class="feedback" aria-live="polite"></p><details><summary>Mostra les solucions</summary><ol><li>un quilo</li><li>dues</li><li>No, gràcies. Això és tot.</li></ol></details></section>

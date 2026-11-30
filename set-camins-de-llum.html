@@ -143,13 +143,14 @@ body.karaoke-mode main>.lesson{height:100%;grid-template-rows:minmax(0,1fr);over
 body.karaoke-mode .karaoke-media{min-height:0;overflow:hidden}
 body.karaoke-mode #karaoke-panel{height:100%;max-height:100%;overflow-y:auto;overscroll-behavior-y:contain}
 }
-</style><link rel="stylesheet" href="/assets/karaoke-focus.css">
-<script defer src="/assets/karaoke-focus.js"></script>
+</style><link rel="stylesheet" href="/assets/karaoke-focus.css?v=mode-nav-1">
+<script defer src="/assets/karaoke-focus.js?v=mode-nav-1"></script>
 </head>
 <body>
-<header id="cancons-banner"><img src="/bandera.jpg" alt=""><a href="/">VidCatalà</a><a id="karaoke-toggle" href="#karaoke" aria-controls="karaoke-panel" aria-expanded="false">🎤 Karaoke</a><a class="cancons-nav" href="/tots#cancons">Cançons</a></header>
+<header id="cancons-banner"><img src="/bandera.jpg" alt="Bandera catalana"><a href="/">VidCatalà</a><a id="karaoke-toggle" hidden href="#karaoke" aria-controls="karaoke-panel" aria-expanded="false">Karaoke</a><nav class="mode-nav" aria-label="Navegació de la cançó"><a id="mode-exercicis" class="mode-link" href="#exercicis" aria-controls="exercise-column" aria-current="true">Exercicis</a><a id="mode-karaoke" class="mode-link" href="#karaoke" aria-controls="karaoke-panel">Karaoke</a></nav><a class="return-cancons" href="/tots#cancons" aria-label="Torna a Cançons" title="Torna a Cançons"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5 3 11l6 6M3 11h12a5 5 0 0 1 5 5v3"/></svg></a></header>
 <main>
-<aside class="left karaoke-media"><div class="card"><video controls playsinline preload="metadata" aria-label="Set camins de llum"><source src="assets/Set_camins_de_llum.mp4" type="video/mp4"><track kind="captions" src="assets/Set_camins_de_llum.vtt" srclang="ca" label="Català">El navegador no admet aquest vídeo.</video>
+<aside class="left karaoke-media"><div class="card"><h1 class="song-player-title">Set camins de llum</h1>
+<video controls playsinline preload="metadata" aria-label="Set camins de llum"><source src="assets/Set_camins_de_llum.mp4" type="video/mp4"><track kind="captions" src="assets/Set_camins_de_llum.vtt" srclang="ca" label="Català">El navegador no admet aquest vídeo.</video>
 <div id="lyrics" class="lyrics" tabindex="0" aria-label="Lletra sincronitzada">
 <button type="button" class="lyric" data-start="18.75">El carrer encara <span class="verb">brilla</span> amb l'aigua del temporal</button>
 <button type="button" class="lyric" data-start="22.5">Un silenci dolç <span class="verb">s'apodera</span> del barri sencer</button>

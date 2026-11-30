@@ -137,17 +137,18 @@ body.karaoke-mode .karaoke-display{display:grid!important}
 #cancons-banner .cancons-nav{margin-left:auto;text-decoration:underline;text-underline-offset:.2em}
 #cancons-banner a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
 @media(max-width:800px){#cancons-banner{padding:10px 12px}}
-#cancons-banner{background:#182433;color:#ffdc56;border-bottom:1px solid #4b4e39}#cancons-banner a{color:#ffdc56}#cancons-banner #karaoke-toggle{margin-left:auto;color:#17202b}#cancons-banner .cancons-nav{margin-left:0;color:#e7edf6}</style><link rel="stylesheet" href="/assets/karaoke-focus.css">
-<script defer src="/assets/karaoke-focus.js"></script>
+#cancons-banner{background:#182433;color:#ffdc56;border-bottom:1px solid #4b4e39}#cancons-banner a{color:#ffdc56}#cancons-banner #karaoke-toggle{margin-left:auto;color:#17202b}#cancons-banner .cancons-nav{margin-left:0;color:#e7edf6}</style><link rel="stylesheet" href="/assets/karaoke-focus.css?v=mode-nav-1">
+<script defer src="/assets/karaoke-focus.js?v=mode-nav-1"></script>
 </head>
 <body>
-<header id="cancons-banner"><img src="/bandera.jpg" alt=""><a href="/">VidCatalà</a><a id="karaoke-toggle" href="#karaoke" aria-controls="karaoke-panel" aria-expanded="false">🎤 Karaoke</a><a class="cancons-nav" href="/tots#cancons">Cançons</a></header>
+<header id="cancons-banner"><img src="/bandera.jpg" alt="Bandera catalana"><a href="/">VidCatalà</a><a id="karaoke-toggle" hidden href="#karaoke" aria-controls="karaoke-panel" aria-expanded="false">Karaoke</a><nav class="mode-nav" aria-label="Navegació de la cançó"><a id="mode-exercicis" class="mode-link" href="#exercicis" aria-controls="exercise-column" aria-current="true">Exercicis</a><a id="mode-karaoke" class="mode-link" href="#karaoke" aria-controls="karaoke-panel">Karaoke</a></nav><a class="return-cancons" href="/tots#cancons" aria-label="Torna a Cançons" title="Torna a Cançons"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5 3 11l6 6M3 11h12a5 5 0 0 1 5 5v3"/></svg></a></header>
 <main>
-  <h1>Paradís sense duty free</h1>
+  
   <p>Rap · B2–C1. Escolta i interpreta la mirada del rap sobre el turisme a les Illes Balears.</p>
   <div class="lesson">
   <section class="card" aria-labelledby="lyrics-heading">
-    <video data-cancons-player controls playsinline preload="metadata" poster="assets/paradis-sense-duty-free.jpg">
+    <h1 class="song-player-title">Paradís sense duty free</h1>
+<video data-cancons-player controls playsinline preload="metadata" poster="assets/paradis-sense-duty-free.jpg">
       <source src="assets/paradis-sense-duty-free.mp4" type="video/mp4">
       <track kind="subtitles" src="assets/paradis-sense-duty-free.vtt?v=audio-aligned" srclang="ca" label="Català">
       El teu navegador no pot reproduir aquest vídeo.

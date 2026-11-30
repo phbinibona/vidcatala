@@ -52,3 +52,18 @@ body.karaoke-focus #karaoke-focus-exit {
  body.karaoke-focus .karaoke-display .sing-next { font-size:clamp(15px,3vh,22px)!important; }
  body.karaoke-focus .karaoke-display .sing-caption { display:none!important; }
 }
+
+/* Two persistent mode links; keep the return control at the far right. */
+#cancons-banner #karaoke-toggle[hidden]{display:none!important}
+#cancons-banner .mode-nav{margin-left:auto;display:flex;align-items:center;gap:8px;background:none;padding:0;border:0;white-space:nowrap}
+#cancons-banner .mode-nav .mode-link{display:inline-flex;justify-content:center;align-items:center;min-height:38px;padding:7px 14px;border-radius:8px;border:1px solid #52647a;background:#263649;color:#f6f8fb;text-decoration:none;font-weight:700}
+#cancons-banner .mode-nav .mode-link[aria-current=true]{background:#ffdc56;color:#17202b;border-color:#ffdc56}
+#cancons-banner .mode-nav .mode-link:hover{border-color:#ffdc56}
+#cancons-banner .return-cancons{display:inline-flex;align-items:center;justify-content:center;flex:none;width:38px;height:38px;color:#ffdc56;text-decoration:none;border:1px solid #52647a;border-radius:8px;background:#263649}
+#cancons-banner .return-cancons:hover{border-color:#ffdc56;background:#344a61}
+.song-player-title{display:block!important;flex:0 0 auto;width:100%;text-align:center;font:700 clamp(17px,2.1vw,24px)/1.24 Quicksand,system-ui,sans-serif!important;color:#ffdc56!important;margin:0 0 6px!important;padding:0!important;overflow-wrap:anywhere}
+body.karaoke-focus .song-player-title{display:none!important}
+@media(max-width:530px){#cancons-banner{flex-wrap:nowrap;gap:7px;padding:9px 10px}#cancons-banner .mode-nav{gap:5px}#cancons-banner .mode-nav .mode-link{font-size:12px;padding:6px 8px;min-height:33px}#cancons-banner img{width:32px}}
+@media(max-width:430px){#cancons-banner{gap:5px;padding:8px 7px;font-size:12px}#cancons-banner img{width:28px}#cancons-banner .mode-nav{gap:4px}#cancons-banner .mode-nav .mode-link{padding:5px 6px;font-size:11px}#cancons-banner .return-cancons{width:32px;height:33px}}
+@media(max-width:800px){.song-player-title{font-size:17px!important;margin-bottom:4px!important}}
+@media(max-height:500px) and (orientation:landscape){.song-player-title{font-size:15px!important;margin-bottom:3px!important}}
