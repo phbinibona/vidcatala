@@ -317,7 +317,26 @@ for (const form of document.querySelectorAll('.practice form')) {
   });
 }
 </script>
-<script>(()=>{const player=document.querySelector('video');let karaokeOffset=0;function cueList(){return [...cueRows.entries()].flatMap(([cue,rows])=>rows.map((row,i)=>({start:Number(row.dataset.start),end:Number(rows[i+1]?.dataset.start??cue.endTime),text:row.textContent})))}
+<script>(()=>{const player=document.querySelector('video');let karaokeOffset=0;function cueList(){
+  // This VTT is a rolling three-line display: previous, current, next.
+  // New bottom lines are previews, not the line being sung.
+  const result=[];
+  for(const cue of track.cues??[]){
+    const lines=cue.text.split('\n').map(line=>line.replace(/♪/g,'').trim()).filter(Boolean);
+    if(!lines.length)continue; // Preserve musical interludes.
+    const start=cue.startTime,end=cue.endTime;
+    if(start===0&&lines.length===2){
+      const mid=start+(end-start)/2;
+      result.push({start,end:mid,text:lines[0]},{start:mid,end,text:lines[1]});
+    }else{
+      const text=lines.length>=3?lines[1]:lines.at(-1);
+      const previous=result.at(-1);
+      if(previous&&previous.text===text&&Math.abs(previous.end-start)<.05)previous.end=end;
+      else result.push({start,end,text});
+    }
+  }
+  return result;
+}
 function followLyrics(){const cues=cueList(),t=player.currentTime-karaokeOffset;let ix=cues.findIndex(c=>t>=c.start&&t<c.end),next=ix>=0?ix+1:cues.findIndex(c=>c.start>t);document.getElementById('sing-now').textContent=player.ended?'Final de la cançó':ix>=0?cues[ix].text:'♪';document.getElementById('sing-next').textContent=player.ended?'':cues[next]?.text||''}
 const k=id=>document.getElementById(id),kp=k('karaoke-panel'),kt=k('karaoke-toggle'),exercise=k('exercise-column');
 function kClock(t){return Number.isFinite(t)?Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0'):'0:00'}
