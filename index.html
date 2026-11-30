@@ -1,11 +1,12 @@
 
 
 <!DOCTYPE html>
-<html lang="ca">
+<html lang="ca" translate="no">
 <head>
+<meta name="google" content="notranslate">
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>VIDCATALA</title>
+<title>VidCatalà · Vídeos i cançons</title>
 
 <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
 
@@ -40,7 +41,7 @@ body {
 }
 
 main {
-  max-width: 980px;
+  max-width: 1120px;
   margin: 0 auto;
   padding: clamp(24px, 5vw, 60px) 18px;
 }
@@ -51,17 +52,17 @@ main {
 
 .category-grid {
   display: grid;
-  grid-template-columns: 3fr 2fr;
-  gap: 16px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
 }
 
 .category-card {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  justify-content: center;
-  gap: 9px;
-  min-height: 210px;
+  justify-content: flex-start;
+  gap: 12px;
+  min-height: 290px;
   padding: clamp(20px, 4vw, 34px);
   border: 1px solid #e3dccb;
   border-radius: 18px;
@@ -72,12 +73,24 @@ main {
 }
 
 .category-card:hover, .category-card:focus-visible { outline: 3px solid #8b6500; }
-.category-card.primary { background: #ffcc00; border-color: #e0ab00; }
+.category-card.video { background: #fffdf8; border-color: #e3dccb; border-top: 6px solid #ffcc00; }
+.category-card.songs { background: #182433; color: #f6f8fb; border-color: #34465a; border-top: 6px solid #ffdc56; box-shadow: 0 5px 18px #0002; }
+.category-card.songs h2 { color: #ffdc56; }
+.category-card.songs p { color: #b9c6d7; }
+.category-card.songs:hover, .category-card.songs:focus-visible { outline-color: #ffdc56; }
+.category-card.video p { color: #555; }
+.category-icon { display: grid; place-items: center; min-width: 56px; height: 56px; border-radius: 13px; background: #ffcc00; color: #2f2f2f; }
+.songs .category-icon { background: #0e1723; color: #ffdc56; border: 1px solid #52647a; }
 .category-card h2, .category-card p { margin: 0; }
 .category-card h2 { font-size: 1.55rem; }
 .category-card p { line-height: 1.45; }
 .category-icon { font-size: 1.7rem; }
-.category-action { font-weight: 700; margin-top: 4px; }
+.category-action { display: inline-flex; align-items: center; justify-content: center; margin-top: auto; padding: 11px 16px; border-radius: 9px; font-weight: 700; background: #ffcc00; color: #2f2f2f; }
+.songs .category-action { background: #ffdc56; color: #17202b; }
+.category-mode { display: block; font-size: .84rem; font-weight: 700; letter-spacing: .01em; color: #625b49; }
+.songs .category-mode { color: #ffdc56; }
+.intro { text-align: center; margin-bottom: 30px; }
+.intro p { max-width: 720px; margin: 0 auto; }
 
 @media (max-width: 620px) {
   .category-grid { grid-template-columns: 1fr; }
@@ -90,27 +103,29 @@ main {
 
 <div class="banner">
   <img src="bandera.png" alt="Bandera catalana">
-  <h1>VIDCATALA</h1>
+  <h1>VidCatalà</h1>
 </div>
 
 <main>
   <div class="intro">
-    <h2>Escolta i practica el català</h2>
-    <p>Segueix la lletra de les cançons o treballa la comprensió amb vídeos curts.</p>
+    <h2>Escolta, aprèn i practica el català</h2>
+    <p>Descobreix dues maneres de gaudir de la llengua: amb vídeos de situacions reals o amb cançons que pots escoltar, treballar i cantar.</p>
   </div>
 
   <nav class="category-grid" aria-label="Activitats de VidCatalà">
-    <a class="category-card primary" href="/tots#cancons">
-      <span class="category-icon" aria-hidden="true">♫</span>
-      <h2>Cançons</h2>
-      <p>Escolta la música i segueix la lletra al ritme de cada cançó.</p>
-      <span class="category-action">Explora les cançons →</span>
-    </a>
-    <a class="category-card" href="/tots#videos">
+    <a class="category-card video" href="/tots#videos">
       <span class="category-icon" aria-hidden="true">▶</span>
       <h2>Vídeos</h2>
-      <p>Tria entre 25 lliçons amb vídeos i exercicis, agrupades per temes.</p>
+      <span class="category-mode">Escolta i comprèn</span>
+      <p>Aprèn el català de la vida quotidiana amb vídeos curts i exercicis interactius de comprensió, vocabulari i expressions.</p>
       <span class="category-action">Explora els vídeos →</span>
+    </a>
+    <a class="category-card songs" href="/tots#cancons">
+      <span class="category-icon" aria-hidden="true">🎤</span>
+      <h2>Cançons</h2>
+      <span class="category-mode">Escolta i aprèn · Escolta i canta</span>
+      <p>Segueix la lletra i practica amb activitats, o canta en mode karaoke amb la lletra en gran format i l’opció d’enregistrar-te.</p>
+      <span class="category-action">Explora les cançons →</span>
     </a>
   </nav>
 </main>
