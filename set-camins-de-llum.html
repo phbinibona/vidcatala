@@ -135,6 +135,14 @@ body.karaoke-mode main>h1,body.karaoke-mode main>p{display:none}
 body.karaoke-mode #karaoke-panel{max-height:100%;overflow-y:auto;scrollbar-gutter:stable;min-height:0}
 }
 @media(max-width:800px){body.karaoke-mode main{display:block;padding:10px}body.karaoke-mode main>.lesson{display:block}body.karaoke-mode .karaoke-media{position:sticky;top:60px;z-index:2;padding:9px}body.karaoke-mode .karaoke-media video{width:min(80%,28dvh,250px);max-height:28dvh}body.karaoke-mode aside.left.karaoke-media>.card{padding:9px}#karaoke-panel>.card{padding:13px}}
+</style><style>
+@media(min-width:801px) and (min-height:500px){
+body.karaoke-mode{overflow:hidden}
+body.karaoke-mode main{height:100%;max-height:100%;overflow:hidden;margin:0 auto;grid-template-rows:minmax(0,1fr)}
+body.karaoke-mode main>.lesson{height:100%;grid-template-rows:minmax(0,1fr);overflow:hidden}
+body.karaoke-mode .karaoke-media{min-height:0;overflow:hidden}
+body.karaoke-mode #karaoke-panel{height:100%;max-height:100%;overflow-y:auto;overscroll-behavior-y:contain}
+}
 </style></head>
 <body>
 <header id="cancons-banner"><img src="/bandera.jpg" alt=""><a href="/">VidCatalà</a><a id="karaoke-toggle" href="#karaoke" aria-controls="karaoke-panel" aria-expanded="false">🎤 Karaoke</a><a class="cancons-nav" href="/tots#cancons">Cançons</a></header>
