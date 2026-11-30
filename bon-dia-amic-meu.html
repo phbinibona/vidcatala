@@ -185,7 +185,7 @@ main{max-width:1250px;width:100%;display:grid;grid-template-columns:minmax(0,44%
 </section></div>
 </main>
 <script>
-const cues = [[0.0, 20.2, "♪"], [20.2, 25.25, "♪ Hola bon dia amic\nCom va tot avui ♪"], [25.25, 30.3, "♪ Hola bon dia amic\nCom va tot avui\nJo estic molt content ♪"], [30.3, 35.35, "♪ Com va tot avui\nJo estic molt content\nI tu com estàs ♪"], [35.35, 40.4, "♪ Jo estic molt content\nI tu com estàs\nHola bona tarda amic ♪"], [40.4, 45.45, "♪ I tu com estàs\nHola bona tarda amic\nCom va tot ara ♪"], [45.45, 50.5, "♪ Hola bona tarda amic\nCom va tot ara\nJo estic molt feliç ♪"], [50.5, 55.55, "♪ Com va tot ara\nJo estic molt feliç\nI tu com estàs ♪"], [55.55, 60.6, "♪ Jo estic molt feliç\nI tu com estàs\nHola i adéu ♪"], [60.6, 65.65, "♪ I tu com estàs\nHola i adéu\nBé o malament ♪"], [65.65, 70.7, "♪ Hola i adéu\nBé o malament\nCom estàs tu ♪"], [70.7, 75.75, "♪ Bé o malament\nCom estàs tu\nDigues ara sí ♪"], [75.75, 80.8, "♪ Com estàs tu\nDigues ara sí\nEm dic Pau i tu ♪"], [80.8, 85.862, "♪ Digues ara sí\nEm dic Pau i tu\nCom estàs avui ♪"], [85.862, 90.925, "♪ Em dic Pau i tu\nCom estàs avui\nNo estic gaire bé ♪"], [90.925, 95.987, "♪ Com estàs avui\nNo estic gaire bé\nTinc una mica de mal ♪"], [95.987, 101.05, "♪ No estic gaire bé\nTinc una mica de mal\nEm dic Anna i tu ♪"], [101.05, 106.112, "♪ Tinc una mica de mal\nEm dic Anna i tu\nCom estàs ara ♪"], [106.112, 111.175, "♪ Em dic Anna i tu\nCom estàs ara\nJo estic regular ♪"], [111.175, 116.237, "♪ Com estàs ara\nJo estic regular\nI tu com estàs ♪"], [116.237, 121.3, "♪ Jo estic regular\nI tu com estàs\nHola i adéu ♪"], [121.3, 126.35, "♪ I tu com estàs\nHola i adéu\nBé o malament ♪"], [126.35, 131.4, "♪ Hola i adéu\nBé o malament\nCom estàs tu ♪"], [131.4, 136.45, "♪ Bé o malament\nCom estàs tu\nDigues ara sí ♪"], [136.45, 141.5, "♪ Com estàs tu\nDigues ara sí\nFins aviat amic ♪"], [141.5, 146.625, "♪ Digues ara sí\nFins aviat amic\nMolt bona nit ♪"], [146.625, 151.75, "♪ Fins aviat amic\nMolt bona nit\nFins ara adéu ♪"], [151.75, 156.875, "♪ Molt bona nit\nFins ara adéu\nAdéu amic meu ♪"], [156.875, 162.0, "♪ Fins ara adéu\nAdéu amic meu ♪"]];
+const cues = [[20.2,25.25,"Hola, bon dia amic"],[25.25,30.3,"Com va tot avui?"],[30.3,35.35,"Jo estic molt content"],[35.35,40.4,"I tu com estàs?"],[40.4,45.45,"Hola, bona tarda amic"],[45.45,50.5,"Com va tot ara?"],[50.5,55.55,"Jo estic molt feliç"],[55.55,60.6,"I tu com estàs?"],[60.6,65.65,"Hola, i adéu"],[65.65,70.7,"Bé o malament"],[70.7,75.75,"Com estàs tu?"],[75.75,80.8,"Digues ara sí"],[80.8,85.862,"Em dic Pau i tu"],[85.862,90.925,"Com estàs avui?"],[90.925,95.987,"No estic gaire bé"],[95.987,101.05,"Tinc una mica de mal"],[101.05,106.112,"Em dic Anna i tu"],[106.112,111.175,"Com estàs ara?"],[111.175,116.237,"Jo estic regular"],[116.237,121.3,"I tu com estàs?"],[121.3,126.35,"Hola i adéu"],[126.35,131.4,"Bé o malament"],[131.4,136.45,"Com estàs tu?"],[136.45,141.5,"Digues ara sí"],[141.5,146.625,"Fins aviat amic"],[146.625,151.75,"Molt bona nit"],[151.75,156.875,"Fins ara adéu"],[156.875,162,"Adéu amic meu"]];
 const video = document.querySelector('video');
 const lyrics = document.querySelector('#lyrics');
 
@@ -201,23 +201,12 @@ function lyricButton(text, start) {
   return row;
 }
 
-const lines = [];
-let previous = [];
-for (const [start, end, text] of cues) {
-  const parts = text.split('\n').map(line => line.replace(/♪/g, '').trim()).filter(Boolean);
-  let overlap = Math.min(previous.length, parts.length);
-  while (overlap > 0 && previous.slice(-overlap).join('\n') !== parts.slice(0, overlap).join('\n')) overlap--;
-  const fresh = parts.slice(overlap);
-  fresh.forEach((line, index) => {
-    const time = start + (end - start) * index / fresh.length;
-    lines.push({ time, row: lyricButton(line, time) });
-  });
-  previous = parts;
-}
+// Each original rolling subtitle window now corresponds to its central sung line.
+const lines = cues.map(([time,end,text]) => ({time,end,row:lyricButton(text,time)}));
 lyrics.replaceChildren(...lines.map(line => line.row));
 let active;
 function updateLyrics() {
-  const next = lines.findLast(line => line.time <= video.currentTime)?.row;
+  const next = lines.find(line => line.time <= video.currentTime && video.currentTime < line.end)?.row;
   if (next === active) return;
   active?.classList.remove('active');
   active = next;
@@ -229,7 +218,7 @@ video.addEventListener('play', updateLyrics);
 video.addEventListener('timeupdate', updateLyrics);
 video.addEventListener('seeking', updateLyrics);
 </script>
-<script>(()=>{const player=document.querySelector('video');let karaokeOffset=0;function cueList(){return lines.map((x,i)=>({start:x.time,end:lines[i+1]?.time??(Number.isFinite(player.duration)?player.duration:Infinity),text:x.row.textContent}))}
+<script>(()=>{const player=document.querySelector('video');let karaokeOffset=0;function cueList(){return lines.map((x,i)=>({start:x.time,end:x.end,text:x.row.textContent}))}
 function followLyrics(){const cues=cueList(),t=player.currentTime-karaokeOffset;let ix=cues.findIndex(c=>t>=c.start&&t<c.end),next=ix>=0?ix+1:cues.findIndex(c=>c.start>t);document.getElementById('sing-now').textContent=player.ended?'Final de la cançó':ix>=0?cues[ix].text:'♪';document.getElementById('sing-next').textContent=player.ended?'':cues[next]?.text||''}
 const k=id=>document.getElementById(id),kp=k('karaoke-panel'),kt=k('karaoke-toggle'),exercise=k('exercise-column');
 function kClock(t){return Number.isFinite(t)?Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0'):'0:00'}
