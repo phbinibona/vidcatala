@@ -127,7 +127,7 @@ body.karaoke-mode .karaoke-display{display:grid}
      try { await stage.requestFullscreen(); native = document.fullscreenElement === stage; }
      catch (_) { /* Fixed viewport mode remains available on mobile. */ }
    }
-   if (active) exit.focus({preventScroll:true});
+   if (active && !document.body.classList.contains("route-c")) exit.focus({preventScroll:true});
  });
  exit.addEventListener('click', close);
  document.addEventListener('fullscreenchange', () => {
