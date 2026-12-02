@@ -1,0 +1,88 @@
+/* Approved VidCatalà song routes, shared by the Cançons collection. */
+body.vc-routes{height:100dvh;display:flex!important;flex-direction:column;overflow:hidden!important}
+body.vc-routes footer{display:none!important}
+body.vc-routes [hidden]{display:none!important}
+body.vc-routes #cancons-banner{position:relative;z-index:2147483647;flex:none;gap:8px}
+body.vc-routes #cancons-banner .vc-route-nav{display:flex;flex:0 1 auto;gap:5px;min-width:0;margin-left:auto}
+body.vc-routes #cancons-banner .vc-route-nav .mode-link{white-space:nowrap}
+body.vc-routes .vc-main{flex:1;display:flex!important;flex-direction:column!important;min-height:0;width:100%;max-width:1350px;margin:0 auto!important;padding:0!important;overflow:hidden!important}
+body.vc-routes .vc-layout{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,2fr)!important;grid-template-rows:minmax(0,1fr)!important;align-items:stretch!important;gap:12px!important;flex:1!important;width:100%!important;height:100%!important;min-height:0!important;margin:0!important;padding:10px!important;overflow:hidden!important}
+body.vc-routes:not(.karaoke-focus) .vc-layout>.vc-media{grid-column:1;grid-row:1;position:relative!important;top:auto!important;min-width:0!important;min-height:0!important;height:100%!important;max-height:none!important;display:flex!important;flex-direction:column!important;padding:0!important;overflow:hidden!important}
+body.vc-routes:not(.karaoke-focus) .vc-stage{position:relative!important;top:auto!important;min-width:0!important;min-height:0!important;max-width:none!important;max-height:none!important;width:100%!important;height:auto!important;margin:0!important;padding:9px!important;display:flex!important;flex-direction:column!important;gap:5px!important;align-items:stretch!important;overflow:hidden!important;box-sizing:border-box!important}
+body.vc-routes:not(.karaoke-focus) .vc-stage > video{display:block!important;margin:0 auto!important;width:100%!important;height:auto!important;max-width:100%!important;max-height:62dvh!important;min-height:0!important;aspect-ratio:1!important;object-fit:contain!important;flex:0 1 auto!important}
+body.vc-routes:not(.karaoke-focus) .vc-stage > :not(video):not(.song-player-title):not(.vc-title-row):not(.vc-lyric-bar):not(.karaoke-display):not(#karaoke-focus-exit):not(#karaoke-encouragement):not(#openVideo){display:none!important}
+body.vc-routes:not(.karaoke-focus) .vc-stage .song-player-title{font-size:clamp(16px,2vw,23px)!important;margin:0!important}
+body.vc-routes .vc-old-lyric-holder{display:none!important}
+body.vc-routes .vc-layout > :is(#exercise-column,#quiz-column,#karaoke-panel){grid-column:2;grid-row:1;position:relative!important;top:auto!important;min-width:0!important;min-height:0!important;height:100%!important;max-height:none!important;overflow-y:auto!important;overscroll-behavior:contain;scrollbar-gutter:stable;margin:0!important;padding:0 6px 14px 0!important}
+body.vc-routes .vc-lyric-bar{display:flex!important;align-items:center;gap:5px;width:100%;min-width:0;flex:none}
+body.vc-routes .vc-compact-lyrics{display:block!important;flex:1;min-width:0!important;height:50px!important;min-height:50px!important;max-height:50px!important;overflow-y:auto!important;margin:0!important;padding:2px 4px!important;background:#0d1723;border:1px solid #415166;border-radius:7px;font-size:13px!important;line-height:18px!important;scrollbar-width:thin}
+body.vc-routes .vc-compact-lyrics > *{display:block!important;height:22px!important;min-height:22px!important;max-height:22px!important;width:100%!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;margin:0!important;padding:2px 5px!important;font-size:inherit!important;line-height:18px!important;text-align:left!important}
+body.vc-routes .vc-compact-lyrics > *.active{background:#ffdc56!important;color:#17202b!important}
+body.vc-routes .vc-lyrics-open{flex:none;margin:0;padding:4px 6px;font-size:11px;color:#e7edf6;background:#263649;border:1px solid #52647a;border-radius:6px;min-height:30px}
+body.vc-routes.karaoke-mode .vc-lyric-bar{display:none!important}
+body.vc-routes:not(.karaoke-focus) .karaoke-display{display:none!important}
+body.vc-routes.karaoke-mode:not(.karaoke-focus) .karaoke-display{display:grid!important;min-height:0!important;padding:12px!important;gap:0!important}
+body.vc-routes .karaoke-display .sing-caption,body.vc-routes .karaoke-display .sing-next{display:none!important}
+body.vc-routes .karaoke-encouragement{display:none;margin:0;font-weight:700;color:#ffdc56;text-align:center;font-size:clamp(14px,1.8vw,20px);line-height:1.2}
+body.vc-routes.karaoke-focus .karaoke-focus-stage{inset:var(--vc-banner-height,48px) 0 0!important;height:calc(100dvh - var(--vc-banner-height,48px))!important;gap:clamp(12px,1.6vh,22px)!important;padding-top:clamp(14px,2vh,24px)!important}
+body.vc-routes.karaoke-focus .karaoke-focus-stage > p#karaoke-encouragement.karaoke-encouragement{display:block!important;flex:0 0 auto!important;margin:0 0 clamp(10px,1.5vh,22px)!important}
+body.vc-routes.karaoke-focus .karaoke-focus-stage > #karaoke-focus-exit{position:static!important;inset:auto!important;align-self:flex-start!important;flex:0 0 auto!important;margin:clamp(28px,4.5vh,48px) 0 0!important;display:inline-flex!important;align-items:center;gap:8px;background:transparent!important;border:1px solid transparent!important;border-radius:7px!important;color:#95a5ba!important;font-size:13px!important;font-weight:600!important;padding:5px 7px!important;box-shadow:none!important;text-decoration:none}
+body.vc-routes.karaoke-focus .karaoke-focus-stage > #karaoke-focus-exit:hover,body.vc-routes.karaoke-focus .karaoke-focus-stage > #karaoke-focus-exit:focus-visible{color:#ffdc56!important;border-color:#52647a!important}
+body.vc-routes #karaoke-focus-exit .record-mic{flex:none;display:block;width:24px;height:24px}
+body.vc-routes #karaoke-focus-exit span{text-decoration:underline;text-underline-offset:3px}
+body.vc-routes .vc-q-title{font:700 clamp(17px,2vw,23px)/1.3 Quicksand,system-ui,sans-serif;color:#ffdc56;margin:0 0 3px}
+body.vc-routes .vc-q-sub{color:#b9c6d7;font-size:13px;margin:0 0 7px}
+body.vc-routes .vc-q-progress{display:flex;justify-content:space-between;align-items:center;gap:8px;color:#b9c6d7;font-size:13px;margin:0 0 8px}
+body.vc-routes .vc-q-progress progress{width:35%;accent-color:#ffdc56}
+body.vc-routes .vc-q-card{background:#182433;border:1px solid #34465a;border-radius:10px;padding:14px;margin:0 0 7px}
+body.vc-routes .vc-q-card h3{color:#ffdc56;font-size:clamp(15px,1.6vw,19px);line-height:1.35;margin:0 0 9px}
+body.vc-routes .vc-q-options{border:0;padding:0;margin:0;min-width:0}
+body.vc-routes .vc-q-options label{display:flex;gap:8px;align-items:center;margin:5px 0;padding:8px;border:1px solid #34465a;border-radius:7px;background:#101a28;color:#e7edf6;line-height:1.25;cursor:pointer;min-height:35px}
+body.vc-routes .vc-q-options input{margin:0;flex:none;width:17px;height:17px;accent-color:#ffdc56}
+body.vc-routes .vc-q-options label:has(input:checked){border-color:#ffdc56}
+body.vc-routes .vc-q-options label.vc-q-correct{background:#1c4c35;border-color:#8be1a7;color:#caffdc}
+body.vc-routes .vc-q-options label.vc-q-correct::after{content:'✓';color:#8be1a7;margin-left:auto}
+body.vc-routes .vc-q-options label.vc-q-wrong{background:#512a34;border-color:#ffadac;color:#ffd1d2}
+body.vc-routes .vc-q-reveal,body.vc-routes .vc-q-reset{border:1px solid #ffdc56;border-radius:7px;background:#ffdc56;color:#182433;padding:7px 10px;min-height:36px;margin:4px 0 0;font-size:13px;font-weight:700;cursor:pointer}
+body.vc-routes .vc-q-reveal:disabled{opacity:.5;cursor:default}
+body.vc-routes .vc-q-feedback{margin-top:8px;border-left:4px solid #8be1a7;background:#1c4c35;color:#caffdc;border-radius:6px;padding:8px 10px;font-size:14px}
+body.vc-routes .vc-q-result{padding:12px;border:1px solid #52647a;border-radius:8px;color:#ffdc56;margin:10px 0}
+body.vc-routes .vc-lyrics-dialog{color:#f6f8fb;background:#182433;border:1px solid #52647a;border-radius:14px;padding:15px;width:min(440px,calc(100vw - 24px));max-height:85dvh;overflow:auto}
+body.vc-routes .vc-lyrics-dialog::backdrop{background:#07101bd9}
+body.vc-routes .vc-lyrics-head{display:flex;justify-content:space-between;align-items:center;gap:8px;position:sticky;top:0;background:#182433}
+body.vc-routes .vc-lyrics-head h2{color:#ffdc56;margin:0}
+body.vc-routes .vc-lyric-choice{width:100%;text-align:left;background:transparent;color:#e7edf6;border:0;padding:7px;margin:0}
+body.vc-routes .vc-lyric-choice.active{background:#ffdc56;color:#17202b}
+@media(max-width:700px) and (orientation:portrait){
+ body.vc-routes{font-size:14px}
+ body.vc-routes .vc-layout{grid-template-columns:minmax(0,1fr)!important;grid-template-rows:minmax(0,1fr) minmax(0,2fr)!important;gap:5px!important;padding:5px!important}
+ body.vc-routes:not(.karaoke-focus) .vc-layout>.vc-media{grid-column:1;grid-row:1}
+ body.vc-routes .vc-layout > :is(#exercise-column,#quiz-column,#karaoke-panel){grid-column:1;grid-row:2;padding:3px 3px 10px!important}
+ body.vc-routes:not(.karaoke-focus) .vc-stage{flex:1!important;height:100%!important;padding:4px!important;gap:3px!important}
+ body.vc-routes:not(.karaoke-focus) .vc-stage > video{flex:1 1 0!important;height:auto!important;width:auto!important;aspect-ratio:auto!important;max-height:none!important}
+ body.vc-routes:not(.karaoke-focus) .vc-stage .song-player-title{font-size:15px!important}
+ body.vc-routes .vc-compact-lyrics{height:44px!important;min-height:44px!important;max-height:44px!important;font-size:11px!important;line-height:15px!important}
+ body.vc-routes .vc-compact-lyrics>*{height:19px!important;min-height:19px!important;max-height:19px!important;line-height:15px!important}
+ body.vc-routes .vc-q-card{padding:9px}body.vc-routes .vc-q-card h3{font-size:15px;margin-bottom:5px}body.vc-routes .vc-q-options label{font-size:14px;padding:7px;min-height:33px;margin:4px 0}
+ body.vc-routes.karaoke-focus .karaoke-focus-stage{gap:12px!important;padding-top:12px!important}
+ body.vc-routes.karaoke-focus .karaoke-focus-stage > p#karaoke-encouragement.karaoke-encouragement{margin-bottom:9px!important}
+ body.vc-routes.karaoke-focus .karaoke-focus-stage > #karaoke-focus-exit{margin-top:22px!important}
+}
+@media(max-width:430px){body.vc-routes #cancons-banner{gap:4px;padding-inline:5px}body.vc-routes #cancons-banner img{width:25px}body.vc-routes #cancons-banner .vc-route-nav{gap:3px}body.vc-routes #cancons-banner .vc-route-nav .mode-link{font-size:11px;padding:5px}}
+@media(max-width:350px){body.vc-routes #cancons-banner{display:grid;grid-template-columns:auto 1fr auto;gap:3px 5px}body.vc-routes #cancons-banner .vc-route-nav{grid-column:1/3;grid-row:2;margin:0;justify-content:center}body.vc-routes #cancons-banner .vc-route-nav .mode-link{flex:1}body.vc-routes #cancons-banner .return-cancons{grid-row:2;grid-column:3}}
+@media(max-height:520px) and (orientation:landscape){
+ body.vc-routes .vc-layout{gap:6px!important;padding:5px!important}body.vc-routes:not(.karaoke-focus) .vc-stage{flex:1!important;height:100%!important;padding:4px!important}
+ body.vc-routes:not(.karaoke-focus) .vc-stage > video{flex:1 1 0!important;aspect-ratio:auto!important;height:auto!important;max-height:none!important}
+ body.vc-routes .vc-compact-lyrics{height:44px!important;min-height:44px!important;max-height:44px!important;font-size:11px!important}
+ body.vc-routes .vc-compact-lyrics>*{height:19px!important;min-height:19px!important;max-height:19px!important;line-height:15px!important}
+ body.vc-routes.karaoke-focus .karaoke-focus-stage{gap:8px!important;padding-top:8px!important}
+ body.vc-routes.karaoke-focus .karaoke-focus-stage > p#karaoke-encouragement.karaoke-encouragement{margin-bottom:5px!important;font-size:13px!important}
+ body.vc-routes.karaoke-focus .karaoke-focus-stage > #karaoke-focus-exit{margin-top:12px!important}
+}
+body.vc-routes .vc-title-row{display:flex!important;align-items:center;justify-content:space-between;gap:8px;flex:none;min-width:0}
+body.vc-routes .vc-title-row .song-player-title{flex:1;min-width:0;text-align:center}
+body.vc-routes.karaoke-focus .karaoke-focus-stage>.vc-title-row{display:none!important}
+body.vc-routes.karaoke-mode .vc-title-row .vc-lyrics-open{display:none!important}
+body.vc-routes .vc-compact-lyrics{width:100%!important;overflow-x:hidden!important}
+body.vc-routes .vc-compact-lyrics>*{height:auto!important;max-height:none!important;white-space:normal!important;overflow-wrap:anywhere!important;text-overflow:clip!important;overflow:visible!important}
+body.vc-routes .vc-compact-lyrics button{white-space:normal!important}
