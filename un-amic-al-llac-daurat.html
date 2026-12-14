@@ -271,4 +271,28 @@ k('karaoke-progress').oninput=e=>{if(Number.isFinite(player.duration)&&player.du
 
 
 ['timeupdate','seeked','play','ended','loadedmetadata'].forEach(e=>player.addEventListener(e,followLyrics));player.querySelector('track')?.addEventListener('load',followLyrics);if(location.hash==="#karaoke")kVisibility(true);followLyrics();
+})();</script><script>(() => {
+  const player = document.querySelector('video[data-cancons-player]');
+  const scenes = [[0,1],[20,2],[44,3],[56,4],[60,3],[72,4],[80,1],[92,4],[100,5],[108,6],[116,5],[124,3],[136,4],[140,3],[152,4],[156,7]];
+  let current = 0;
+  const pictures = Array.from({length:7}, (_,i) => {
+    const image = new Image();
+    image.onload = sync;
+    image.src = 'assets/llac-daurat-' + (i+1) + '.webp';
+    return image;
+  });
+  function sync() {
+    let id = 1;
+    for (const [start, scene] of scenes) {
+      if (start > player.currentTime) break;
+      id = scene;
+    }
+    const pic = pictures[id-1];
+    if (current === id || !pic.naturalWidth) return;
+    player.style.setProperty('background', 'center / contain no-repeat url("' + pic.src + '") #101827', 'important');
+    player.style.setProperty('object-position','-10000px 0','important');
+    current = id;
+  }
+  for (const event of ['seeking','seeked','timeupdate','play','loadedmetadata','ended']) player.addEventListener(event,sync);
+  sync();
 })();</script></body></html>
