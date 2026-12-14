@@ -1,0 +1,67 @@
+<!doctype html><html lang="ca" translate="no"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>La nit de la Patum · VidCatalà</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0e1520;color:#faf5e9;font:17px/1.5 system-ui}header,nav,.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}header{padding:14px 4%;background:#192535;justify-content:space-between}b{font-size:22px}b:before{content:"";display:inline-block;background:repeating-linear-gradient(#ffcc40 0 3px,#b52d24 3px 6px);width:36px;height:27px;vertical-align:middle;margin-right:10px}button,select,input{font:inherit;accent-color:#ffce53}button,select,input[type=text]{border:1px solid #516077;background:#202e40;color:white;border-radius:9px;padding:8px 13px;cursor:pointer}button:hover,button.on,#go{background:#ffce53;color:#152030}main{max-width:1180px;margin:auto;padding:22px;display:grid;grid-template-columns:44% 1fr;gap:5%}aside{position:sticky;top:8px;align-self:start;text-align:center}.frame{width:min(100%,48vh);aspect-ratio:1;position:relative;margin:auto;overflow:hidden;border-radius:16px;background:#192535}.frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0}.frame .bottom{opacity:1}.frame .fade{opacity:1;transition:opacity 1s ease-in-out}h1,h2{font: bold 33px Georgia;margin:10px 0 16px}small,#status{color:#c1ccdb;font-size:14px}#line{font: bold 23px/1.22 Georgia;color:#ffce53;min-height:2.6em;padding-top:9px}.row{justify-content:center;margin:8px 0}#seek{width:100%}select{max-width:65%;font-size:14px}article{padding:15px 0;border-bottom:1px solid #374458}article button{display:block;text-align:left;border:0;background:none;padding:4px 8px;width:100%}label{display:block;padding:5px}em{color:#ffce53}output{display:block;color:#ffdb8c;margin:9px 0}input[type=text]{width:100%}section{min-width:0}a{color:#ffce53}details{margin:12px}summary{cursor:pointer}
+@media(max-width:760px){header{padding:8px}header b{font-size:16px}nav button{font-size:14px;padding:6px}main{display:block;padding:0 12px}aside{background:#0e1520;top:0;padding:4px 0;z-index:2;border-bottom:1px solid #38455a}.frame{width:24dvh}h1,h2{font-size:22px;margin:5px}#line{font-size:18px}.row{margin:3px}details{margin:3px}aside small{display:none}}
+</style>
+<header><b>VidCatalà</b><nav><button>Karaoke</button><button>Quiz</button><button>Exercicis</button><a aria-label="Torna a Cançons" href="/tots#cancons">↩</a></nav></header>
+<main><aside><small>CULTURA · BERGA · B2–C1</small><h1>La nit de la Patum</h1><div id="frame" class="frame" role="img"></div><div id="line" aria-live="polite"></div>
+<input id="seek" type="range" min="0" max="160" value="0" aria-label="Posició">
+<div class="row"><button id="go">▶ Escolta</button><button id="reset" aria-label="Torna al principi">↺</button><span id="clock"></span></div>
+<details><summary>Veu i ritme</summary><div class="row"><select id="voice" aria-label="Veu catalana"></select><select id="rate" aria-label="Velocitat"><option value="1">Natural</option><option value="1.12">Àgil</option></select><label><input type="checkbox" id="drum" checked> Tabal</label></div></details><div id="status"></div></aside>
+<section><div id="poem"><h2>Recita amb mi</h2>Tria un vers per escoltar-lo. Segueix el pols del tabal.<div id="verses"></div></div>
+<div hidden id="quiz"><h2>Escolta i interpreta</h2>Tria la lectura que s’ajusta més al poema.</div>
+<div hidden id="ex"><h2>Paraules i imatges</h2>Completa cada frase amb un mot del poema.<p><em>emmudeix · espurnes · batec · matinada · tabal</em></p></div></section></main>
+<script>
+const pics=["assets/patum-0.webp", "assets/patum-1.webp", "assets/patum-2.webp", "assets/patum-3.webp", "assets/patum-4.webp", "assets/patum-5.webp", "assets/patum-6.webp"], alt=['El Tabal de Berga','Els Gegants','L’Àliga','Una Guita','El salt de Plens','L’avi i el net','La plaça a trenc d’alba'];
+const chorus=['Patum, Patum, que bategui la plaça!','Patum, Patum, que s’encengui la nit!','Que el foc ens uneixi en una abraçada,','que el cor de Berga bategui dins meu!'];
+const stanzas=[
+['Quan el sol s’amaga rere la serra','i Berga es vesteix de festa i de llum,','un so antic fa tremolar la terra.','És el Tabal que anuncia la Patum.'],chorus,
+['Els Gegants avancen amb passa elegant,','els Nans fan ganyotes i volten de pressa.','L’Àliga balla, solemne i brillant,','i tota la plaça emmudeix quan comença.'],
+['Les Guites es mouen entre la gent,','escampen espurnes, aixequen rialles.','La por i la joia es barregen al vent,','ressonen les notes d’antigues batalles.'],chorus.slice(0,2),
+['S’apaguen els llums. Arriba el moment.','Els Plens omplen d’estels la tenebra.','Cent dimonis dansen entre la gent','i el foc dibuixa el cel sobre Berga.'],
+['Avi i net, espatlla amb espatlla,','comparteixen el ritme de generacions.','Cada espurna conserva una història,','cada salt desperta mil emocions.'],
+['I quan la matinada torna el silenci,','quan només queda l’olor del fum,','encara ressona dins la memòria','el batec immortal de la Patum.'],chorus];
+const lines=stanzas.flat(),scenes=[0,0,0,0,0,1,1,1,1,1,2,2,3,3,3,3,3,3,4,4,4,4,5,5,5,5,6,6,6,6,0,4,5,6];
+const $=id=>document.getElementById(id),synth=window.speechSynthesis;
+let voices=[],i=0,playing=false,token=0,ctx,origin,active=-1;
+function loadVoices(){let old=$('voice').value;voices=(synth?.getVoices()||[]).filter(v=>/^ca([-_]|$)/i.test(v.lang));$('voice').replaceChildren(...voices.map(v=>new Option(v.name,v.name)));if(!voices.length)$('voice').add(new Option('Català del dispositiu',''));if(voices.some(v=>v.name===old))$('voice').value=old}
+loadVoices();synth?.addEventListener('voiceschanged',loadVoices);
+const tabs=[...document.querySelectorAll('nav button')];function show(n){tabs.forEach((b,j)=>{b.classList.toggle('on',n===j);$(['poem','quiz','ex'][j]).hidden=n!==j});window.scrollTo(0,0)}
+tabs.forEach((b,n)=>b.onclick=()=>show(n));show(Math.max(0,["#karaoke","#quiz","#exercicis"].indexOf(location.hash)));
+let k=0;for(const stanza of stanzas){const a=document.createElement('article');for(const t of stanza){let n=k++,b=document.createElement('button');b.textContent=t;b.onclick=()=>start(n);a.append(b)}$('verses').append(a)}
+const buttons=[...document.querySelectorAll('article button')];
+const frames=pics.map(src=>{let img=new Image();img.alt='';img.src=src;$('frame').append(img);return img});
+let fading;
+function transitionTo(s){
+ clearTimeout(fading);
+ const previous=active, next=frames[s];
+ frames.forEach((im,n)=>im.className=n===previous?'bottom':'');
+ $('frame').setAttribute('aria-label',alt[s]);
+ $('frame').append(next);
+ if(previous<0){next.className='bottom';return}
+ void next.offsetWidth;
+ next.className='fade';
+ fading=setTimeout(()=>{next.className='bottom';frames[previous].className=''},1050);
+}
+function draw(){let s=scenes[i];if(active!==s){transitionTo(s);active=s}$('line').textContent=lines[i];buttons.forEach((b,n)=>b.classList.toggle('on',n===i));$('seek').value=Math.round(i*4.6);$('clock').textContent=(i+1)+' / 34 · 2:40';if(playing&&!$('poem').hidden){let r=buttons[i].getBoundingClientRect();if(r.bottom>innerHeight-35||r.top<(innerWidth<=760?document.querySelector('aside').getBoundingClientRect().bottom:0))window.scrollBy({top:r.top-innerHeight*.68,behavior:'smooth'})}}
+function beat(){if(!ctx||!$('drum').checked)return;for(let d of [0,.29]){let t=ctx.currentTime+d,o=ctx.createOscillator(),g=ctx.createGain();o.frequency.setValueAtTime(145,t);o.frequency.exponentialRampToValueAtTime(65,t+.16);g.gain.setValueAtTime(d?.14:.09,t);g.gain.exponentialRampToValueAtTime(.0001,t+.36);o.connect(g).connect(ctx.destination);o.start(t);o.stop(t+.38)}}
+function stop(){token++;playing=false;synth?.cancel();$('go').textContent='▶ Escolta'}
+function start(n){stop();i=n;playing=true;let key=token;origin=performance.now()-n*4600;$('go').textContent='Ⅱ Pausa';if(window.AudioContext){ctx??=new AudioContext();ctx.resume()}$('status').textContent='';function cue(){if(key!==token)return;draw();if([0,4,16,30].includes(i))beat();if(synth){synth.cancel();let u=new SpeechSynthesisUtterance(lines[i]);u.lang='ca-ES';let voice=voices.find(v=>v.name===$('voice').value);if(voice)u.voice=voice;u.rate=Number($('rate').value);u.pitch=i>=26&&i<30?.9:.97;u.onerror=e=>{if(key===token&&!['canceled','interrupted'].includes(e.error))$('status').textContent='No hi ha veu catalana disponible. Pots seguir la recitació en pantalla.'};synth.speak(u)}else $('status').textContent='Aquest navegador no admet la síntesi de veu.';setTimeout(()=>{if(key!==token)return;if(i===33){stop();$('seek').value=160;$('clock').textContent='Fi · 2:40';return}i++;cue()},Math.max(0,origin+(i===33?160000:(i+1)*4600)-performance.now()))}cue()}
+$('go').onclick=()=>playing?stop():start(+$('seek').value===160?0:i);$('reset').onclick=()=>{stop();i=0;draw()};$('seek').onchange=()=>{let n=Math.min(33,Math.round(+$('seek').value/4.6));if(playing)start(n);else{i=n;draw()}};draw();
+const q=[
+['Què uneix el primer vers amb la matinada?',['Un canvi de poble','El pas d’una nit sencera','Un record de la infantesa'],1,'El sol s’amaga al principi i el silenci torna a trenc d’alba.'],
+['Què vol dir «tota la plaça emmudeix»?',['El públic calla','El ball s’atura','La plaça queda buida'],0,'La plaça representa les persones que hi ha. És una metonímia.'],
+['Què expressa «que bategui la plaça»?',['Un fet habitual','Un dubte sobre el passat','Un desig compartit'],2,'El present de subjuntiu introdueix un desig.'],
+['Per què el poeta parla d’estels quan s’apaguen els llums?',['Ha canviat el temps','Les espurnes semblen un cel il·luminat','Ja arriba el dia'],1,'La foscor permet veure el foc com una constel·lació.'],
+['Què suggereix «espatlla amb espatlla»?',['La rivalitat entre famílies','La solitud de l’avi','La transmissió d’una vivència'],2,'El gest acosta dues generacions dins la mateixa festa.'],
+['Quin so perviu quan la plaça ja és en silenci?',['El ritme del Tabal dins la memòria','Un crit que ve de la serra','Les rialles dels Nans'],0,'El mot batec reprèn el ritme que obria el poema.']];
+const gaps=[['El so del ___ anuncia la festa.','tabal','És l’instrument que marca el ritme.'],['Quan balla l’Àliga, la plaça ___.','emmudeix','El verb emmudir vol dir quedar-se en silenci.'],['Les Guites escampen ___.','espurnes','Són partícules de foc.'],['A la ___ es torna a sentir el silenci.','matinada','És el moment entre la nit i el matí.'],['El poeta sent el ___ de la festa.','batec','El ritme del cor evoca el del Tabal.']];
+function build(id,data){let root=$(id),form=document.createElement('form');root.append(form);
+data.forEach(([t,a],j)=>{let el=document.createElement('article');el.innerHTML=(j+1)+'. '+t+(id==='quiz'?a.map((x,m)=>'<label><input type="radio" name="q'+j+'" value="'+m+'"> '+x+'</label>').join(''):'<input type="text" autocomplete="off" aria-label="Resposta '+(j+1)+'" name="q'+j+'">')+'<output></output>';form.append(el)});
+form.insertAdjacentHTML('beforeend','<p><button>Comprova</button> <button type="reset">Reinicia</button></p><strong aria-live="polite"></strong>');
+form.onsubmit=e=>{e.preventDefault();let score=0;data.forEach(([t,a,b,c],j)=>{let v=form.elements['q'+j].value.trim().toLowerCase(),ok=v===String(id==='quiz'?b:a);score+=Number(ok);form.querySelectorAll('output')[j].textContent=!v?'Falta una resposta.':(ok?'Molt bé! ':'Revisa la resposta. ')+(c||b)});form.querySelector('strong').textContent=score+' / '+data.length};
+form.onreset=()=>form.querySelectorAll('output,strong').forEach(o=>o.textContent='')}
+build('quiz',q);build('ex',gaps);
+$('ex').insertAdjacentHTML('beforeend','<h2>Del desig al relat</h2><p>Transforma «Que bategui la plaça! Que s’encengui la nit!» en una frase que comenci per «Volíem que…».</p><textarea aria-label="Transformació" rows="3" style="width:95%;font:inherit"></textarea><details><summary>Compara la resposta</summary>Volíem que bategués la plaça i que s’encengués la nit. El verb principal en passat demana l’imperfet de subjuntiu.</details>');
+</script></html>
+
