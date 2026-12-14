@@ -489,7 +489,7 @@ k('karaoke-progress').oninput=e=>{if(Number.isFinite(player.duration)&&player.du
     }
     const pic = pictures[id-1];
     if (current === id || !pic.naturalWidth) return;
-    player.style.background = 'center / contain no-repeat url("' + pic.src + '") #171717';
+    player.style.setProperty('background', 'center / contain no-repeat url("' + pic.src + '") #171717', 'important');
     player.style.objectPosition = '-10000px 0';
     current = id;
   }
