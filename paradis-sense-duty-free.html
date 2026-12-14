@@ -466,5 +466,37 @@ k('karaoke-progress').oninput=e=>{if(Number.isFinite(player.duration)&&player.du
 
 
 ['timeupdate','seeked','play','ended','loadedmetadata'].forEach(e=>player.addEventListener(e,followLyrics));player.querySelector('track')?.addEventListener('load',followLyrics);if(location.hash==="#karaoke")kVisibility(true);followLyrics();
-})();</script></body>
+})();</script><script>
+(() => {
+  const player = document.querySelector('video[data-cancons-player]');
+  const scenes = [[0,1],[14.38,2],[22.78,3],[28.52,4],[40.34,1],[46.35,3],
+    [58.56,4],[69.5,1],[76.7,8],[83,7],[89.15,5],[98.28,4],
+    [103.3,6],[109.1,7],[110.72,5],[112.8,3],[117.04,8],[125.3,6],
+    [138.08,3],[144.18,4],[156.66,1]];
+  const pictures = Array.from({length:8}, (_,i) => {
+    const img = new Image();
+    img.onload = sync;
+    img.src = 'assets/paradis-scene-' + (i+1) + '.webp';
+    return img;
+  });
+  let current = 0;
+  function sync() {
+    const time = player.currentTime;
+    let id = 1;
+    for (const [start, scene] of scenes) {
+      if (start > time) break;
+      id = scene;
+    }
+    const pic = pictures[id-1];
+    if (current === id || !pic.naturalWidth) return;
+    player.style.background = 'center / contain no-repeat url("' + pic.src + '") #171717';
+    player.style.objectPosition = '-10000px 0';
+    current = id;
+  }
+  for (const event of ['seeking','seeked','timeupdate','play','loadedmetadata','ended']) {
+    player.addEventListener(event, sync);
+  }
+  sync();
+})();
+</script></body>
 </html>
