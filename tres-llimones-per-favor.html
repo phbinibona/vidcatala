@@ -160,15 +160,15 @@ body.karaoke-mode .karaoke-display{display:grid!important}
 <link rel="stylesheet" href="/assets/vidcatala-song-routes.css?v=1">
 <script defer src="/assets/vidcatala-song-quiz.js?v=1"></script>
 <script defer src="/assets/vidcatala-song-routes.js?v=1"></script>
-</head>
+<style>body video[aria-label="Tres llimones, per favor"]{aspect-ratio:16/9!important;object-fit:contain!important}body.karaoke-focus .karaoke-focus-stage video[aria-label]{width:min(100%,115dvh)!important;height:auto!important;max-height:65dvh!important}</style></head>
 <body>
 <header id="cancons-banner"><img src="/bandera.jpg" alt="Bandera catalana"><a href="/">VidCatalà</a><a id="karaoke-toggle" hidden href="#karaoke" aria-controls="karaoke-panel" aria-expanded="false">Karaoke</a><nav class="mode-nav" aria-label="Navegació de la cançó"><a id="mode-exercicis" class="mode-link" href="#exercicis" aria-controls="exercise-column" aria-current="true">Exercicis</a><a id="mode-karaoke" class="mode-link" href="#karaoke" aria-controls="karaoke-panel">Karaoke</a></nav><a class="return-cancons" href="/tots#cancons" aria-label="Torna a Cançons" title="Torna a Cançons"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5 3 11l6 6M3 11h12a5 5 0 0 1 5 5v3"/></svg></a></header>
 
 <main>
 <aside class="left"><div class="card">
 <h1 class="song-player-title">Tres llimones, per favor</h1>
-<video controls playsinline preload="metadata" poster="assets/tres-llimones-per-favor.jpg" aria-label="Tres llimones, per favor">
-<source src="assets/tres-llimones-per-favor.mp4" type="video/mp4">
+<video controls playsinline preload="metadata" poster="tres-llimones-inca.jpg" aria-label="Tres llimones, per favor">
+<source src="tres-llimones-inca.mp4" type="video/mp4">
 <track kind="captions" src="assets/tres-llimones-per-favor.vtt" srclang="ca" label="Català">
 </video>
 <div id="lyrics" class="lyrics" tabindex="0" aria-label="Lletra sincronitzada">
@@ -354,3 +354,4 @@ k('karaoke-progress').oninput=e=>{if(Number.isFinite(player.duration)&&player.du
 ['timeupdate','seeked','play','ended','loadedmetadata'].forEach(e=>player.addEventListener(e,followLyrics));player.querySelector('track')?.addEventListener('load',followLyrics);if(location.hash==="#karaoke")kVisibility(true);followLyrics();
 })();</script></body>
 </html>
+
