@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ca" translate="no" class="notranslate"><head><meta name="google" content="notranslate"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>VidCatalà · La mà alçada</title><script>if(!location.hash){try{history.replaceState(null,"","#quiz")}catch(e){location.hash="quiz"}}</script>
-<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+<title>VidCatalà · La mà alçada</title><script>if(!location.hash){try{history.replaceState(null,"","#karaoke")}catch(e){location.hash="quiz"}}</script>
+<link href="https://fonts.googleapis.com/css2?family=Architects+Daughter&amp;family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f6f6f3;color:#283440;font:15px/1.55 Quicksand,Arial,sans-serif}header{background:#ffcc00;padding:12px 22px;display:flex;align-items:center;justify-content:space-between;gap:12px}header a{color:#263440;text-decoration:none;font-weight:700}header h1{font-size:1.35rem;margin:0}main{max-width:1250px;margin:auto;padding:18px;display:grid;grid-template-columns:minmax(280px,44%) 1fr;gap:20px;align-items:start}.left{position:sticky;top:10px}.card{background:#fff;border-radius:14px;padding:17px;margin-bottom:16px;box-shadow:0 3px 15px #0001}h2{font-size:1.15rem;color:#20517a;margin:0 0 10px}h3{font-size:1rem;margin:12px 0 6px}p{margin:7px 0 12px}video{display:block;width:50%;margin-inline:auto;height:auto;aspect-ratio:1;object-fit:contain;background:#17202a;border-radius:9px}.caption{font-size:.84rem;color:#526070}.lyrics{margin-top:8px;height:var(--lyrics-height, 8.4rem);overflow-y:auto;background:#f3f6f8;border-radius:8px;padding:5px 10px;font-size:.87rem;line-height:1.2}.lyrics p{margin:0;padding:2px 5px;border-radius:5px}.lyrics p.active{background:#fff0a3;box-shadow:inset 3px 0 #c28b00}.question{border-top:1px solid #e8ecf0;padding:11px 0}.question label{display:block;margin:5px 0}select,input[type=text]{width:100%;padding:9px;border:1px solid #b7c4cd;border-radius:8px;font:inherit;background:#fff}button{font:inherit;border:0;border-radius:8px;background:#ffcc00;padding:9px 14px;font-weight:700;cursor:pointer;margin:8px 8px 0 0}.feedback{font-weight:700;margin-top:10px}.good{color:#167342}.bad{color:#aa3442}.vocab{background:#f3f6f8;border-left:4px solid #ffcc00;padding:10px;border-radius:7px}footer{text-align:center;padding:22px;color:#667}.notice{background:#fff3d4;padding:12px;border-radius:8px}@media(max-width:800px){main{display:block;padding:10px}.left{position:sticky;top:0;z-index:2;background:#f6f6f3;padding-top:3px}.left .card{padding:9px}video{width:min(50%,22dvh);margin-inline:auto}.lyrics{height:var(--lyrics-height, 12rem)}header{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 10px;padding:10px 12px}header h1{grid-column:1/-1;grid-row:2;font-size:1.15rem;line-height:1.3}.card{padding:14px}}
 header nav{justify-self:end;white-space:nowrap}header .brand{font-size:1.15rem}.lyrics{overflow-anchor:none}@media(max-width:800px){header nav{grid-column:2;grid-row:1}}
@@ -21,12 +21,12 @@ video[data-cancons-player]{display:block;width:100%;max-width:none;height:auto;a
 </style><style>
 :root{color-scheme:dark;--bg:#0e1723;--surface:#182433;--gold:#ffdc56;--text:#f6f8fb;--muted:#b9c6d7;--border:#34465a}
 body{background:var(--bg);color:var(--text);font-size:16px;line-height:1.55;font-family:Quicksand,system-ui,sans-serif}
-header,#cancons-banner{background:var(--surface);color:var(--gold);border-bottom:1px solid #4b4e39;box-shadow:0 4px 18px #0003}
-header a,#cancons-banner a,header strong{color:var(--gold)}
+header,#cancons-banner{background:var(--surface);color:var(--gold);font-family:"Architects Daughter",cursive!important;font-weight:400!important;border-bottom:1px solid #4b4e39;box-shadow:0 4px 18px #0003}
+header a,#cancons-banner a,header strong{color:var(--gold);font-family:"Architects Daughter",cursive!important;font-weight:400!important}
 header nav a,#cancons-banner .cancons-nav{color:#e7edf6}
 header nav{background:#263649;padding:5px 12px;border:1px solid #45566a;border-radius:8px}
 header img{border-radius:4px}
-h1,h2,h3{color:var(--gold)}h2{font-size:1.2rem}
+h1,h2,h3{color:var(--gold);font-family:"Architects Daughter",cursive!important;font-weight:400!important}h2{font-size:1.2rem}
 .card{background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:15px;box-shadow:0 5px 18px #0002}
 .question{border-color:var(--border)}
 button{background:var(--gold);color:#17202b;border:1px solid var(--gold);border-radius:8px;min-height:40px}
@@ -39,9 +39,9 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .lyrics .lyric,.lyrics .lyric-line{background:transparent;color:#c8d3e0;border:0;min-height:0}
 .lyrics .lyric:hover,.lyrics .lyric-line:hover{background:#263a4f;color:white}
 .lyrics .lyric.active,.lyrics .lyric-line.active,.lyrics p.active{background:var(--gold);color:#182433;box-shadow:inset 3px 0 #e5b700}
-.lyrics .verb{color:#ffdc56}.lyrics .active .verb{color:#182433;background:transparent}
+.lyrics .verb{color:#ffdc56;font-family:"Architects Daughter",cursive!important;font-weight:400!important}.lyrics .active .verb{color:#182433;background:transparent}
 .vocab,.notice,.summary{background:#0f1927;color:#e4eaf3;border:1px solid #34465a;border-radius:8px;padding:12px}
-.vocab strong,.summary strong,.badge{color:var(--gold)}
+.vocab strong,.summary strong,.badge{color:var(--gold);font-family:"Architects Daughter",cursive!important;font-weight:400!important}
 .badge{background:#facc1520;border:1px solid #facc1555}
 .caption,.hint,.small,footer{color:var(--muted)}
 .good,.correct{color:#8be1a7}.bad,.incorrect{color:#ffadac}
@@ -76,7 +76,7 @@ aside.left .lyrics p:focus-visible{outline:2px solid #78b9ff;outline-offset:-2px
 #karaoke-panel label{display:block;margin:12px 0 4px;font-weight:700;font-size:14px}
 #karaoke-panel input[type=range]{width:100%;accent-color:#ffdc56;padding:0;cursor:pointer}
 #karaoke-panel select{width:100%;max-width:240px}
-#karaoke-panel h3{margin:0 0 8px;color:#ffdc56;font-size:17px}
+#karaoke-panel h3{margin:0 0 8px;color:#ffdc56;font-family:"Architects Daughter",cursive!important;font-weight:400!important;font-size:17px}
 #karaoke-panel audio{display:block;width:100%;margin:10px 0}
 #karaoke-panel a[download]{background:#ffdc56;color:#17202b;padding:8px 10px;border-radius:8px;text-decoration:none;font-weight:700}
 #karaoke-panel .rec-clock,#karaoke-time{color:#b9c6d7;font-variant-numeric:tabular-nums}
@@ -86,7 +86,7 @@ aside.left .lyrics p:focus-visible{outline:2px solid #78b9ff;outline-offset:-2px
 .karaoke-display{display:none;width:100%;background:#080f19;border:1px solid #34465a;border-radius:12px;padding:clamp(12px,2.2vw,23px) 12px;text-align:center;min-height:175px;align-content:center;gap:12px}
 body.karaoke-mode aside.left #lyrics{display:none}
 body.karaoke-mode .karaoke-display{display:grid}
-.karaoke-display .sing-now{font-size:clamp(25px,3.2vw,38px);line-height:1.25;font-weight:800;color:#ffdc56;letter-spacing:-.015em;overflow-wrap:break-word;text-wrap:balance}
+.karaoke-display .sing-now{font-size:clamp(25px,3.2vw,38px);line-height:1.25;font-weight:800;color:#ffdc56;font-family:"Architects Daughter",cursive!important;font-weight:400!important;letter-spacing:-.015em;overflow-wrap:break-word;text-wrap:balance}
 .karaoke-display .sing-next{font-size:clamp(19px,2.2vw,25px);line-height:1.3;font-weight:600;color:#b9c6d7;text-wrap:balance}
 .karaoke-display .sing-caption{font-size:11px;font-weight:700;color:#8c9cb1;letter-spacing:.14em;text-transform:uppercase}
 @media(max-width:800px){.karaoke-display{min-height:130px;padding:11px 9px;gap:7px}.karaoke-display .sing-now{font-size:clamp(23px,5.3vw,31px)}.karaoke-display .sing-next{font-size:clamp(17px,3.8vw,22px)}}
@@ -152,9 +152,9 @@ body.karaoke-focus #karaoke-focus-exit {
 #cancons-banner .mode-nav .mode-link{display:inline-flex;justify-content:center;align-items:center;min-height:38px;padding:7px 14px;border-radius:8px;border:1px solid #52647a;background:#263649;color:#f6f8fb;text-decoration:none;font-weight:700}
 #cancons-banner .mode-nav .mode-link[aria-current=true]{background:#ffdc56;color:#17202b;border-color:#ffdc56}
 #cancons-banner .mode-nav .mode-link:hover{border-color:#ffdc56}
-#cancons-banner .return-cancons{display:inline-flex;align-items:center;justify-content:center;flex:none;width:38px;height:38px;color:#ffdc56;text-decoration:none;border:1px solid #52647a;border-radius:8px;background:#263649}
+#cancons-banner .return-cancons{display:inline-flex;align-items:center;justify-content:center;flex:none;width:38px;height:38px;color:#ffdc56;font-family:"Architects Daughter",cursive!important;font-weight:400!important;text-decoration:none;border:1px solid #52647a;border-radius:8px;background:#263649}
 #cancons-banner .return-cancons:hover{border-color:#ffdc56;background:#344a61}
-.song-player-title{display:block!important;flex:0 0 auto;width:100%;text-align:center;font:700 clamp(17px,2.1vw,24px)/1.24 Quicksand,system-ui,sans-serif!important;color:#ffdc56!important;margin:0 0 6px!important;padding:0!important;overflow-wrap:anywhere}
+.song-player-title{display:block!important;flex:0 0 auto;width:100%;text-align:center;font:700 clamp(17px,2.1vw,24px)/1.24 Quicksand,system-ui,sans-serif!important;color:#ffdc56!important;font-family:"Architects Daughter",cursive!important;font-weight:400!important;margin:0 0 6px!important;padding:0!important;overflow-wrap:anywhere}
 body.karaoke-focus .song-player-title{display:none!important}
 @media(max-width:530px){#cancons-banner{flex-wrap:nowrap;gap:7px;padding:9px 10px}#cancons-banner .mode-nav{gap:5px}#cancons-banner .mode-nav .mode-link{font-size:12px;padding:6px 8px;min-height:33px}#cancons-banner img{width:32px}}
 @media(max-width:430px){#cancons-banner{gap:5px;padding:8px 7px;font-size:12px}#cancons-banner img{width:28px}#cancons-banner .mode-nav{gap:4px}#cancons-banner .mode-nav .mode-link{padding:5px 6px;font-size:11px}#cancons-banner .return-cancons{width:32px;height:33px}}
@@ -167,13 +167,13 @@ body.karaoke-focus .song-player-title{display:none!important}
 #karaoke-panel .transport-card{padding:7px 10px;background:#101a28}
 #karaoke-panel .transport-bar{display:flex;align-items:center;gap:8px;min-width:0}
 #karaoke-panel .transport-icon{font:700 20px/1 system-ui,sans-serif;width:35px;height:35px;min-height:35px;flex:none;padding:0;margin:0;border-radius:7px}
-#karaoke-panel #karaoke-focus-toggle{margin-left:0;background:#263649!important;color:#ffdc56!important;border:1px solid #52647a}
+#karaoke-panel #karaoke-focus-toggle{margin-left:0;background:#263649!important;color:#ffdc56!important;font-family:"Architects Daughter",cursive!important;font-weight:400!important;border:1px solid #52647a}
 #karaoke-panel #karaoke-progress{flex:1;min-width:42px;width:auto;margin:0}
 #karaoke-panel #karaoke-time{font-size:12px;white-space:nowrap;flex:none}
 #karaoke-panel #karaoke-status:empty{display:none}
-#karaoke-panel .tune-card h3,#karaoke-panel .singalong-card h3{font-size:20px;margin:0 0 10px;font-weight:700;color:#ffdc56}
+#karaoke-panel .tune-card h3,#karaoke-panel .singalong-card h3{font-size:20px;margin:0 0 10px;font-weight:700;color:#ffdc56;font-family:"Architects Daughter",cursive!important;font-weight:400!important}
 #karaoke-panel .tune-control label{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:15px;margin:0 0 6px;color:#f6f8fb}
-#karaoke-panel .control-value{color:#ffdc56;font-size:13px;font-weight:700;white-space:nowrap}
+#karaoke-panel .control-value{color:#ffdc56;font-family:"Architects Daughter",cursive!important;font-weight:400!important;font-size:13px;font-weight:700;white-space:nowrap}
 #karaoke-panel .tune-control input[type=range]{margin:0;display:block;height:18px}
 #karaoke-panel .pitch-control{background:#111b29;border:1px solid #34465a;border-radius:10px;padding:11px 12px;margin:0 0 9px}
 #karaoke-panel .pitch-presets{margin-top:6px;gap:6px}
@@ -186,7 +186,7 @@ body.karaoke-focus .song-player-title{display:none!important}
 #karaoke-panel .sync-adjust summary{cursor:pointer;display:flex;align-items:center;justify-content:space-between;font-weight:600}
 #karaoke-panel .sync-adjust summary:before{content:'▸';margin-right:7px}
 #karaoke-panel .sync-adjust[open] summary:before{content:'▾'}
-#karaoke-panel .sync-adjust summary span{margin-left:auto;color:#ffdc56}
+#karaoke-panel .sync-adjust summary span{margin-left:auto;color:#ffdc56;font-family:"Architects Daughter",cursive!important;font-weight:400!important}
 #karaoke-panel .sync-adjust input{margin-top:8px}
 #karaoke-panel .singalong-card{border:1px solid #ffdc5688;box-shadow:inset 4px 0 #ffdc56,0 5px 18px #0002;background:linear-gradient(140deg,#202e40,#172433)}
 #karaoke-panel .singalong-card h3{display:flex;gap:8px;align-items:center;margin-bottom:4px}
@@ -256,7 +256,7 @@ window.addEventListener('hashchange',updateMode);updateMode();
 
 <style>
 body.route-c{height:100dvh;overflow:hidden;display:grid;grid-template-rows:auto minmax(0,1fr);font-size:15px}body.route-c footer{display:none}body.route-c [hidden]{display:none!important}
-#cancons-banner #route-switch{margin:0 0 0 auto;min-height:38px;background:#263649;color:#ffdc56;border:1px solid #52647a;padding:6px 13px;white-space:nowrap}
+#cancons-banner #route-switch{margin:0 0 0 auto;min-height:38px;background:#263649;color:#ffdc56;font-family:"Architects Daughter",cursive!important;font-weight:400!important;border:1px solid #52647a;padding:6px 13px;white-space:nowrap}
 body.route-c:not(.karaoke-focus) main{display:grid;width:100%;max-width:1350px;height:100%;min-height:0;grid-template-columns:minmax(0,1fr) minmax(0,2fr);grid-template-rows:minmax(0,1fr);gap:12px;padding:10px;align-items:stretch;margin:0 auto;overflow:hidden}
 body.route-c:not(.karaoke-focus) aside.left{position:relative;top:auto;min-height:0;min-width:0;overflow:hidden;padding:0}
 body.route-c:not(.karaoke-focus) aside.left .card{height:100%;margin:0;padding:9px;display:flex;flex-direction:column;justify-content:center;align-items:stretch;min-height:0;overflow:hidden;gap:5px}
@@ -265,12 +265,12 @@ body.route-c:not(.karaoke-focus) aside.left .song-player-title{font-size:clamp(1
 body.route-c:not(.karaoke-focus) .route-lyrics-bar{display:flex;align-items:center;gap:5px;flex:none;width:100%;min-width:0}
 body.route-c:not(.karaoke-focus) aside.left #lyrics{display:block!important;flex:1;min-width:0;height:clamp(75px,18dvh,150px);min-height:0;max-height:none;margin:0;padding:3px 5px;font-size:13px;line-height:1.25}
 body.route-c:not(.karaoke-focus) aside.left #lyrics p{padding:4px 5px}
-#route-lyrics-open{flex:none;border:1px solid #52647a;background:#263649;color:#ffdc56;font-size:12px;padding:5px 7px;margin:0;min-height:31px;white-space:nowrap}
+#route-lyrics-open{flex:none;border:1px solid #52647a;background:#263649;color:#ffdc56;font-family:"Architects Daughter",cursive!important;font-weight:400!important;font-size:12px;padding:5px 7px;margin:0;min-height:31px;white-space:nowrap}
 body.route-c:not(.karaoke-focus) aside.left .karaoke-display{display:none!important}
 body.route-c:not(.karaoke-focus) main>.right{min-height:0;min-width:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-gutter:stable;padding:0 6px 14px 0}
-.route-sing{text-align:center;background:#101a28;padding:13px!important}.route-sing .sing-caption{color:#b9c6d7;font-size:11px;letter-spacing:.1em}#route-sing-now{color:#ffdc56;font-size:clamp(23px,3vw,39px);font-weight:800;line-height:1.25;text-wrap:balance}#route-sing-next{color:#b9c6d7;font-size:clamp(17px,2vw,23px);text-wrap:balance}
-.route-q-heading h2{font-size:clamp(18px,2vw,24px);margin:0;color:#ffdc56}.route-q-heading p{font-size:13px;color:#b9c6d7;margin:2px 0 6px}.route-q-progress{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px;color:#b9c6d7;margin:0 0 8px}.route-q-progress progress{width:32%;height:9px;accent-color:#ffdc56}
-.route-q-card{padding:14px;margin:0 0 7px}.route-q-card h3{color:#ffdc56;font-size:clamp(15px,1.6vw,19px);line-height:1.35;margin:0 0 9px}.route-q-options label{display:flex;gap:8px;align-items:center;margin:5px 0;padding:8px;border:1px solid #34465a;border-radius:7px;background:#101a28;color:#e7edf6;line-height:1.25;cursor:pointer;min-height:35px}.route-q-options input{margin:0;flex:none;width:17px;height:17px}.route-q-options label:has(input:checked){border-color:#ffdc56}.route-q-options .route-correct{background:#1c4c35;border-color:#8be1a7;color:#caffdc}.route-q-options .route-wrong{background:#512a34;border-color:#ffadac;color:#ffd1d2}.route-q-card button,.route-q-nav button{margin:4px 0 0;padding:7px 10px;min-height:36px;font-size:13px}.route-q-card button:disabled,.route-q-nav button:disabled{opacity:.5;cursor:default}.route-q-feedback{margin-top:8px;border-left:4px solid #8be1a7;background:#1c4c35;color:#caffdc;border-radius:6px;padding:8px 10px;font-size:14px}.route-q-nav{display:flex;justify-content:space-between;align-items:center;gap:6px;position:sticky;bottom:0;background:#0e1723;padding:5px 0;border-top:1px solid #34465a}.route-q-nav span{color:#b9c6d7;font-size:13px}#route-q-result{padding:12px;border:1px solid #52647a;border-radius:8px;margin-top:10px;color:#ffdc56}
+.route-sing{text-align:center;background:#101a28;padding:13px!important}.route-sing .sing-caption{color:#b9c6d7;font-size:11px;letter-spacing:.1em}#route-sing-now{color:#ffdc56;font-family:"Architects Daughter",cursive!important;font-weight:400!important;font-size:clamp(23px,3vw,39px);font-weight:800;line-height:1.25;text-wrap:balance}#route-sing-next{color:#b9c6d7;font-size:clamp(17px,2vw,23px);text-wrap:balance}
+.route-q-heading h2{font-size:clamp(18px,2vw,24px);margin:0;color:#ffdc56;font-family:"Architects Daughter",cursive!important;font-weight:400!important}.route-q-heading p{font-size:13px;color:#b9c6d7;margin:2px 0 6px}.route-q-progress{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px;color:#b9c6d7;margin:0 0 8px}.route-q-progress progress{width:32%;height:9px;accent-color:#ffdc56}
+.route-q-card{padding:14px;margin:0 0 7px}.route-q-card h3{color:#ffdc56;font-family:"Architects Daughter",cursive!important;font-weight:400!important;font-size:clamp(15px,1.6vw,19px);line-height:1.35;margin:0 0 9px}.route-q-options label{display:flex;gap:8px;align-items:center;margin:5px 0;padding:8px;border:1px solid #34465a;border-radius:7px;background:#101a28;color:#e7edf6;line-height:1.25;cursor:pointer;min-height:35px}.route-q-options input{margin:0;flex:none;width:17px;height:17px}.route-q-options label:has(input:checked){border-color:#ffdc56}.route-q-options .route-correct{background:#1c4c35;border-color:#8be1a7;color:#caffdc}.route-q-options .route-wrong{background:#512a34;border-color:#ffadac;color:#ffd1d2}.route-q-card button,.route-q-nav button{margin:4px 0 0;padding:7px 10px;min-height:36px;font-size:13px}.route-q-card button:disabled,.route-q-nav button:disabled{opacity:.5;cursor:default}.route-q-feedback{margin-top:8px;border-left:4px solid #8be1a7;background:#1c4c35;color:#caffdc;border-radius:6px;padding:8px 10px;font-size:14px}.route-q-nav{display:flex;justify-content:space-between;align-items:center;gap:6px;position:sticky;bottom:0;background:#0e1723;padding:5px 0;border-top:1px solid #34465a}.route-q-nav span{color:#b9c6d7;font-size:13px}#route-q-result{padding:12px;border:1px solid #52647a;border-radius:8px;margin-top:10px;color:#ffdc56;font-family:"Architects Daughter",cursive!important;font-weight:400!important}
 #route-choice,#route-lyrics-dialog{color:#f6f8fb;background:#182433;border:1px solid #52647a;border-radius:14px;box-shadow:0 12px 45px #0009;padding:15px;width:min(440px,calc(100vw - 24px));max-height:85dvh;overflow:auto;font:600 15px/1.45 Quicksand,system-ui,sans-serif}#route-choice::backdrop,#route-lyrics-dialog::backdrop{background:#07101bd9}.route-dialog-head{display:flex;justify-content:space-between;align-items:center;gap:8px}.route-dialog-head h2{margin:0}.route-dialog-head .route-close{margin:0;min-height:34px;padding:4px 11px;font-size:19px}#route-choice p{margin:2px 0 12px;color:#b9c6d7}.route-card{display:flex;flex-direction:column;gap:4px;text-align:left;width:100%;background:#263649;border-color:#52647a;color:#f6f8fb;padding:10px 12px;margin:8px 0}.route-card strong{font-size:16px;color:inherit}.route-card span{font-size:13px;font-weight:600}.route-card.route-primary{background:#ffdc56;color:#17202b;border-color:#ffdc56}#route-lyrics-list button{width:100%;background:transparent;color:#e7edf6;text-align:left;border:0;padding:7px;font-size:13px;margin:0;min-height:32px}#route-lyrics-list button.active{background:#ffdc56;color:#17202b}
 @media(max-width:700px) and (orientation:portrait){body.route-c{font-size:14px}body.route-c:not(.karaoke-focus) main{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) minmax(0,2fr);gap:5px;padding:5px}body.route-c:not(.karaoke-focus) aside.left .card{padding:4px;gap:3px}body.route-c:not(.karaoke-focus) aside.left .song-player-title{font-size:15px!important}body.route-c:not(.karaoke-focus) aside.left #lyrics{height:38px;font-size:11px;line-height:1.1;padding:2px 4px}body.route-c:not(.karaoke-focus) aside.left #lyrics p{padding:2px 4px}body.route-c:not(.karaoke-focus) main>.right{padding:3px 3px 10px}.route-q-card{padding:9px}.route-q-card h3{font-size:15px;margin-bottom:5px}.route-q-options label{font-size:14px;padding:7px;min-height:33px;margin:4px 0}.route-q-heading h2{font-size:17px}.route-q-heading p{font-size:12px}.route-q-progress{font-size:11px}.route-q-feedback{font-size:12px}#cancons-banner #route-switch{min-height:33px;font-size:13px;padding:5px 8px}}
 @media(max-height:520px) and (orientation:landscape){body.route-c:not(.karaoke-focus) main{gap:6px;padding:5px}body.route-c:not(.karaoke-focus) aside.left #lyrics{height:45px;font-size:11px}body.route-c:not(.karaoke-focus) aside.left .card{padding:4px}#cancons-banner{padding:5px 8px}#cancons-banner #route-switch{min-height:29px;padding:4px 8px}.route-q-card{padding:8px}}
@@ -295,7 +295,7 @@ body.route-c.karaoke-focus .karaoke-focus-stage{inset:var(--route-banner-height,
 @media(max-width:430px){#cancons-banner .route-nav{gap:3px}#cancons-banner .route-nav .mode-link{font-size:11px;padding:5px 5px}#cancons-banner{gap:4px;padding-inline:5px}#cancons-banner img{width:25px}}
 @media(max-width:350px){#cancons-banner{display:grid;grid-template-columns:auto 1fr auto;gap:3px 5px}#cancons-banner .route-nav{grid-column:1/3;grid-row:2;margin:0;justify-content:center}#cancons-banner .route-nav .mode-link{flex:1}#cancons-banner .return-cancons{grid-column:3;grid-row:2}}
 </style><style>
-.karaoke-encouragement{display:none;margin:0;font-weight:700;color:#ffdc56;text-align:center;font-size:clamp(14px,1.8vw,20px);line-height:1.2}
+.karaoke-encouragement{display:none;margin:0;font-weight:700;color:#ffdc56;font-family:"Architects Daughter",cursive!important;font-weight:400!important;text-align:center;font-size:clamp(14px,1.8vw,20px);line-height:1.2}
 body.route-c.karaoke-focus .karaoke-focus-stage{padding-top:clamp(8px,1.3vw,18px)!important}
 body.route-c.karaoke-focus .karaoke-focus-stage > p#karaoke-encouragement.karaoke-encouragement{display:block!important;flex:0 0 auto!important;margin:0!important}
 body.route-c.karaoke-focus .karaoke-focus-stage > #karaoke-focus-exit{position:static!important;inset:auto!important;align-self:center!important;flex:0 0 auto!important;margin:3px 0 0!important}
@@ -308,12 +308,12 @@ body.route-c.karaoke-focus .karaoke-focus-stage > #karaoke-focus-exit{margin:4px
 </style><style>
 body.route-c.karaoke-focus .karaoke-focus-stage > p#karaoke-encouragement.karaoke-encouragement{margin-bottom:clamp(10px,1.5vh,22px)!important}
 body.route-c.karaoke-focus .karaoke-focus-stage > #karaoke-focus-exit{align-self:flex-start!important;margin:clamp(14px,2vh,26px) 0 0!important;background:#1b2838!important;color:#b9c6d7!important;border:1px solid #42546a!important;border-radius:7px!important;font-size:12px!important;font-weight:600!important;padding:7px 10px!important;box-shadow:none!important}
-body.route-c.karaoke-focus .karaoke-focus-stage > #karaoke-focus-exit:hover,body.route-c.karaoke-focus .karaoke-focus-stage > #karaoke-focus-exit:focus-visible{color:#ffdc56!important;border-color:#ffdc56!important}
+body.route-c.karaoke-focus .karaoke-focus-stage > #karaoke-focus-exit:hover,body.route-c.karaoke-focus .karaoke-focus-stage > #karaoke-focus-exit:focus-visible{color:#ffdc56!important;font-family:"Architects Daughter",cursive!important;font-weight:400!important;border-color:#ffdc56!important}
 @media(max-width:700px) and (orientation:portrait){body.route-c.karaoke-focus .karaoke-focus-stage > p#karaoke-encouragement.karaoke-encouragement{margin-bottom:9px!important}body.route-c.karaoke-focus .karaoke-focus-stage > #karaoke-focus-exit{margin-top:14px!important}}
 @media(max-height:520px) and (orientation:landscape){body.route-c.karaoke-focus .karaoke-focus-stage > p#karaoke-encouragement.karaoke-encouragement{margin-bottom:5px!important}body.route-c.karaoke-focus .karaoke-focus-stage > #karaoke-focus-exit{margin-top:7px!important}}
 </style><style>
 body.route-c.karaoke-focus .karaoke-focus-stage > #karaoke-focus-exit{margin-top:clamp(28px,4.5vh,48px)!important;background:transparent!important;border-color:transparent!important;color:#95a5ba!important;font-size:13px!important;padding:5px 7px!important;text-decoration:underline;text-underline-offset:3px!important}
-body.route-c.karaoke-focus .karaoke-focus-stage > #karaoke-focus-exit:hover,body.route-c.karaoke-focus .karaoke-focus-stage > #karaoke-focus-exit:focus-visible{color:#ffdc56!important;border-color:#52647a!important}
+body.route-c.karaoke-focus .karaoke-focus-stage > #karaoke-focus-exit:hover,body.route-c.karaoke-focus .karaoke-focus-stage > #karaoke-focus-exit:focus-visible{color:#ffdc56!important;font-family:"Architects Daughter",cursive!important;font-weight:400!important;border-color:#52647a!important}
 @media(max-width:700px) and (orientation:portrait){body.route-c.karaoke-focus .karaoke-focus-stage > #karaoke-focus-exit{margin-top:22px!important}}
 @media(max-height:520px) and (orientation:landscape){body.route-c.karaoke-focus .karaoke-focus-stage > #karaoke-focus-exit{margin-top:12px!important}}
 </style><style>
