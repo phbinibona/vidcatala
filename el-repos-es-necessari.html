@@ -251,6 +251,14 @@ html body[data-standard="listen"]:not(.karaoke-focus) .standard-media video{widt
 html body[data-standard]:not(.karaoke-focus) main>.lesson{display:contents!important}
 html body[data-standard="listen"]:not(.karaoke-focus) main .standard-media{position:static!important;width:100%!important}
 html body[data-standard]:not(.karaoke-focus) main .standard-media{height:auto!important;overflow:visible!important}
+</style><style>
+html body[data-standard] main>.player.karaoke-media{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:flex-start!important;gap:0!important;height:auto!important;min-height:0!important;padding:4px!important}
+html body[data-standard] main>.player.karaoke-media>video#song{display:block!important;flex:none!important;margin:0 auto!important;padding:0!important}
+html body[data-standard] main>.player.karaoke-media>.karaoke-display{display:block!important;position:static!important;flex:none!important;width:100%!important;min-height:0!important;height:auto!important;margin:0!important;padding:6px 4px!important;text-align:center!important}
+html body[data-standard] #sing-next,html body[data-standard] .sing-caption{display:none!important}
+html body[data-standard] #sing-now{display:block!important;margin:0!important;padding:0!important}
+html body[data-standard="listen"] main>.player.karaoke-media>video#song{width:min(100%,53svh)!important;height:auto!important;aspect-ratio:1!important;object-fit:contain!important}
+@media(max-width:800px){html body[data-standard="listen"] main>.player.karaoke-media>video#song{width:min(100%,48svh)!important;height:auto!important}}
 </style></head>
 <body>
 <header id="cancons-banner"><a class="flag-home" href="/tots#cancons" aria-label="Torna a Cançons"><img src="/bandera.jpg" alt="Bandera catalana"></a><a class="song-brand" href="/tots#cancons">VidCatalà</a><a id="karaoke-toggle" hidden href="#karaoke" aria-controls="karaoke-panel" aria-expanded="false">Karaoke</a><nav class="mode-nav route-nav" aria-label="Navegació de la cançó"><a class="mode-link" href="#quiz" data-mode="quiz">Quiz</a><a id="mode-exercicis" class="mode-link" href="#exercicis" data-mode="exercicis" aria-controls="exercise-column">Exercicis</a><a id="mode-karaoke" class="mode-link" href="#karaoke" data-mode="karaoke" aria-controls="karaoke-panel">Karaoke</a></nav><a class="return-listen" href="#escolta" aria-label="Torna a escoltar" title="Torna a escoltar"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5 3 11l6 6M3 11h12a5 5 0 0 1 5 5v3"/></svg></a><a class="return-cancons" href="/tots#cancons" aria-label="Torna a Cançons" title="Torna a Cançons"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M2 11.5 12 2l10 9.5h-3V22h-5v-7h-4v7H5V11.5z"/></svg></a></header>
