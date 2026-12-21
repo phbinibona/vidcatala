@@ -159,9 +159,9 @@ body.karaoke-mode>h1{display:none}
 @media(min-width:801px) and (min-height:500px){body.karaoke-mode .karaoke-media>.card{height:100%}}
 @media(max-width:800px){body.karaoke-mode .karaoke-media>.card{padding:9px}}
 main{max-width:1250px;width:100%;display:grid;grid-template-columns:minmax(0,44%) minmax(0,1fr);gap:20px;align-items:start}main>.karaoke-media{position:sticky;top:70px}#lyrics{max-height:10rem;overflow:auto}@media(max-width:800px){main{display:block}main>.karaoke-media{position:sticky;top:60px}}</style><link rel="stylesheet" href="/assets/karaoke-focus.css?v=compact-controls-1">
-<link rel="stylesheet" href="/assets/vidcatala-song-routes.css?v=1">
+
 <script defer src="/assets/vidcatala-song-quiz.js?v=1"></script>
-<script defer src="/assets/vidcatala-song-routes.js?v=1"></script>
+
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Architects+Daughter&display=swap"><style>
 #cancons-banner{position:sticky!important;top:0!important;z-index:100!important;background:#182433!important;color:#ffdc56!important;display:grid!important;grid-template-columns:auto minmax(0,1fr) auto auto auto!important;gap:6px!important;align-items:center!important}
 #cancons-banner>.song-brand{grid-column:2!important;color:#ffdc56!important}#cancons-banner>.mode-nav{grid-column:3!important;display:flex!important}#cancons-banner>.return-listen,#cancons-banner>.return-cancons{display:flex!important;align-items:center;justify-content:center;color:#ffdc56!important;width:38px!important;height:36px!important;margin:0!important;visibility:visible!important}#cancons-banner>.return-listen{grid-column:4!important}#cancons-banner>.return-cancons{grid-column:5!important}#cancons-banner>#karaoke-toggle{display:none!important}
@@ -244,17 +244,13 @@ html body:is([data-standard="quiz"],[data-standard="exercicis"]) main{display:gr
 html body:is([data-standard="quiz"],[data-standard="exercicis"]) main>.standard-media{grid-area:1/1!important;position:sticky!important;top:var(--bd-banner,80px)!important;align-self:start!important;height:auto!important;max-height:none!important;overflow:visible!important;z-index:20!important;background:#182433!important}
 html body[data-standard="quiz"] main>#quiz-column,html body[data-standard="exercicis"] main>#exercise-column{grid-area:1/2!important;position:static!important;height:auto!important;max-height:none!important;overflow:visible!important;min-height:0!important;touch-action:pan-y!important}
 @media(max-width:800px){html body:is([data-standard="quiz"],[data-standard="exercicis"]) main{display:block!important}html body:is([data-standard="quiz"],[data-standard="exercicis"]) main>.standard-media{width:100%!important;margin:0 0 8px!important;padding:4px!important}html body:is([data-standard="quiz"],[data-standard="exercicis"]) main>.standard-media video{height:155px!important;width:155px!important;margin:0 auto!important}html body:is([data-standard="quiz"],[data-standard="exercicis"]) main>.standard-media #lyrics-heading{display:none!important}}
-</style><style id="bd-mobile-independent-scroll">
-@media(max-width:800px){
-html:has(body:is([data-standard="quiz"],[data-standard="exercicis"])){height:100%!important;overflow:hidden!important}
-html body:is([data-standard="quiz"],[data-standard="exercicis"]){height:100dvh!important;min-height:0!important;max-height:100dvh!important;overflow:hidden!important;display:flex!important;flex-direction:column!important;touch-action:auto!important}
-html body:is([data-standard="quiz"],[data-standard="exercicis"]) #cancons-banner{flex:0 0 auto!important;position:relative!important;top:auto!important}
-html body:is([data-standard="quiz"],[data-standard="exercicis"]) main{display:flex!important;flex-direction:column!important;flex:1 1 0!important;min-height:0!important;height:0!important;max-height:none!important;overflow:hidden!important;gap:4px!important;width:100%!important;margin:0!important;padding:4px 8px!important}
-html body:is([data-standard="quiz"],[data-standard="exercicis"]) main>.standard-media{position:relative!important;top:auto!important;flex:0 0 auto!important;width:100%!important;max-height:45dvh!important;overflow:hidden!important;margin:0!important;padding:4px!important}
-html body:is([data-standard="quiz"],[data-standard="exercicis"]) main>.standard-media video{height:min(155px,24dvh)!important;width:min(155px,24dvh)!important}
-html body[data-standard="quiz"] main>#quiz-column,html body[data-standard="exercicis"] main>#exercise-column{display:block!important;flex:1 1 0!important;height:0!important;min-height:0!important;max-height:none!important;width:100%!important;overflow-y:auto!important;overflow-x:hidden!important;touch-action:pan-y!important;overscroll-behavior-y:contain!important;-webkit-overflow-scrolling:touch!important;padding-bottom:24px!important;margin:0!important}
-}
-</style></head>
+</style><style id="bd-native-mobile-scroll">@media(max-width:800px){
+html:has(body[data-standard="quiz"]),html:has(body[data-standard="exercicis"]){height:auto!important;overflow-y:auto!important}
+html body:is([data-standard="quiz"],[data-standard="exercicis"]){height:auto!important;min-height:100dvh!important;max-height:none!important;overflow:visible!important;display:block!important}
+html body:is([data-standard="quiz"],[data-standard="exercicis"]) main{display:block!important;height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important}
+html body:is([data-standard="quiz"],[data-standard="exercicis"]) main>.standard-media{position:sticky!important;top:var(--bd-banner,80px)!important;z-index:20!important;height:auto!important;max-height:none!important;overflow:visible!important}
+html body[data-standard="quiz"] main>#quiz-column,html body[data-standard="exercicis"] main>#exercise-column{height:auto!important;max-height:none!important;overflow:visible!important;touch-action:pan-y!important;padding-bottom:32px!important}
+}</style></head>
 <body data-standard="listen">
 <header id="cancons-banner"><a class="flag-home" href="/tots#cancons" aria-label="Torna a Cançons"><img src="/bandera.jpg" alt="Bandera catalana"></a><a class="song-brand" href="/tots#cancons">VidCatalà</a><a id="karaoke-toggle" hidden href="#karaoke" aria-controls="karaoke-panel" aria-expanded="false">Karaoke</a><nav class="mode-nav route-nav" aria-label="Navegació de la cançó"><a class="mode-link" href="#quiz" data-mode="quiz">Quiz</a><a id="mode-exercicis" class="mode-link" href="#exercicis" data-mode="exercicis" aria-controls="exercise-column">Exercicis</a><a id="mode-karaoke" class="mode-link" href="#karaoke" data-mode="karaoke" aria-controls="karaoke-panel">Karaoke</a></nav><a class="return-listen" href="#escolta" aria-label="Torna a escoltar" title="Torna a escoltar"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5 3 11l6 6M3 11h12a5 5 0 0 1 5 5v3"/></svg></a><a class="return-cancons" href="/tots#cancons" aria-label="Torna a Cançons" title="Torna a Cançons"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M2 11.5 12 2l10 9.5h-3V22h-5v-7h-4v7H5V11.5z"/></svg></a></header>
 <main><section class="card karaoke-media" aria-labelledby="lyrics-heading">
