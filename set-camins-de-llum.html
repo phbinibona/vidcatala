@@ -147,9 +147,68 @@ body.karaoke-mode #karaoke-panel{height:100%;max-height:100%;overflow-y:auto;ove
 <link rel="stylesheet" href="/assets/vidcatala-song-routes.css?v=1">
 <script defer src="/assets/vidcatala-song-quiz.js?v=1"></script>
 <script defer src="/assets/vidcatala-song-routes.js?v=1"></script>
-<style>body video[aria-label="Set camins de llum"]{aspect-ratio:16/9!important;object-fit:contain!important}body.karaoke-focus .karaoke-focus-stage video[aria-label]{width:min(100%,115dvh)!important;height:auto!important;max-height:65dvh!important}</style></head>
+<style>body video[aria-label="Set camins de llum"]{aspect-ratio:16/9!important;object-fit:contain!important}body.karaoke-focus .karaoke-focus-stage video[aria-label]{width:min(100%,115dvh)!important;height:auto!important;max-height:65dvh!important}</style><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Architects+Daughter&display=swap"><style>
+#cancons-banner{position:sticky!important;top:0!important;z-index:100!important;background:#182433!important;color:#ffdc56!important;display:grid!important;grid-template-columns:auto minmax(0,1fr) auto auto auto!important;gap:6px!important;align-items:center!important}
+#cancons-banner>.song-brand{grid-column:2!important;color:#ffdc56!important}#cancons-banner>.mode-nav{grid-column:3!important;display:flex!important}#cancons-banner>.return-listen,#cancons-banner>.return-cancons{display:flex!important;align-items:center;justify-content:center;color:#ffdc56!important;width:38px!important;height:36px!important;margin:0!important;visibility:visible!important}#cancons-banner>.return-listen{grid-column:4!important}#cancons-banner>.return-cancons{grid-column:5!important}#cancons-banner>#karaoke-toggle{display:none!important}
+body[data-standard] .route-lyrics-bar,body[data-standard] #route-lyrics-open,body[data-standard] #karaoke-encouragement{display:none!important}
+body[data-standard] .karaoke-display{display:flex!important;min-height:0!important;padding:5px!important;justify-content:center!important}
+body[data-standard] #sing-now{font-size:18px!important;line-height:1.3!important;color:#ffdc56!important;text-align:center!important}
+body[data-standard] .song-player-title{font-family:'Architects Daughter',cursive!important;color:#ffdc56!important;font-size:17px!important}
+body[data-standard]:not(.karaoke-focus) main{display:grid!important;grid-template-columns:minmax(200px,30%) minmax(0,1fr)!important;overflow:visible!important;align-items:start!important}
+body[data-standard]:not(.karaoke-focus) main>aside{position:sticky!important;top:var(--route-banner-height,85px)!important;z-index:20!important;align-self:start!important;background:#182433!important;overflow:visible!important}
+body[data-standard]:not(.karaoke-focus) main>aside video{width:min(100%,220px)!important;height:220px!important;max-height:none!important;object-fit:contain!important;aspect-ratio:1!important}
+body[data-standard="listen"] main{display:block!important;max-width:900px!important}body[data-standard="listen"] main>aside{position:static!important;width:100%!important}body[data-standard="listen"] main>aside video{width:100%!important;height:min(53svh,540px)!important}body[data-standard="listen"] #sing-now{font-size:clamp(24px,4vw,38px)!important}
+body[data-standard] [hidden]{display:none!important}
+@media(max-width:800px){#cancons-banner{grid-template-columns:auto minmax(0,1fr) auto auto!important;padding:5px 8px!important}#cancons-banner>img{grid-area:1/1!important;width:26px!important}#cancons-banner>.song-brand{grid-area:1/2!important}#cancons-banner>.return-listen{grid-area:1/3!important}#cancons-banner>.return-cancons{grid-area:1/4!important}#cancons-banner>.mode-nav{grid-area:2/1/3/5!important;display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;width:100%!important;margin:0!important}#cancons-banner .mode-link{font-size:13px!important;text-align:center!important;padding:6px 2px!important;min-width:0!important}body[data-standard]:not(.karaoke-focus) main{display:block!important;padding:4px 8px!important}body[data-standard]:not(.karaoke-focus) main>aside video{width:155px!important;height:155px!important}body[data-standard="listen"] main>aside video{width:100%!important;height:min(48svh,100vw)!important}body[data-standard] main>aside .card{margin:0!important;padding:4px!important}body[data-standard] #quiz-column,body[data-standard] #exercise-column,body[data-standard] #karaoke-panel{max-height:none!important;overflow:visible!important;font-size:14px!important}}
+
+
+html body.route-c[data-standard]:not(.karaoke-focus){height:auto!important;min-height:100vh!important;overflow:auto!important;display:block!important}
+html body.route-c[data-standard]:not(.karaoke-focus) main{height:auto!important;max-height:none!important;min-height:0!important;overflow:visible!important}
+html body.route-c[data-standard]:not(.karaoke-focus) aside.left{height:auto!important;max-height:none!important;overflow:visible!important;display:block!important}
+html body.route-c[data-standard]:not(.karaoke-focus) aside.left .card{height:auto!important;max-height:none!important;overflow:visible!important;display:flex!important;flex-direction:column!important;justify-content:flex-start!important}
+html body.route-c[data-standard]:not(.karaoke-focus) aside.left video[data-cancons-player]{display:block!important;visibility:visible!important;opacity:1!important;flex:0 0 auto!important;width:min(100%,220px)!important;height:220px!important;min-height:220px!important;max-height:none!important;margin:0 auto!important;object-fit:contain!important}
+html body.route-c[data-standard]:not(.karaoke-focus) aside.left .karaoke-display{display:flex!important;flex:0 0 auto!important;height:auto!important;visibility:visible!important}
+html body.route-c[data-standard="listen"]:not(.karaoke-focus) main{display:block!important}
+html body.route-c[data-standard="listen"]:not(.karaoke-focus) aside.left{position:static!important}
+html body.route-c[data-standard="listen"]:not(.karaoke-focus) aside.left video[data-cancons-player]{width:100%!important;height:min(53svh,540px)!important;min-height:0!important}
+@media(max-width:800px){html body.route-c[data-standard]:not(.karaoke-focus) main{display:block!important}html body.route-c[data-standard]:not(.karaoke-focus) aside.left video[data-cancons-player]{width:155px!important;height:155px!important;min-height:155px!important}html body.route-c[data-standard="listen"]:not(.karaoke-focus) aside.left video[data-cancons-player]{width:100%!important;height:min(48svh,100vw)!important;min-height:0!important}}
+
+
+html body #cancons-banner .mode-nav a.mode-link{background:#080808!important;color:#fff!important;border-color:#444!important;box-shadow:none!important}
+html body #cancons-banner[data-active-mode="quiz"] .mode-nav a[href="#quiz"],html body #cancons-banner[data-active-mode="exercicis"] .mode-nav a[href="#exercicis"],html body #cancons-banner[data-active-mode="karaoke"] .mode-nav a[href="#karaoke"]{background:#ffdc56!important;color:#111!important;border-color:#ffdc56!important}
+#cancons-banner>.flag-home{grid-area:1/1!important;display:flex!important;align-items:center!important;justify-content:center!important}#cancons-banner>.flag-home img{width:28px!important;height:auto!important;display:block!important}
+
+
+html body #karaoke-panel .karaoke-guide{display:block!important;padding:8px 12px 4px!important;margin:0!important;text-align:left!important}
+html body #karaoke-panel .karaoke-guide h2{font-size:clamp(21px,3vw,28px)!important;color:#ffdc56!important;margin:0 0 4px!important}
+html body #karaoke-panel .karaoke-guide p{font-size:14px!important;margin:0!important;color:#e1e7ef!important}
+html body #karaoke-panel .route-sing{display:none!important}
+html body #karaoke-panel .transport-card,html body #karaoke-panel .tune-card,html body #karaoke-panel #karaoke-recording{margin:6px 0!important;padding:10px 12px!important;min-height:0!important;height:auto!important}
+html body #karaoke-panel .tune-card h3,html body #karaoke-panel #karaoke-recording h3{color:#ffdc56!important;font-size:18px!important;margin:0 0 6px!important}
+html body #karaoke-panel .record-mic{font-size:26px!important;vertical-align:middle}
+html body #karaoke-panel #rec-start{min-height:44px!important;padding:8px 14px!important;font-size:15px!important}
+html body #karaoke-panel #rec-result{margin-top:12px!important}
+html body #karaoke-panel .k-note{margin:4px 0 8px!important}
+@media(max-width:800px){html body #karaoke-panel{height:auto!important;max-height:none!important;overflow:visible!important}html body #karaoke-panel .rec-controls{flex-wrap:wrap!important}}
+
+html body[data-standard]:not(.karaoke-focus) main{height:auto!important;max-height:none!important;overflow:visible!important}
+html body[data-standard]:not(.karaoke-focus) main>.standard-media{display:block!important;position:sticky!important;top:var(--route-banner-height,85px)!important;z-index:20!important;height:auto!important;max-height:none!important;overflow:visible!important;background:#182433!important}
+html body[data-standard]:not(.karaoke-focus) .standard-media .card{height:auto!important;max-height:none!important;overflow:visible!important}
+html body[data-standard]:not(.karaoke-focus) .standard-media video{display:block!important;flex:0 0 auto!important;width:min(100%,220px)!important;height:220px!important;max-height:none!important;object-fit:contain!important;margin:auto!important}
+html body[data-standard]:not(.karaoke-focus) .standard-media .karaoke-display{display:flex!important;height:auto!important;visibility:visible!important}
+html body[data-standard]:not(.karaoke-focus) .standard-media #lyrics{display:none!important}
+html body[data-standard="listen"]:not(.karaoke-focus) main{display:block!important}
+html body[data-standard="listen"]:not(.karaoke-focus) main>.standard-media{position:static!important;width:100%!important}
+html body[data-standard="listen"]:not(.karaoke-focus) .standard-media video{width:100%!important;height:min(53svh,540px)!important}
+#quiz-column output,#exercise-column output{display:block;margin:8px 0;color:#ffdc56}
+@media(max-width:800px){html body[data-standard]:not(.karaoke-focus) main{display:block!important}html body[data-standard]:not(.karaoke-focus) .standard-media video{width:155px!important;height:155px!important}html body[data-standard="listen"]:not(.karaoke-focus) .standard-media video{width:100%!important;height:min(48svh,100vw)!important}}
+
+html body[data-standard]:not(.karaoke-focus) main>.lesson{display:contents!important}
+html body[data-standard="listen"]:not(.karaoke-focus) main .standard-media{position:static!important;width:100%!important}
+html body[data-standard]:not(.karaoke-focus) main .standard-media{height:auto!important;overflow:visible!important}
+</style></head>
 <body>
-<header id="cancons-banner"><img src="/bandera.jpg" alt="Bandera catalana"><a href="/">VidCatalà</a><a id="karaoke-toggle" hidden href="#karaoke" aria-controls="karaoke-panel" aria-expanded="false">Karaoke</a><nav class="mode-nav" aria-label="Navegació de la cançó"><a id="mode-exercicis" class="mode-link" href="#exercicis" aria-controls="exercise-column" aria-current="true">Exercicis</a><a id="mode-karaoke" class="mode-link" href="#karaoke" aria-controls="karaoke-panel">Karaoke</a></nav><a class="return-cancons" href="/tots#cancons" aria-label="Torna a Cançons" title="Torna a Cançons"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5 3 11l6 6M3 11h12a5 5 0 0 1 5 5v3"/></svg></a></header>
+<header id="cancons-banner"><a class="flag-home" href="/tots#cancons" aria-label="Torna a Cançons"><img src="/bandera.jpg" alt="Bandera catalana"></a><a class="song-brand" href="/tots#cancons">VidCatalà</a><a id="karaoke-toggle" hidden href="#karaoke" aria-controls="karaoke-panel" aria-expanded="false">Karaoke</a><nav class="mode-nav route-nav" aria-label="Navegació de la cançó"><a class="mode-link" href="#quiz" data-mode="quiz">Quiz</a><a id="mode-exercicis" class="mode-link" href="#exercicis" data-mode="exercicis" aria-controls="exercise-column">Exercicis</a><a id="mode-karaoke" class="mode-link" href="#karaoke" data-mode="karaoke" aria-controls="karaoke-panel">Karaoke</a></nav><a class="return-listen" href="#escolta" aria-label="Torna a escoltar" title="Torna a escoltar"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5 3 11l6 6M3 11h12a5 5 0 0 1 5 5v3"/></svg></a><a class="return-cancons" href="/tots#cancons" aria-label="Torna a Cançons" title="Torna a Cançons"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M2 11.5 12 2l10 9.5h-3V22h-5v-7h-4v7H5V11.5z"/></svg></a></header>
 <main>
 <aside class="left karaoke-media"><div class="card"><h1 class="song-player-title">Set camins de llum</h1>
 <video controls playsinline preload="metadata" aria-label="Set camins de llum"><source src="set-camins-illustrat.mp4" type="video/mp4"><track kind="captions" src="assets/Set_camins_de_llum.vtt" srclang="ca" label="Català">El navegador no admet aquest vídeo.</video>
@@ -209,7 +268,7 @@ body.karaoke-mode #karaoke-panel{height:100%;max-height:100%;overflow-y:auto;ove
 <p class="feedback" aria-live="polite"></p>
 <details><summary>Solucions</summary><ol><li>brilla</li><li>s’apodera</li><li>es dibuixa</li><li>hem passat</li><li>conviden</li><li>abraça</li><li>s’atura</li><li>miren</li><li>obliden</li><li>regna</li><li>es quedarà</li><li>té</li></ol></details>
 </section>
-</div><div id="karaoke-panel" class="karaoke-column" hidden aria-label="Karaoke">
+</div><section id="quiz-column" class="card" hidden><h2>Quiz · Comprensió</h2><fieldset><legend>Quants colors té l’arc de Sant Martí?</legend><button type="button" onclick="this.parentNode.querySelector('output').textContent='Correcte!'">Set</button> <button type="button" onclick="this.parentNode.querySelector('output').textContent='Torna-ho a provar.'">Cinc</button> <button type="button" onclick="this.parentNode.querySelector('output').textContent='Torna-ho a provar.'">Nou</button><output aria-live="polite"></output></fieldset></section><div id="karaoke-panel" class="karaoke-column" hidden aria-label="Karaoke"><div class="karaoke-guide"><h2>Canta i enregistra</h2><p>Escolta la cançó i canta seguint la lletra.</p></div>
 <section class="card transport-card" aria-label="Controls de reproducció">
   <div class="transport-bar">
     <button type="button" class="k-primary transport-icon" id="karaoke-play" title="Reprodueix" aria-label="Reprodueix">▶</button>
@@ -219,18 +278,18 @@ body.karaoke-mode #karaoke-panel{height:100%;max-height:100%;overflow-y:auto;ove
     <button type="button" class="transport-icon" id="karaoke-focus-toggle" aria-pressed="false" title="Pantalla completa" aria-label="Pantalla completa">⛶</button>
   </div><p class="k-note" id="karaoke-status" role="status"></p>
 </section>
-<section class="card tune-card"><h3>To, ritme i volum</h3>
+<section class="card tune-card"><h3>1. Ajusta la música</h3><p class="k-note">Adapta el to, el ritme i el volum a la teva veu.</p>
  <div class="tune-control pitch-control"><label for="karaoke-pitch">To <span class="control-value"><span id="karaoke-pitch-value">0</span> semitons</span></label><input type="range" min="-6" max="6" step="1" value="0" id="karaoke-pitch"><div class="karaoke-row pitch-presets"><button type="button" data-k-pitch="-4">−4</button><button type="button" data-k-pitch="-2">−2</button><button type="button" data-k-pitch="0" aria-pressed="true">Original</button><button type="button" data-k-pitch="3">+3</button></div><p class="k-note" id="karaoke-pitch-note">El canvi de to també modifica el tempo.</p></div>
  <div class="tune-grid"><div class="tune-control"><label for="karaoke-speed">Ritme</label><select id="karaoke-speed" title="Manté el to"><option value=".75">75% · Més lent</option><option value=".9">90%</option><option value="1" selected>100% · Original</option><option value="1.1">110%</option></select></div>
  <div class="tune-control"><label for="karaoke-volume">Volum <span id="karaoke-volume-value" class="control-value">100%</span></label><input type="range" min="0" max="100" value="100" id="karaoke-volume"></div></div>
  <details class="sync-adjust"><summary>Ajust de la lletra <span id="karaoke-offset-value">0,0 s</span></summary><label for="karaoke-offset" class="sr-only">Ajust de la lletra</label><input type="range" min="-5" max="5" step=".1" value="0" id="karaoke-offset"><p class="k-note">Un valor positiu retarda la lletra.</p></details>
 </section>
 <section class="card singalong-card" id="karaoke-recording">
- <h3><span aria-hidden="true">🎙</span> Canta i enregistra</h3><p class="k-note singalong-note">Canta amb la música original i escolta la teva veu a l'enregistrament.</p>
+ <h3><span class="record-mic" aria-hidden="true">🎙</span> 2. Enregistra la teva veu</h3><p class="k-note singalong-note">Canta amb la música original i escolta la teva veu a l'enregistrament.</p>
  <div class="record-balance"><div class="tune-control"><label for="rec-original">Cançó <span id="rec-original-value" class="control-value">65%</span></label><input type="range" id="rec-original" min="0" max="100" value="65"></div><div class="tune-control"><label for="rec-mic">La teva veu <span id="rec-mic-value" class="control-value">100%</span></label><input type="range" id="rec-mic" min="0" max="100" value="100"></div></div>
- <div class="rec-controls"><button type="button" class="k-primary" id="rec-start">● Enregistra</button><button type="button" id="rec-stop" disabled>■ Atura</button><span id="rec-clock" class="rec-clock">0:00</span></div>
+ <div class="rec-controls"><button type="button" class="k-primary" id="rec-start">🎙 Comença a enregistrar</button><button type="button" id="rec-stop" disabled>■ Atura</button><span id="rec-clock" class="rec-clock">0:00</span></div>
  <p class="k-note" id="rec-status" role="status">Fes servir auriculars. L’enregistrament és privat.</p>
- <div id="rec-result" hidden><audio id="rec-listen" controls preload="metadata" aria-label="Escolta la teva interpretació"></audio><div class="rec-controls"><a id="rec-download" download>Descarrega l’enregistrament</a><button type="button" id="rec-discard">Descarta</button></div></div>
+ <div id="rec-result" hidden><h3>3. Escolta la teva gravació</h3><audio id="rec-listen" controls preload="metadata" aria-label="Escolta la teva interpretació"></audio><div class="rec-controls"><a id="rec-download" download>Descarrega l’enregistrament</a><button type="button" id="rec-discard">Descarta</button></div></div>
 </section></div>
 </main>
 <script>
@@ -361,5 +420,5 @@ k('karaoke-progress').oninput=e=>{if(Number.isFinite(player.duration)&&player.du
 
 
 ['timeupdate','seeked','play','ended','loadedmetadata'].forEach(e=>player.addEventListener(e,followLyrics));player.querySelector('track')?.addEventListener('load',followLyrics);if(location.hash==="#karaoke")kVisibility(true);followLyrics();
-})();</script></body>
+})();</script><script>(()=>{const v=document.querySelector('main video');const media=v.closest('aside,.karaoke-media')||v.closest('section')||v.parentElement;media.classList.add('standard-media')})();</script><script>(()=>{function route(){const mode=['#quiz','#exercicis','#karaoke'].includes(location.hash)?location.hash.slice(1):'listen';document.body.dataset.standard=mode;for(const [id,m] of [['quiz-column','quiz'],['exercise-column','exercicis'],['karaoke-panel','karaoke']])document.getElementById(id).hidden=mode!==m;window.scrollTo(0,0)}window.addEventListener('hashchange',route);route()})();</script><script>(()=>{const b=document.getElementById('cancons-banner');function sync(){const mode=location.hash.slice(1);b.dataset.activeMode=['quiz','exercicis','karaoke'].includes(mode)?mode:'';b.querySelectorAll('.mode-nav a').forEach(a=>{if(a.getAttribute('href')==='#'+b.dataset.activeMode&&b.dataset.activeMode)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')});const brand=b.querySelector('.song-brand');if(brand)brand.href='/tots#cancons'}function refresh(){sync();requestAnimationFrame(sync)}window.addEventListener('hashchange',refresh);window.addEventListener('pageshow',refresh);b.addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;if(a.matches('.song-brand,.flag-home')){e.preventDefault();e.stopImmediatePropagation();location.href='/tots#cancons'}else if(a.matches('.return-listen')){e.preventDefault();e.stopImmediatePropagation();location.hash='escolta';refresh();window.scrollTo(0,0)}},true);refresh()})();</script></body>
 </html>
