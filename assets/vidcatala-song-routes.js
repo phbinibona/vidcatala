@@ -15,7 +15,7 @@ function init(){
  // Preserve any original exercise introduction that sat above the grid.
  if(layout!==main)for(const el of [...main.children])if(el!==layout&&el.tagName==='P')exercise.prepend(el);
  nav.replaceChildren();nav.classList.add('vc-route-nav');
- const links={};for(const [mode,label] of [['karaoke','Karaoke'],['quiz','Quiz'],['exercicis','Exercicis']]){
+ const links={};for(const [mode,label] of [['escolta','Escolta'],['quiz','Quiz'],['exercicis','Exercicis']]){
   const a=document.createElement('a');a.className='mode-link';a.href='#'+mode;a.textContent=label;a.dataset.mode=mode;nav.append(a);links[mode]=a;
  }
  const prompt=document.createElement('p');prompt.id='karaoke-encouragement';prompt.className='karaoke-encouragement';prompt.textContent='Anima’t a cantar! Segueix la lletra.';stage.insertBefore(prompt,video);
@@ -54,7 +54,7 @@ function init(){
  function focus(){document.body.classList.add('karaoke-focus');enter.setAttribute('aria-pressed','true');measure()}
  function unfocus(){document.body.classList.remove('karaoke-focus');enter.setAttribute('aria-pressed','false')}
  enter.addEventListener('click',focus);exit.addEventListener('click',unfocus);
- const mode=()=>location.hash==='#karaoke'?'karaoke':location.hash==='#quiz'?'quiz':'exercicis';
+ const mode=()=>location.hash==='#quiz'?'quiz':location.hash==='#exercicis'?'exercicis':'escolta';
  function route(){
   const r=mode();
   for(const [k,a] of Object.entries(links)){if(k===r)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')}
