@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ca">
-<head>
+<head><script>if(location.hash.toLowerCase()==='#karaoke')history.replaceState(null,'',location.pathname+location.search+'#escolta');window.addEventListener('hashchange',()=>{if(location.hash.toLowerCase()==='#karaoke'){history.replaceState(null,'',location.pathname+location.search+'#escolta')}},true);</script>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>VidCatalà · L’Empordà mai no dorm</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -115,4 +115,4 @@ song.addEventListener('timeupdate',sync);song.addEventListener('seeked',sync);so
 song.addEventListener('error',()=>{document.getElementById('video-warning').style.display='block';status.textContent='Vídeo pendent';});
 song.addEventListener('ended',()=>status.textContent='Cançó acabada');
 document.querySelectorAll('.exercise').forEach(section=>{section.querySelector('.check').addEventListener('click',()=>{let correct=0;const qs=[...section.querySelectorAll('.q')];qs.forEach(q=>{const value=q.querySelector('select').value;const ok=value===q.dataset.answer;if(ok)correct++;q.classList.toggle('correct',ok);q.classList.toggle('wrong',!!value&&!ok);});const out=section.querySelector('.feedback');out.textContent=correct===qs.length?'Molt bé! '+correct+' de '+qs.length+' respostes correctes.':'Has encertat '+correct+' de '+qs.length+'. Torna a consultar el text o la cançó.';out.className='feedback '+(correct===qs.length?'good':'try');});});
-</script></body></html>
+</script><style>#karaoke-toggle,#mode-karaoke,#karaoke-panel,#karaoke-recording,#karaoke-encouragement,#karaoke-focus-exit,#karaoke-focus-toggle,.return-listen,[data-cinema-route="karaoke"],.mode-nav a[href="#karaoke"]{display:none!important}#cancons-banner .mode-nav a[href="#escolta"][aria-current="true"]{background:#ffdc56!important;color:#111!important;border-color:#ffdc56!important}</style><script>(()=>{function sync(){const nav=document.querySelector('#cancons-banner .mode-nav,.route-nav');if(!nav)return;let a=nav.querySelector('a[href="#escolta"]');if(!a){a=document.createElement('a');a.className='mode-link';a.href='#escolta';a.dataset.mode='listen';a.textContent='Escolta';nav.prepend(a)}const mode=location.hash;for(const link of nav.querySelectorAll('a')){const active=link===a?!['#quiz','#exercicis'].includes(mode):link.getAttribute('href')===mode;if(active)link.setAttribute('aria-current','true');else link.removeAttribute('aria-current')}document.body.classList.remove('karaoke-focus','karaoke-mode');}window.addEventListener('hashchange',sync);document.addEventListener('DOMContentLoaded',sync);sync()})();</script></body></html>
